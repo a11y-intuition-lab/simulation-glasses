@@ -1,0 +1,26 @@
+.brand-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand-link svg{width:36px;height:36px;flex:none}
+.tagline{margin:0;color:var(--ail-color-muted)}
+.tagline a{color:inherit}
+.hero{display:grid;gap:var(--ail-space-5);align-items:center}
+@media (min-width:800px){.hero{grid-template-columns:3fr 2fr}}
+.cover{background:#fff;color:#222;border:var(--ail-border-card);border-radius:var(--ail-radius-lg,12px);padding:12px;text-align:center}
+.cover svg{max-width:100%;height:auto}
+.cover:empty,.lens-pic:empty{display:none}
+.caveat{border:3px solid var(--ail-color-heading);border-radius:12px;padding:var(--ail-space-5);background:var(--ail-color-panel)}
+.caveat h2{margin-top:0}
+.lens-grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--ail-space-4);grid-template-columns:1fr}
+@media (min-width:640px){.lens-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:800px){.lens-grid{grid-template-columns:repeat(3,1fr)}}
+.lens-grid li{background:var(--ail-color-panel);border:var(--ail-border-card);border-radius:12px;padding:var(--ail-space-4)}
+.lens-grid h3{margin:8px 0 4px}
+.lens-grid p{margin:0}
+.lens-pic{background:#fff;border-radius:8px;text-align:center;overflow:hidden}
+.lens-pic svg{max-width:100%;height:auto}
+.langs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--ail-space-3)}
+/* Classes used inside the lens and cover drawings (from glasses.css, which is not loaded here) */
+.brettelinje{stroke:#000;stroke-width:.25;stroke-dasharray:1.5 1;fill:none}
+.ramme-fyll{fill:#f0c96b;stroke:#000;stroke-width:.3;fill-rule:evenodd}
+.ramme-tekst{fill:#103c52;font-family:var(--ail-font-body)}
+.hjelpetekst{fill:#666;font-family:var(--ail-font-body)}
+.merke-tekst{font-family:var(--ail-font-heading);font-weight:600}
