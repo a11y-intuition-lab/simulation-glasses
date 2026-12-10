@@ -60,8 +60,8 @@ table.params td:first-child { white-space: nowrap; }
   <section class="ail-section" aria-labelledby="files-h">
     <h2 id="files-h">Files</h2>
     <ul>
-      <li><a href="frame-front.stl" download>frame-front.stl</a>: the front with the insert slot, nose support and arm sockets. Print one.</li>
-      <li><a href="arm.stl" download>arm.stl</a>: print two. The same arm fits both sides.</li>
+      <li><a href="frame-front.stl" download>frame-front.stl</a>: the front with the insert slot, nose support and a hinge bar at each end. Print one.</li>
+      <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each. The clip at the front end snaps onto the hinge bar.</li>
       <li><a href="make_frame.py">make_frame.py</a>: the source. Change the sizes at the top and run <code>python3 3d/make_frame.py</code> (needs numpy, shapely, manifold3d and trimesh).</li>
     </ul>
   </section>
@@ -70,21 +70,22 @@ table.params td:first-child { white-space: nowrap; }
     <h2 id="print-h">Printing and assembly</h2>
     <ol>
       <li>Print the front face down and the arms flat. No supports. PLA or PETG, 0.2 mm layers, 3 walls.</li>
-      <li>Push the end of each arm into the slot of a socket, ear bend down. Add a drop of glue if it is loose.</li>
+      <li>Hold an arm with the ear bend down and the clip opening facing outwards, and press the clip onto the hinge bar until it clicks. The arm folds inwards and stops when it is open.</li>
       <li>Slide an insert down into the slot on the back of the front, tab up, until it stops.</li>
     </ol>
     <div class="table-wrap" role="region" aria-label="Main sizes, table" tabindex="0">
       <table class="params">
         <thead><tr><th scope="col">Part</th><th scope="col">Size</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Front</th><td>146 × 48 mm, plate 2 mm, 14 mm deep at the arm sockets</td></tr>
+          <tr><th scope="row">Front</th><td>146 × 48 mm, follows the lens shape, plate 2 mm, 10 mm deep at the hinges</td></tr>
           <tr><th scope="row">Insert slot</th><td>0.6 mm high, 0.3 mm clearance, open at the top</td></tr>
-          <tr><th scope="row">Nose support</th><td>2.4 mm band along the nose curve, 7 mm deep</td></tr>
-          <tr><th scope="row">Arms</th><td>152 mm long, 3 mm thick, same outline as the paper arms</td></tr>
+          <tr><th scope="row">Nose support</th><td>2.4 mm band under the bridge, 7 mm deep</td></tr>
+          <tr><th scope="row">Hinge</th><td>3.2 mm bar, clip opening 2.7 mm so it snaps on</td></tr>
+          <tr><th scope="row">Arms</th><td>152 mm long, 3 mm thick (6.4 mm at the clip), same outline as the paper arms</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Not tested yet. The slot height and the arm fit depend on your printer: adjust <code>GAP</code>, <code>CLEAR</code> and <code>SLOT_FIT</code> in make_frame.py.</p>
+    <p>Not tested yet. The slot height and the arm fit depend on your printer: adjust <code>GAP</code>, <code>CLEAR</code>, <code>HOLE_R</code> and <code>CLIP_OPEN</code> in make_frame.py.</p>
   </section>
 </main>
 
@@ -107,9 +108,9 @@ table.params td:first-child { white-space: nowrap; }
   var M = window.GLASSES_MODELS, canvas = document.getElementById("view");
   var gl = canvas.getContext("webgl");
   var descs = {
-    assembled: "Showing the assembled glasses: the front with an arm in each socket.",
-    front: "Showing the front as it lies on the print bed, face down, with the slot, nose support and arm sockets on top.",
-    arm: "Showing one arm, flat as printed."
+    assembled: "Showing the assembled glasses: the front with an arm clipped onto each hinge.",
+    front: "Showing the front as it lies on the print bed, face down, with the slot, nose support and hinge bars on top.",
+    arm: "Showing the left arm, flat as printed, with the hinge clip at the front end."
   };
   function label(name) {
     canvas.setAttribute("aria-label", "3D view of the frame. " + descs[name]);
