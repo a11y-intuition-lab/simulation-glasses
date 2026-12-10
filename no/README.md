@@ -1,6 +1,6 @@
 # Simuleringsbriller
 
-Et hefte du skriver ut og bruker til å lage simuleringsbriller selv: papirrammer, linser på overheadfilm og papirlinser som gir et inntrykk av elleve synsnedsettelser. Brillene brukes til å finne barrierer i digitale løsninger. Det er en del av A11y Intuition Lab.
+Et hefte du skriver ut og bruker til å lage simuleringsbriller selv: papirrammer, linser på overheadfilm og papirlinser som gir et inntrykk av ni synsnedsettelser. Brillene brukes til å finne barrierer i digitale løsninger. Det er en del av A11y Intuition Lab.
 
 ## Bruk
 
@@ -9,11 +9,11 @@ Et hefte du skriver ut og bruker til å lage simuleringsbriller selv: papirramme
 | Side | Innhold | Papir |
 |---|---|---|
 | 1–7 | Forside, veiledning, lærerside, oppgavekort og funnskjema | Vanlig papir |
-| 8 | Linse 1–7 | Overheadfilm |
-| 9 | Linse 8–11 og synstavle | 80 g papir |
+| 8 | Linse 1–5 | Overheadfilm |
+| 9 | Linse 6–9 og synstavle | 80 g papir |
 | 10 | Dobbel ramme | 160–250 g papir |
 | 11 | Enkel ramme | 250 g papir |
-| 12–13 | Valgfritt: linsefronter, begge glass i ett stykke for linse 1–7 | Overheadfilm |
+| 12–13 | Valgfritt: linsefronter, begge glass i ett stykke for linse 1–5 | Overheadfilm |
 
 ### Laserkutting
 
@@ -31,6 +31,7 @@ Alle mål er i millimeter. Malene tegnes som SVG med JavaScript i fila, så det 
 - Kildeliste med forskning på simulering av funksjonsnedsettelser
 - Versjon, dato og hvordan heftet skal siteres
 - Engelsk versjon
+- Linser for uskarpt syn. Matt tape gir trolig ujevnt resultat og er tatt ut. Alternativer å prøve: matt film i ett lag, slipt film, lesebriller, og en lesetavle for 40–50 cm
 - Barnestørrelse (rammen skrevet ut på 90 %, linsene i samme skala)
 - Vernebriller fra butikk og 3D-printet ramme som alternativ til papir
 - Fargesynsvansker, som bør simuleres på skjerm og ikke med filter

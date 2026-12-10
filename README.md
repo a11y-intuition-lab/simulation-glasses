@@ -9,7 +9,7 @@ Part of [A11y Intuition Lab](https://a11y-intuition-lab.github.io) — *Play. Re
 
 A printable booklet for making your own vision simulation glasses: paper
 frames, lenses on transparency film (overhead sheets) and paper lenses that
-give a rough impression of eleven vision conditions. Use them in workshops
+give a rough impression of nine vision conditions. Use them in workshops
 and teaching to find barriers in digital products: websites, apps, forms.
 
 The glasses are a **barrier-finding tool, not a disability experience.**
@@ -36,19 +36,19 @@ The booklet is in Norwegian for now: see [`no/`](no/) and its
 
 | No. | Lens | Material |
 |---|---|---|
-| 1 | Mild blur | Film + matte tape |
-| 2 | Severe blur | Film + 3–4 layers of matte tape |
-| 3 | Cataract | Film, yellow tint + matte tape |
-| 4 | Age-related macular degeneration | Film |
-| 5 | Glaucoma (plus an extra layer, 5b) | Film |
-| 6 | Diabetic retinopathy | Film |
-| 7 | Retinal detachment, one eye | Film |
-| 8 | Tunnel vision | Paper with a pinhole |
-| 9–10 | Hemianopia, left / right | Paper |
-| 11 | Light perception only | Plain 80 g paper |
+| 1 | Cataract | Film, yellow tint + matte tape |
+| 2 | Age-related macular degeneration | Film |
+| 3 | Glaucoma (plus an extra layer, 3b) | Film |
+| 4 | Diabetic retinopathy | Film |
+| 5 | Retinal detachment, one eye | Film |
+| 6 | Tunnel vision | Paper with a pinhole |
+| 7–8 | Hemianopia, left / right | Paper |
+| 9 | Light perception only | Plain 80 g paper |
 
-Colour vision deficiency is left out: it is better simulated on screen than
-with physical filters.
+Blur lenses are left out for now: layers of matte tape are likely to give uneven,
+uncalibrated results. Cheap +3 reading glasses give real optical blur. Colour vision
+deficiency is also left out: it is better simulated on screen than with
+physical filters.
 
 ## Making them
 
