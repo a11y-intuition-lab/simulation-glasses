@@ -177,13 +177,13 @@ const linser = [
     gjor: "Stikk hull i den hvite sirkelen med en spiss blyant eller nål. Mindre hull gir smalere tunnel." },
   { nr: 7, kort: "Halvsidig venstre", navn: "Halvsidig synstap, venstre", medium: "Papir", monster: "halvVenstre",
     hva: "Brukerens venstre halvdel av synsfeltet er borte på begge øyne, ofte etter hjerneslag. Noen får også nedsatt oppmerksomhet mot den siden. Det viser ikke brillene.",
-    gjor: "Klipp ut bare den svarte halvdelen. Fest den med «nese» mot nesen." },
+    gjor: "Skjær ut det grå feltet." },
   { nr: 8, kort: "Halvsidig høyre", navn: "Halvsidig synstap, høyre", medium: "Papir", monster: "halvHoyre",
     hva: "Brukerens høyre halvdel av synsfeltet er borte på begge øyne.",
-    gjor: "Klipp ut bare den svarte halvdelen. Fest den med «nese» mot nesen." },
+    gjor: "Skjær ut det grå feltet." },
   { nr: 9, kort: "Bare lysoppfatning", navn: "Bare lysoppfatning", medium: "Papir", monster: "tom",
     hva: "Man skiller lys fra mørke, men ser ikke former. Vil dere forstå hvordan blinde bruker løsningen, test heller med skjermleser.",
-    gjor: "Klipp ut linsen i vanlig 80 g papir. Papiret slipper gjennom lys, men ikke former." },
+    gjor: "Ikke skjær ut glassene: papiret er linsen. Det slipper gjennom lys, men ikke former. Blir det for mørkt, skriv ut fronten på 80 g papir." },
 ];
 
 function linseSVG(linse, oye) {
