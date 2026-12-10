@@ -91,7 +91,7 @@ const LOGO_SYMBOL = `<symbol id="lab-logo" viewBox="0 0 24 24"><rect width="24" 
 const BRAND = {
   name: "A11y Intuition Lab",
   tagline: "Play. Reflect. Design for everyone.",
-  url: "a11y-intuition-lab.github.io",
+  url: "a11yintuition.org/simulation-glasses",
 };
 
 // ---------------------------------------------------------------------------

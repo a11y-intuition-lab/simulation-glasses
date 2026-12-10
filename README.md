@@ -1,6 +1,6 @@
 # A11y Simulation Glasses
 
-Part of [A11y Intuition Lab](https://a11y-intuition-lab.github.io) — *Play. Reflect. Design for everyone.*
+Part of [A11y Intuition Lab](https://a11yintuition.org/) — *Play. Reflect. Design for everyone.*
 
 > **Status: draft.** The booklet has not been printed or assembled yet.
 > Fit, lens mounting and the number of tape layers still need testing.
