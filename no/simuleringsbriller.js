@@ -242,6 +242,8 @@ function tekst(x, y, innhold, str, bak, ekstra = "") {
 // Rammen sett forfra, sentrert i (0,0). Overkanten (y = -hh) er bretten.
 // modus: "forside" og "bakside" for dobbel ramme, "enkel" for ett lag
 function ramme(modus, nr = "") {
+  // Synstilstanden står under glassåpningene når rammen har et linsenummer
+  const navn = nr ? linser.find((l) => String(l.nr) === String(nr))?.kort ?? "" : "";
   const bak = modus === "bakside", illu = modus === "illustrasjon", enkel = modus === "enkel" || illu;
   const R = RAMME, hb = R.bredde / 2, hh = R.hoyde / 2, yt = hb + R.klaff, s = R.klaffSmalning;
   const apX = R.bro / 2 + APNING.b / 2;
@@ -272,7 +274,8 @@ function ramme(modus, nr = "") {
     ${bak ? bakside : forside}
     ${enkel && !illu ? `${tekst(hb + R.klaff / 2, -6, "Nr.", 3.2, false, 'class="ramme-tekst"')}
       <line x1="${hb + 5}" y1="4" x2="${yt - 4}" y2="4" stroke="var(--ramme-tekst)" stroke-width=".25"/>
-      ${nr ? tekst(hb + R.klaff / 2, 0.8, nr, 4.5, false, 'class="ramme-tekst merke-tekst"') : ""}` : ""}`;
+      ${nr ? tekst(hb + R.klaff / 2, 0.8, nr, 4.5, false, 'class="ramme-tekst merke-tekst"') : ""}
+      ${navn ? tekst(-apX, hh - 3.5, navn, 3, false, 'class="ramme-tekst merke-tekst"') + tekst(apX, hh - 3.5, navn, 3, false, 'class="ramme-tekst merke-tekst"') : ""}` : ""}`;
 }
 
 const ARM_STI = "M0,-8 H12 L110,-5 C138,-5 150,8 152,24 L142,27 C140,12 130,5 110,5 L12,8 H0 Z";
