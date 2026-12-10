@@ -28,7 +28,7 @@ translations can be added (see [Translating](#translating)).
 
 | File | What it is |
 |---|---|
-| [`booklet.html`](booklet.html) | The 14-page booklet: guide, lens fronts and frames. Open in Chrome or Edge, pick a language (`booklet.html?lang=nb`) and print at 100 %. |
+| [`booklet.html`](booklet.html) | The 14-page booklet: guide, lens fronts and frames. Open in a browser, pick a language (`booklet.html?lang=nb`) and print at 100 %. |
 | [`booklet-addon.html`](booklet-addon.html) | 4-page add-on: separate lenses, an eye chart and a two-layer frame. Same `?lang=` choice. |
 | [`assets/glasses.js`](assets/glasses.js) | Geometry, SVG drawing and page builder for both booklets and the laser script. No human-language text. |
 | [`assets/glasses.css`](assets/glasses.css) | Styles for both booklets. |
