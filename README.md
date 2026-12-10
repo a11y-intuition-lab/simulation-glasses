@@ -2,53 +2,75 @@
 
 Part of [A11y Intuition Lab](https://a11y-intuition-lab.github.io) — *Play. Reflect. Design for everyone.*
 
-> **Status: draft.** Templates are not finished yet.
+> **Status: draft.** The booklet has not been printed or assembled yet.
+> Fit, lens mounting and the number of tape layers still need testing.
 
 ## What this is
 
-A11y Simulation Glasses are simple, open-source glasses you print on
-transparency film (overhead sheets). Each pair gives a rough impression of how a vision
-condition can change what someone sees. Use them in workshops and teaching
-to test real designs: signs, forms, apps, slides, packaging.
+A printable booklet for making your own vision simulation glasses: paper
+frames, lenses on transparency film (overhead sheets) and paper lenses that
+give a rough impression of eleven vision conditions. Use them in workshops
+and teaching to find barriers in digital products: websites, apps, forms.
 
-They are a **design-review tool, not a disability experience.** Wearing
-them for five minutes does not show what it is like to live with low
-vision. People adapt, use assistive technology and have their own
+The glasses are a **barrier-finding tool, not a disability experience.**
+Wearing them for a few minutes does not show what it is like to live with
+low vision. People adapt, use assistive technology and have their own
 strategies. Use the glasses to find barriers in a design, then fix the
-design.
+design. They do not replace testing with people who have vision
+impairments.
 
-## Planned lenses
+The booklet is in Norwegian for now: see [`no/`](no/) and its
+[README](no/README.md). An English version is planned.
 
-| Lens | What it approximates | How it is made |
+## Contents
+
+| File | What it is |
+|---|---|
+| [`no/simuleringsbriller.html`](no/simuleringsbriller.html) | The 11-page booklet. Open in Chrome or Edge and print at 100 %. |
+| [`no/ramme-laser.svg`](no/ramme-laser.svg) | A4 sheet with two single frames for a laser cutter (red = cut, blue = score). |
+| [`no/lag-laserfil.mjs`](no/lag-laserfil.mjs) | Regenerates the laser file from the booklet: `node lag-laserfil.mjs` (add `--logo` to engrave the logo). |
+| [`fonts/`](fonts/) | Self-hosted Poppins and Nunito Sans (SIL OFL 1.1). |
+| [`docs/prior-art.md`](docs/prior-art.md) | Existing commercial and DIY simulation glasses. |
+
+## Lenses
+
+| No. | Lens | Material |
 |---|---|---|
-| Blur | Reduced acuity | Frosted or sanded transparency |
-| Cloudy | Cataract (haze, yellowing) | Light yellow print + frosting |
-| Centre spot | Central field loss (e.g. AMD) | Printed opaque or blurred centre |
-| Tunnel | Peripheral field loss (e.g. glaucoma, RP) | Opaque print with a central opening |
-| Half field | Hemianopia | One half printed opaque |
-| Patches | Scattered field loss (e.g. diabetic retinopathy) | Printed irregular blotches |
+| 1 | Mild blur | Film + matte tape |
+| 2 | Severe blur | Film + 3–4 layers of matte tape |
+| 3 | Cataract | Film, yellow tint + matte tape |
+| 4 | Age-related macular degeneration | Film |
+| 5 | Glaucoma (plus an extra layer, 5b) | Film |
+| 6 | Diabetic retinopathy | Film |
+| 7 | Retinal detachment, one eye | Film |
+| 8 | Tunnel vision | Paper with a pinhole |
+| 9–10 | Hemianopia, left / right | Paper |
+| 11 | Light perception only | Plain 80 g paper |
 
-Colour vision deficiency is hard to simulate with physical filters, so it
-is left out for now. Software simulators are a better fit for that.
+Colour vision deficiency is left out: it is better simulated on screen than
+with physical filters.
 
 ## Making them
 
-1. Print the frame template on card and the lens sheet on transparency film.
-2. Cut out, fold, and glue the lenses into the frame.
+Print the booklet at actual size (100 %) and check that the scale bar
+measures 100 mm. Pages 1–7 go on plain paper, page 8 on transparency film,
+page 9 on 80 g paper and the frames on 160–250 g card.
 
 **Use transparency film made for your printer type.** Inkjet film in a
 laser printer can melt and damage the printer.
-
-## Prior art
-
-See [docs/prior-art.md](docs/prior-art.md) for existing commercial and DIY simulation glasses.
 
 ## Safety
 
 - Do not walk, use stairs, cycle or drive while wearing the glasses.
 - Sit down, and take them off if you feel dizzy or get a headache.
 
+## Prior art
+
+See [docs/prior-art.md](docs/prior-art.md) for existing commercial and DIY
+simulation glasses.
+
 ## License
 
 - Templates, images and text: [CC BY 4.0](LICENSE-CC-BY-4.0.txt)
-- Code (if any): [MIT](LICENSE-MIT.txt)
+- Code (`no/lag-laserfil.mjs` and the script in the booklet): [MIT](LICENSE-MIT.txt)
+- Fonts: SIL Open Font License 1.1, see [`fonts/OFL.txt`](fonts/OFL.txt)

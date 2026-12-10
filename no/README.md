@@ -1,0 +1,39 @@
+# Simuleringsbriller
+
+Et hefte du skriver ut og bruker til å lage simuleringsbriller selv: papirrammer, linser på overheadfilm og papirlinser som gir et inntrykk av elleve synsnedsettelser. Brillene brukes til å finne barrierer i digitale løsninger. Det er en del av A11y Intuition Lab.
+
+## Bruk
+
+Åpne `simuleringsbriller.html` i Chrome eller Edge og velg «Skriv ut / lagre som PDF». Skriv ut i faktisk størrelse (100 %). Heftet er 11 sider, og noen av dem skal på annet papir:
+
+| Side | Innhold | Papir |
+|---|---|---|
+| 1–7 | Forside, veiledning, lærerside, oppgavekort og funnskjema | Vanlig papir |
+| 8 | Linse 1–7 | Overheadfilm |
+| 9 | Linse 8–11 og synstavle | 80 g papir |
+| 10 | Dobbel ramme | 160–250 g papir |
+| 11 | Enkel ramme | 250 g papir |
+
+### Laserkutting
+
+`ramme-laser.svg` er et A4-ark med to enkle rammer for laserkutter. Rødt er kutt, blått er rill. Kuttlinjene har små tabber, så delene blir sittende i arket og kan sendes som et kit. Lag fila på nytt med `node lag-laserfil.mjs`, eller `node lag-laserfil.mjs --logo` for å gravere logoen. Bredden på tabbene (`TAB`) står i `simuleringsbriller.html` og må prøves ut for materialet.
+
+Alle mål er i millimeter. Malene tegnes som SVG med JavaScript i fila, så det er bare én fil å vedlikeholde.
+
+## Status
+
+- Ikke skrevet ut eller satt sammen ennå. Passformen, hvordan linsene best festes og hvor mange tapelag som trengs, må prøves.
+- Kobling fra linse til WCAG er et forslag. Kriterienavnene er hentet fra uu-tilsynet.
+
+## Veikart
+
+- Kildeliste med forskning på simulering av funksjonsnedsettelser
+- Versjon, dato og hvordan heftet skal siteres
+- Engelsk versjon
+- Barnestørrelse (rammen skrevet ut på 90 %, linsene i samme skala)
+- Vernebriller fra butikk og 3D-printet ramme som alternativ til papir
+- Fargesynsvansker, som bør simuleres på skjerm og ikke med filter
+
+## Lisens
+
+Maler, bilder og tekst: [CC BY 4.0](../LICENSE-CC-BY-4.0.txt). Kode (`lag-laserfil.mjs` og skriptet i HTML-fila): [MIT](../LICENSE-MIT.txt). Fontene Poppins og Nunito Sans ligger i `../fonts/` under SIL Open Font License 1.1.

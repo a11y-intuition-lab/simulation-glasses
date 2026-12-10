@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Simuleringsbriller, to enkle rammer på et A4-ark for laserkutter. Laget av lag-laserfil.mjs.
+     Rødt: kutt, med tabber på 0.8 mm så delene blir sittende i arket. Blått: rill (brett bakover).
+     Lim armene på innsiden av sideklaffene. Linsen er 54 × 40 mm og overlapper åpningen med 3 mm. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  
+  <g class="ramme" transform="translate(105 42.5)">
+    <path d="M-49,-17 H-19 A9,9 0 0 1 -10,-8 V8 A9,9 0 0 1 -19,17 H-49 A9,9 0 0 1 -58,8 V-8 A9,9 0 0 1 -49,-17 Z" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+    <path d="M19,-17 H49 A9,9 0 0 1 58,-8 V8 A9,9 0 0 1 49,17 H19 A9,9 0 0 1 10,8 V-8 A9,9 0 0 1 19,-17 Z" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+    <path d="M70,-24 L82.111,-21.093 M82.889,-20.907 L95,-18 L95,-0.4 M95,0.4 L95,18 L82.889,20.907 M82.111,21.093 L70,24 L50.067,24 M49.267,24 L29.733,24 M28.933,24 L9,24 C8,19,4,12,0,12 C-4,12,-8,19,-9,24 L-28.933,24 M-29.733,24 L-49.267,24 M-50.067,24 L-70,24 L-82.111,21.093 M-82.889,20.907 L-95,18 L-95,0.4 M-95,-0.4 L-95,-18 L-82.889,-20.907 M-82.111,-21.093 L-70,-24 L-23.733,-24 M-22.933,-24 L22.933,-24 M23.733,-24 L70,-24" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+    <line x1="-70" y1="-24" x2="-70" y2="24" fill="none" stroke="#0000FF" stroke-width="0.1"/>
+    <line x1="70" y1="-24" x2="70" y2="24" fill="none" stroke="#0000FF" stroke-width="0.1"/>
+    
+  </g>
+  <g class="arm" transform="translate(29 77.5)">
+    <g>
+      <path d="M0,-8 L12,-8 L44.267,-7.012 M45.066,-6.988 L76.934,-6.012 M77.733,-5.988 L110,-5 C138,-5,150,8,152,24 L142,27 C140,12,130,5,110,5 L77.733,5.988 M76.934,6.012 L45.066,6.988 M44.267,7.012 L12,8 L0,8 L0,-8" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+      <line x1="12" y1="-8" x2="12" y2="8" fill="none" stroke="#0000FF" stroke-width="0.1"/>
+    </g>
+    <g transform="translate(62 0)"></g>
+  </g>
+  <g class="arm" transform="translate(29 115.5)">
+    <g transform="translate(152 0) scale(-1 1)">
+      <path d="M0,-8 L12,-8 L44.267,-7.012 M45.066,-6.988 L76.934,-6.012 M77.733,-5.988 L110,-5 C138,-5,150,8,152,24 L142,27 C140,12,130,5,110,5 L77.733,5.988 M76.934,6.012 L45.066,6.988 M44.267,7.012 L12,8 L0,8 L0,-8" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+      <line x1="12" y1="-8" x2="12" y2="8" fill="none" stroke="#0000FF" stroke-width="0.1"/>
+    </g>
+    <g transform="translate(90 0)"></g>
+  </g>
+  
+  <g class="ramme" transform="translate(105 178.5)">
+    <path d="M-49,-17 H-19 A9,9 0 0 1 -10,-8 V8 A9,9 0 0 1 -19,17 H-49 A9,9 0 0 1 -58,8 V-8 A9,9 0 0 1 -49,-17 Z" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+    <path d="M19,-17 H49 A9,9 0 0 1 58,-8 V8 A9,9 0 0 1 49,17 H19 A9,9 0 0 1 10,8 V-8 A9,9 0 0 1 19,-17 Z" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+    <path d="M70,-24 L82.111,-21.093 M82.889,-20.907 L95,-18 L95,-0.4 M95,0.4 L95,18 L82.889,20.907 M82.111,21.093 L70,24 L50.067,24 M49.267,24 L29.733,24 M28.933,24 L9,24 C8,19,4,12,0,12 C-4,12,-8,19,-9,24 L-28.933,24 M-29.733,24 L-49.267,24 M-50.067,24 L-70,24 L-82.111,21.093 M-82.889,20.907 L-95,18 L-95,0.4 M-95,-0.4 L-95,-18 L-82.889,-20.907 M-82.111,-21.093 L-70,-24 L-23.733,-24 M-22.933,-24 L22.933,-24 M23.733,-24 L70,-24" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+    <line x1="-70" y1="-24" x2="-70" y2="24" fill="none" stroke="#0000FF" stroke-width="0.1"/>
+    <line x1="70" y1="-24" x2="70" y2="24" fill="none" stroke="#0000FF" stroke-width="0.1"/>
+    
+  </g>
+  <g class="arm" transform="translate(29 213.5)">
+    <g>
+      <path d="M0,-8 L12,-8 L44.267,-7.012 M45.066,-6.988 L76.934,-6.012 M77.733,-5.988 L110,-5 C138,-5,150,8,152,24 L142,27 C140,12,130,5,110,5 L77.733,5.988 M76.934,6.012 L45.066,6.988 M44.267,7.012 L12,8 L0,8 L0,-8" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+      <line x1="12" y1="-8" x2="12" y2="8" fill="none" stroke="#0000FF" stroke-width="0.1"/>
+    </g>
+    <g transform="translate(62 0)"></g>
+  </g>
+  <g class="arm" transform="translate(29 251.5)">
+    <g transform="translate(152 0) scale(-1 1)">
+      <path d="M0,-8 L12,-8 L44.267,-7.012 M45.066,-6.988 L76.934,-6.012 M77.733,-5.988 L110,-5 C138,-5,150,8,152,24 L142,27 C140,12,130,5,110,5 L77.733,5.988 M76.934,6.012 L45.066,6.988 M44.267,7.012 L12,8 L0,8 L0,-8" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+      <line x1="12" y1="-8" x2="12" y2="8" fill="none" stroke="#0000FF" stroke-width="0.1"/>
+    </g>
+    <g transform="translate(90 0)"></g>
+  </g>
+</svg>
