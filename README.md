@@ -1,4 +1,4 @@
-# Sim Specs
+# A11y Simulation Glasses
 
 Part of [A11y Intuition Lab](https://a11y-intuition-lab.github.io) — *Play. Reflect. Design for everyone.*
 
@@ -6,8 +6,8 @@ Part of [A11y Intuition Lab](https://a11y-intuition-lab.github.io) — *Play. Re
 
 ## What this is
 
-Sim Specs are simple, open-source glasses you print on overhead
-transparency sheets. Each pair gives a rough impression of how a vision
+A11y Simulation Glasses are simple, open-source glasses you print on
+transparency film (overhead sheets). Each pair gives a rough impression of how a vision
 condition can change what someone sees. Use them in workshops and teaching
 to test real designs: signs, forms, apps, slides, packaging.
 
@@ -50,4 +50,5 @@ See [docs/prior-art.md](docs/prior-art.md) for existing commercial and DIY simul
 
 ## License
 
-TBD.
+- Templates, images and text: [CC BY 4.0](LICENSE-CC-BY-4.0.txt)
+- Code (if any): [MIT](LICENSE-MIT.txt)

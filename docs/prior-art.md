@@ -34,5 +34,5 @@ clashes and explain what it adds. Inclusion is not an endorsement.
 ## What this project adds
 
 None of the DIY methods above use pre-printed patterns on transparency
-film. Sim Specs aims for printable, repeatable lenses that anyone can make
+film. This project aims for printable, repeatable lenses that anyone can make
 the same way.
