@@ -1,9 +1,32 @@
 .brand-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 .brand-link svg{width:36px;height:36px;flex:none}
-.tagline{margin:0;color:var(--ail-color-muted)}
-.tagline a{color:inherit}
 .hero{display:grid;gap:var(--ail-space-5);align-items:center}
 @media (min-width:800px){.hero{grid-template-columns:3fr 2fr}}
+.hero-ctas{margin:0 0 var(--ail-space-4)}
+.hero-meta{color:var(--ail-color-muted);margin:0}
+.hero-visual{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;padding:var(--ail-space-4) 0;isolation:isolate}
+.hero-visual .blob-green{width:150px;height:150px;background:var(--ail-color-green);top:0;left:2%;z-index:-1}
+.hero-visual .blob-coral{width:130px;height:130px;background:var(--ail-color-coral);bottom:0;right:2%;z-index:-1}
+.hero-visual .blob-blue{width:110px;height:110px;background:var(--ail-color-blue);top:38%;left:42%;border-radius:50%;z-index:-1}
+.hero-visual .cover{width:100%;max-width:420px;position:relative}
+.hero-visual .caption{position:relative;margin-top:-14px}
+.quote{margin:var(--ail-space-6) 0 0;font-size:var(--ail-text-lead);max-width:var(--ail-measure-lead)}
+.prd-list{display:grid;grid-template-columns:1fr;gap:var(--ail-space-5);margin:0;padding:0;list-style:none}
+@media (min-width:640px){.prd-list{grid-template-columns:repeat(3,1fr)}}
+.prd-list h3{margin:0 0 6px}
+.prd-list .card-text{margin:0}
+.lens-tags{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.lens-grid li{border-top:4px solid var(--ail-color-blue)}
+.lens-grid li:nth-child(-n+5){border-top-color:var(--ail-color-green)}
+.lens-grid li:nth-child(n+6){border-top-color:var(--ail-color-coral)}
+.related-grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--ail-space-4);grid-template-columns:1fr}
+@media (min-width:640px){.related-grid{grid-template-columns:repeat(3,1fr)}}
+.related-grid .card{padding:var(--ail-space-4);border-top-width:4px}
+.related-grid .card-title{font-size:var(--ail-text-h4,1.125rem)}
+.related-grid .card-text{margin:0}
+.is-top-green{border-top-color:var(--ail-color-green)}
+.is-top-coral{border-top-color:var(--ail-color-coral)}
+.is-top-blue{border-top-color:var(--ail-color-blue)}
 .cover{background:#fff;color:#222;border:var(--ail-border-card);border-radius:var(--ail-radius-lg,12px);padding:12px;text-align:center}
 .cover svg{max-width:100%;height:auto}
 .cover:empty,.lens-pic:empty{display:none}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A11y Simulation Glasses · A11y Intuition Lab</title>
 <meta name="description" content="Printable paper glasses that give a rough impression of nine vision conditions, to find barriers in websites, apps and forms.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link href="assets/fonts/fonts.css" rel="stylesheet">
 <link href="assets/ail-tokens.css" rel="stylesheet">
 <link href="assets/ail-base.css" rel="stylesheet">
@@ -17,7 +17,12 @@
 <header class="ail-header">
   <div class="ail-header-inner">
     <a class="brand brand-link" href="/"><span id="logo-slot" aria-hidden="true"></span><span>A11y Intuition Lab</span></a>
-    <p class="tagline">Play. Reflect. Design for everyone.</p>
+    <nav class="ail-nav" aria-label="Main">
+      <a href="#booklet">Booklet</a>
+      <a href="#lenses">Lenses</a>
+      <a href="#translate">Translate</a>
+      <a href="https://github.com/a11y-intuition-lab/simulation-glasses">GitHub</a>
+    </nav>
   </div>
 </header>
 
@@ -25,12 +30,22 @@
   <section class="ail-section" aria-labelledby="title">
     <div class="hero">
       <div>
-        <p class="eyebrow">Open source · Draft</p>
+        <p class="eyebrow">Draft</p>
         <h1 id="title">A11y Simulation Glasses</h1>
         <p class="lead">Print your own paper glasses. The lens fronts are on transparency film and paper. They give a rough impression of nine vision conditions. Use them to find barriers in websites, apps and forms.</p>
-        <p><a class="btn btn-primary" href="#booklet">Get the booklet</a></p>
+        <div class="btn-row hero-ctas">
+          <a class="btn btn-primary" href="#booklet">Get the booklet</a>
+          <a class="btn btn-secondary" href="https://github.com/a11y-intuition-lab/simulation-glasses">View on GitHub</a>
+        </div>
+        <p class="hero-meta">Open source · Print at home · Built for practice</p>
       </div>
-      <div class="cover" id="cover"></div>
+      <div class="hero-visual">
+        <span class="blob blob-green" aria-hidden="true"></span>
+        <span class="blob blob-coral" aria-hidden="true"></span>
+        <span class="blob blob-blue" aria-hidden="true"></span>
+        <div class="cover" id="cover"></div>
+        <span class="caption">Paper glasses. Real barriers.</span>
+      </div>
     </div>
   </section>
 
@@ -45,6 +60,29 @@
         <li>In the debrief, talk about barriers in the design. Then fix the design.</li>
       </ul>
     </div>
+    <p class="pull quote">The goal is not to feel what an impairment is like. It is to find barriers — and fix them.</p>
+  </section>
+
+  <section class="ail-section prd" aria-labelledby="prd-h">
+    <p class="eyebrow">How to use them</p>
+    <h2 id="prd-h">Play. Reflect. Design for everyone.</h2>
+    <ul class="prd-list">
+      <li>
+        <span class="icon-disc is-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>
+        <h3>Play</h3>
+        <p class="card-text">Build the glasses and solve the task cards while wearing them.</p>
+      </li>
+      <li>
+        <span class="icon-disc is-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h13c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5H9l-4 4v-4H5.5C4.7 16 4 15.3 4 14.5v-9Z"/></svg></span>
+        <h3>Reflect</h3>
+        <p class="card-text">Debrief: which barriers did you find, and what can the glasses not show?</p>
+      </li>
+      <li>
+        <span class="icon-disc is-coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L15.5 5.5a1.5 1.5 0 0 1 2 0l1 1a1.5 1.5 0 0 1 0 2L8 19l-4 1Z"/><path d="M13.5 7.5l3 3"/></svg></span>
+        <h3>Design</h3>
+        <p class="card-text">Fix the barriers in what you make.</p>
+      </li>
+    </ul>
   </section>
 
   <section class="ail-section" id="booklet" aria-labelledby="booklet-h">
@@ -77,19 +115,19 @@
     </ol>
   </section>
 
-  <section class="ail-section" aria-labelledby="lenses-h">
+  <section class="ail-section" id="lenses" aria-labelledby="lenses-h">
     <p class="eyebrow">Nine lenses</p>
     <h2 id="lenses-h">The lenses</h2>
     <ol class="lens-grid">
-      <li><div class="lens-pic" data-lens="1"></div><h3>1. Cataract</h3><p>Cloudy, yellowed vision with glare and low contrast. Film.</p></li>
-      <li><div class="lens-pic" data-lens="2"></div><h3>2. Age-related macular degeneration</h3><p>A dark or blurred patch in the middle of the view. Side vision stays. Film.</p></li>
-      <li><div class="lens-pic" data-lens="3"></div><h3>3. Glaucoma</h3><p>Side vision slowly fades, often unnoticed. Film.</p></li>
-      <li><div class="lens-pic" data-lens="4"></div><h3>4. Diabetic retinopathy</h3><p>Patchy loss of vision and reduced sharpness. Film.</p></li>
-      <li><div class="lens-pic" data-lens="5"></div><h3>5. Retinal detachment, one eye</h3><p>A shadow or curtain over part of the view of one eye. Film.</p></li>
-      <li><div class="lens-pic" data-lens="6"></div><h3>6. Tunnel vision</h3><p>Only a small central part of the view is left. Paper with a pinhole.</p></li>
-      <li><div class="lens-pic" data-lens="7"></div><h3>7. Hemianopia, left</h3><p>The left half of the view is gone in both eyes. Paper.</p></li>
-      <li><div class="lens-pic" data-lens="8"></div><h3>8. Hemianopia, right</h3><p>The right half of the view is gone in both eyes. Paper.</p></li>
-      <li><div class="lens-pic" data-lens="9"></div><h3>9. Light perception only</h3><p>You tell light from dark, but see no shapes. Plain paper.</p></li>
+      <li><div class="lens-pic" data-lens="1"></div><p class="lens-tags"><span class="tag is-blue">Visual</span> <span class="tag is-green">Film</span></p><h3>1. Cataract</h3><p>Cloudy, yellowed vision with glare and low contrast. Film.</p></li>
+      <li><div class="lens-pic" data-lens="2"></div><p class="lens-tags"><span class="tag is-blue">Visual</span> <span class="tag is-green">Film</span></p><h3>2. Age-related macular degeneration</h3><p>A dark or blurred patch in the middle of the view. Side vision stays. Film.</p></li>
+      <li><div class="lens-pic" data-lens="3"></div><p class="lens-tags"><span class="tag is-blue">Visual</span> <span class="tag is-green">Film</span></p><h3>3. Glaucoma</h3><p>Side vision slowly fades, often unnoticed. Film.</p></li>
+      <li><div class="lens-pic" data-lens="4"></div><p class="lens-tags"><span class="tag is-blue">Visual</span> <span class="tag is-green">Film</span></p><h3>4. Diabetic retinopathy</h3><p>Patchy loss of vision and reduced sharpness. Film.</p></li>
+      <li><div class="lens-pic" data-lens="5"></div><p class="lens-tags"><span class="tag is-blue">Visual</span> <span class="tag is-green">Film</span></p><h3>5. Retinal detachment, one eye</h3><p>A shadow or curtain over part of the view of one eye. Film.</p></li>
+      <li><div class="lens-pic" data-lens="6"></div><p class="lens-tags"><span class="tag is-blue">Visual</span> <span class="tag is-coral">Paper</span></p><h3>6. Tunnel vision</h3><p>Only a small central part of the view is left. Paper with a pinhole.</p></li>
+      <li><div class="lens-pic" data-lens="7"></div><p class="lens-tags"><span class="tag is-blue">Visual</span> <span class="tag is-coral">Paper</span></p><h3>7. Hemianopia, left</h3><p>The left half of the view is gone in both eyes. Paper.</p></li>
+      <li><div class="lens-pic" data-lens="8"></div><p class="lens-tags"><span class="tag is-blue">Visual</span> <span class="tag is-coral">Paper</span></p><h3>8. Hemianopia, right</h3><p>The right half of the view is gone in both eyes. Paper.</p></li>
+      <li><div class="lens-pic" data-lens="9"></div><p class="lens-tags"><span class="tag is-blue">Visual</span> <span class="tag is-coral">Paper</span></p><h3>9. Light perception only</h3><p>You tell light from dark, but see no shapes. Plain paper.</p></li>
     </ol>
     <p><strong>Left out on purpose.</strong> Blur lenses: layers of matte tape give uneven, uncalibrated results. Cheap +3 reading glasses give real optical blur. Colour vision deficiency: it is better simulated on screen than with physical filters.</p>
   </section>
@@ -100,11 +138,11 @@
     <ul>
       <li>Do not walk, use stairs, cycle or drive while wearing the glasses.</li>
       <li>Sit down.</li>
-      <li>Take them off if you feel dizzy.</li>
+      <li>Take them off if you feel dizzy or get a headache.</li>
     </ul>
   </section>
 
-  <section class="ail-section" aria-labelledby="translate-h">
+  <section class="ail-section" id="translate" aria-labelledby="translate-h">
     <p class="eyebrow">Contribute</p>
     <h2 id="translate-h">Translate it</h2>
     <p>You can make the glasses in your own language. All text lives in one file per language.</p>
@@ -126,6 +164,16 @@
     <p class="eyebrow">Background</p>
     <h2 id="prior-h">Prior art</h2>
     <p>Read about <a href="prior-art.html">existing commercial and DIY simulation glasses</a>.</p>
+  </section>
+
+  <section class="ail-section" aria-labelledby="more-h">
+    <p class="eyebrow">Explore the tools</p>
+    <h2 id="more-h">More from A11y Intuition Lab</h2>
+    <ul class="related-grid">
+      <li><a class="card is-top-green" href="/#tools"><h3 class="card-title">Gapplings</h3><p class="card-text">Perspective cards — the Vision card is a natural companion.</p></a></li>
+      <li><a class="card is-top-coral" href="/#tools"><h3 class="card-title">Gap Coin</h3><p class="card-text">Explore how ability and context change the gap between a person and a design.</p></a></li>
+      <li><a class="card is-top-blue" href="/#tools"><h3 class="card-title">A11y Fidget Tokens</h3><p class="card-text">Explore how information can be communicated through touch.</p></a></li>
+    </ul>
   </section>
 </main>
 
