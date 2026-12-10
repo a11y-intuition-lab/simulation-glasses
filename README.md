@@ -27,7 +27,7 @@ The booklet is in Norwegian for now: see [`no/`](no/) and its
 
 | File | What it is |
 |---|---|
-| [`no/simuleringsbriller.html`](no/simuleringsbriller.html) | The 10-page booklet: guide, frame and lens fronts. Open in Chrome or Edge and print at 100 %. |
+| [`no/simuleringsbriller.html`](no/simuleringsbriller.html) | The 14-page booklet: guide, lens fronts and frames. Open in Chrome or Edge and print at 100 %. |
 | [`no/simuleringsbriller-alternativ.html`](no/simuleringsbriller-alternativ.html) | 4-page add-on: separate lenses, an eye chart and a two-layer frame. |
 | `no/simuleringsbriller.js`, `.css` | Shared drawing code and styles for both files and the laser script. |
 | [`no/ramme-laser.svg`](no/ramme-laser.svg) | A4 sheet with two single frames for a laser cutter (red = cut, blue = score). |
@@ -56,10 +56,12 @@ physical filters.
 ## Making them
 
 Print the booklet at actual size (100 %) and check that the scale bar
-measures 100 mm. Pages 1–7 go on plain paper, the frame (page 8) on 250 g
-card, lens fronts 1–5 (page 9) on transparency film and lens fronts 6–9
-(page 10) on 160 g paper. Fix a front to the inside of the frame with tape
-to swap it, or with double-sided tape to make it permanent.
+measures 100 mm. Pages 1–7 go on plain paper, lens fronts 1–5 (page 8) on
+transparency film, lens fronts 6–9 (page 9) on 160 g paper and the frames
+(pages 10–14, numbered for each lens) on 250 g card. Cut the side flaps off
+a front along the dashed line and fix it inside a frame with double-sided
+tape, or with removable tape to swap fronts. Without a frame, fold the
+flaps back instead.
 
 **Use transparency film made for your printer type.** Inkjet film in a
 laser printer can melt and damage the printer.

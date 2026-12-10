@@ -241,7 +241,7 @@ function tekst(x, y, innhold, str, bak, ekstra = "") {
 
 // Rammen sett forfra, sentrert i (0,0). Overkanten (y = -hh) er bretten.
 // modus: "forside" og "bakside" for dobbel ramme, "enkel" for ett lag
-function ramme(modus) {
+function ramme(modus, nr = "") {
   const bak = modus === "bakside", illu = modus === "illustrasjon", enkel = modus === "enkel" || illu;
   const R = RAMME, hb = R.bredde / 2, hh = R.hoyde / 2, yt = hb + R.klaff, s = R.klaffSmalning;
   const apX = R.bro / 2 + APNING.b / 2;
@@ -271,7 +271,8 @@ function ramme(modus) {
     <line class="brettelinje" x1="${hb}" y1="${-hh}" x2="${hb}" y2="${hh}"/>`}
     ${bak ? bakside : forside}
     ${enkel && !illu ? `${tekst(hb + R.klaff / 2, -6, "Nr.", 3.2, false, 'class="ramme-tekst"')}
-      <line x1="${hb + 5}" y1="4" x2="${yt - 4}" y2="4" stroke="var(--ramme-tekst)" stroke-width=".25"/>` : ""}`;
+      <line x1="${hb + 5}" y1="4" x2="${yt - 4}" y2="4" stroke="var(--ramme-tekst)" stroke-width=".25"/>
+      ${nr ? tekst(hb + R.klaff / 2, 0.8, nr, 4.5, false, 'class="ramme-tekst merke-tekst"') : ""}` : ""}`;
 }
 
 const ARM_STI = "M0,-8 H12 L110,-5 C138,-5 150,8 152,24 L142,27 C140,12 130,5 110,5 L12,8 H0 Z";
@@ -370,19 +371,21 @@ function synstavle() {
 }
 
 // To enkle rammer per A4-ark, hver med to armer
-function rammearkEnkel() {
+// nr: linsenumrene som står i «Nr.»-feltet, tom streng gir et tomt felt.
+// side: bunntekst, f.eks. "Side 10 av 14".
+function rammearkEnkel(nr = ["", ""], side = "") {
   const B = 210, H = 297, hh = RAMME.hoyde / 2;
-  const sett = (y0) => `
-    <g transform="translate(${B / 2} ${y0 + hh})">${ramme("enkel")}</g>
+  const sett = (y0, n) => `
+    <g transform="translate(${B / 2} ${y0 + hh})">${ramme("enkel", n)}</g>
     ${arm(B / 2 - 76, y0 + RAMME.hoyde + 12, false, false, true)}
     ${arm(B / 2 - 76, y0 + RAMME.hoyde + 50, false, true, true)}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${B}mm" height="${H}mm" viewBox="0 0 ${B} ${H}" aria-hidden="true">
     ${arkhode("Brilleramme", "Skriv ut på 250 g papir", 11)}
-    ${sett(17)}
-    ${sett(148)}
+    ${sett(17, nr[0])}
+    ${sett(148, nr[1])}
     <text x="12" y="${H - 15}" font-size="3" fill="#1a1a1a" font-family="Nunito Sans, sans-serif">Stiplet linje: rill og brett bakover. Heltrukken linje: klipp. Den ene armen er speilvendt: én til hver side. Se side 3.</text>
     <text x="12" y="${H - 19.5}" font-size="3" fill="#1a1a1a" font-family="Nunito Sans, sans-serif">Små opphold i klippelinjen er tabber, så laserkuttede deler blir sittende i arket. Klipper du for hånd, klipper du rett over dem.</text>
-    <text x="12" y="${H - 8}" font-size="2.8" fill="#555" font-family="Nunito Sans, sans-serif">Side 8 av 10 · Enkel ramme</text>
+    <text x="12" y="${H - 8}" font-size="2.8" fill="#555" font-family="Nunito Sans, sans-serif">${side ? side + " · " : ""}Ramme</text>
     <g transform="translate(${B - 128} ${H - 11})">${kalibreringSVG()}</g>
     <text x="${B - 25}" y="${H - 8}" font-size="2.8" fill="#555" font-family="Nunito Sans, sans-serif">= 100 mm</text>
   </svg>`;
@@ -428,10 +431,13 @@ function kalibrering() {
 function linsefront(linse) {
   const R = RAMME, hb = R.bredde / 2, hh = R.hoyde / 2, yt = hb + R.klaff, s = R.klaffSmalning;
   const apX = R.bro / 2 + APNING.b / 2;
-  // Bare fronten, uten sideklaffer: den festes på innsiden av rammen
-  const kant = `M${-hb},${-hh} H${hb} V${hh} H9 ` +
+  // Fronten med sideklaffer. Den stiplede linjen er der klaffene klippes bort
+  // når fronten skal i en ramme, eller brettes når den brukes uten ramme.
+  const kant = `M${hb},${-hh} L${yt},${-hh + s} V${hh - s} L${hb},${hh} H9 ` +
                `C8,${hh - 5} 4,${hh - 12} 0,${hh - 12} C-4,${hh - 12} -8,${hh - 5} -9,${hh} ` +
-               `H${-hb} Z`;
+               `H${-hb} L${-yt},${hh - s} V${-hh + s} L${-hb},${-hh} Z`;
+  const klaffTekst = (x) => ["Med ramme:", "klipp bort", "", "Uten ramme:", "brett"]
+    .map((t, i) => `<text x="${x}" y="${-7 + i * 3.4}" font-size="2.1" text-anchor="middle" fill="#888" font-family="sans-serif">${t}</text>`).join("");
   // Brukerens høyre øye står til venstre på arket (sett forfra)
   const apning = rrekt(0, 0, APNING.b, APNING.h, APNING.r);
   const glass = (cx, oye) => {
@@ -469,10 +475,13 @@ function linsefront(linse) {
     return `<defs><clipPath id="${klipp}"><path d="${apning}"/></clipPath></defs>
       <g transform="translate(${cx} 0)">${innhold}</g>`;
   }
-  const b = R.bredde + 1, h = R.hoyde + 1;
+  const b = 2 * yt + 1, h = R.hoyde + 1;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${b}mm" height="${h}mm" viewBox="${-b / 2} ${-h / 2} ${b} ${h}" aria-hidden="true">
     ${glass(-apX, "h")}${glass(apX, "v")}
     <path d="${kant}" fill="none" stroke="#000" stroke-width=".25"/>
+    <line class="brettelinje" x1="${-hb}" y1="${-hh}" x2="${-hb}" y2="${hh}"/>
+    <line class="brettelinje" x1="${hb}" y1="${-hh}" x2="${hb}" y2="${hh}"/>
+    ${klaffTekst(-hb - R.klaff / 2)}${klaffTekst(hb + R.klaff / 2)}
     <text x="0" y="${-hh + 4.5}" font-size="2.6" font-weight="700" text-anchor="middle" fill="#444" font-family="sans-serif">${linse.nr}</text>
     <text x="${-apX}" y="${-hh + 3.5}" font-size="2" text-anchor="middle" fill="#444" font-family="sans-serif">H · ${linse.kort}</text>
     <text x="${apX}" y="${-hh + 3.5}" font-size="2" text-anchor="middle" fill="#444" font-family="sans-serif">V · ${linse.kort}</text>
@@ -487,7 +496,9 @@ document.querySelectorAll("[data-frontark]").forEach((el) => {
   el.innerHTML = el.dataset.frontark.split(",").map(finnLinse).map(linsefront).join("");
 });
 document.querySelectorAll("[data-rammeark]").forEach((el) => { el.innerHTML = rammeark(); });
-document.querySelectorAll("[data-rammeark-enkel]").forEach((el) => { el.innerHTML = rammearkEnkel(); });
+document.querySelectorAll("[data-rammeark-enkel]").forEach((el) => {
+  el.innerHTML = rammearkEnkel((el.dataset.rammearkEnkel || ",").split(","), el.dataset.side || "");
+});
 document.querySelectorAll("[data-forsidebilde]").forEach((el) => { el.innerHTML = forsidebilde(); });
 document.querySelectorAll("[data-monteringstegning]").forEach((el) => { el.innerHTML = monteringstegning(); });
 document.querySelectorAll("[data-synstavle]").forEach((el) => { el.innerHTML = synstavle(); });
