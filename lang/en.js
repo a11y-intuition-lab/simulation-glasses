@@ -443,7 +443,7 @@ SimGlasses.addLanguage("en", {
   <table>
     <thead><tr><th>Page</th><th>Contents</th><th>Print on</th></tr></thead>
     <tbody>
-      <tr><td>{p:inserts-film}</td><td>Inserts 1–5 and three spares</td><td><strong>Transparency film</strong> that suits your printer</td></tr>
+      <tr><td>{p:inserts-film}</td><td>Inserts 1–5 and one spare</td><td><strong>Transparency film</strong> that suits your printer</td></tr>
       <tr><td>{p:inserts-paper}</td><td>Inserts 6–9 and two spares</td><td>Plain 80 gsm paper</td></tr>
     </tbody>
   </table>

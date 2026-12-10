@@ -532,7 +532,7 @@ const INNLEGG = {
   b: RAMME.bro + 2 * APNING.b + 2 * INNLEGG_MARG,   // 122
   h: APNING.h + 2 * INNLEGG_MARG,                    // 40
   r: APNING.r + INNLEGG_MARG,
-  flikB: 16, flikH: 5, flikR: 1.5,                   // grip tab on the top edge, centred
+  flikB: 16, flikH: 9, flikR: 1.5,                   // grip tab on the top edge, centred
   broH: 10,      // the two lens areas are joined only by a strip this high along the top,
   broR: 2,       // leaving the nose area free for the frame; fillet where strip meets lens
 };
@@ -617,7 +617,7 @@ const BOOKLETS = {
   ],
   print3d: [
     { id: "inserts-guide", kind: "prose" },
-    { id: "inserts-film", kind: "inserts", medium: "film", lenses: [1, 2, 3, 4, 5, "r", "r", "r"] },
+    { id: "inserts-film", kind: "inserts", medium: "film", lenses: [1, 2, 3, 4, 5, "r"] },
     { id: "inserts-paper", kind: "inserts", medium: "paper", lenses: [6, 7, 8, 9, "r", "r"] },
   ],
 };

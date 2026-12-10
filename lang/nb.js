@@ -443,7 +443,7 @@ SimGlasses.addLanguage("nb", {
   <table>
     <thead><tr><th>Side</th><th>Innhold</th><th>Skriv ut på</th></tr></thead>
     <tbody>
-      <tr><td>{p:inserts-film}</td><td>Innlegg 1–5 og tre reserver</td><td><strong>Overheadfilm</strong> som passer til skriveren</td></tr>
+      <tr><td>{p:inserts-film}</td><td>Innlegg 1–5 og én reserve</td><td><strong>Overheadfilm</strong> som passer til skriveren</td></tr>
       <tr><td>{p:inserts-paper}</td><td>Innlegg 6–9 og to reserver</td><td>Vanlig 80 g papir</td></tr>
     </tbody>
   </table>

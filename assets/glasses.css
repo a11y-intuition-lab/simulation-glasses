@@ -60,8 +60,8 @@ th { background: #f2f2f2; }
 .side.innleggside { padding-left: 9mm; padding-right: 9mm; }
 .side.ark.innleggside .sidefot { left: 9mm; right: 9mm; bottom: 8mm; }
 .innleggark {
-  display: grid; grid-template-columns: repeat(4, 46mm); grid-auto-rows: 123mm;
-  column-gap: 2mm; row-gap: 3mm; justify-content: center;
+  display: grid; grid-template-columns: repeat(3, 51mm); grid-auto-rows: 123mm;
+  column-gap: 12mm; row-gap: 3mm; justify-content: center;
 }
 .innleggark svg { display: block; }
 .synstavle { margin-top: 6mm; display: flex; justify-content: center; }
