@@ -36,7 +36,7 @@ translations can be added (see [Translating](#translating)).
 | [`lang/`](lang/) | One file per language with all text (`nb.js`), and the list of languages (`languages.js`). |
 | [`laser/frame-laser.svg`](laser/frame-laser.svg) | A4 sheet with two single frames for a laser cutter (red = cut, blue = score). |
 | [`laser/make-laser-file.mjs`](laser/make-laser-file.mjs) | Regenerates the laser file from `assets/glasses.js`: `node laser/make-laser-file.mjs` (add `--logo` to engrave the logo). |
-| [`docs/prior-art.md`](docs/prior-art.md) | Existing commercial and DIY simulation glasses. |
+| [`prior-art.html`](prior-art.html) | Existing commercial and DIY simulation glasses. |
 
 The pages are drawn with JavaScript when the file opens, so the booklets
 work straight from disk (`file://`) without a server or build step. All
@@ -120,7 +120,7 @@ Norwegian.
 
 ## Prior art
 
-See [docs/prior-art.md](docs/prior-art.md) for existing commercial and DIY
+See [prior-art.html](prior-art.html) for existing commercial and DIY
 simulation glasses.
 
 ## License
