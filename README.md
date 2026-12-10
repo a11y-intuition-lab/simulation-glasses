@@ -20,9 +20,9 @@ strategies. Use the glasses to find barriers in a design, then fix the
 design. They do not replace testing with people who have vision
 impairments.
 
-The booklet text is in Norwegian (bokmål) for now. An English version is
-on its way, and all text lives in one file per language, so more
-translations can be added (see [Translating](#translating)).
+The booklet is in English, with Norwegian (bokmål) as an alternative. All
+text lives in one file per language, so more translations can be added
+(see [Translating](#translating)).
 
 ## Contents
 
@@ -33,7 +33,7 @@ translations can be added (see [Translating](#translating)).
 | [`assets/glasses.js`](assets/glasses.js) | Geometry, SVG drawing and page builder for both booklets and the laser script. No human-language text. |
 | [`assets/glasses.css`](assets/glasses.css) | Styles for both booklets. |
 | [`assets/fonts/`](assets/fonts/) | Self-hosted Poppins and Nunito Sans (SIL OFL 1.1). |
-| [`lang/`](lang/) | One file per language with all text (`nb.js`), and the list of languages (`languages.js`). |
+| [`lang/`](lang/) | One file per language with all text (`en.js`, `nb.js`), and the list of languages (`languages.js`). |
 | [`laser/frame-laser.svg`](laser/frame-laser.svg) | A4 sheet with two single frames for a laser cutter (red = cut, blue = score). |
 | [`laser/make-laser-file.mjs`](laser/make-laser-file.mjs) | Regenerates the laser file from `assets/glasses.js`: `node laser/make-laser-file.mjs` (add `--logo` to engrave the logo). |
 | [`prior-art.html`](prior-art.html) | Existing commercial and DIY simulation glasses. |
@@ -88,8 +88,8 @@ and needs testing for the material.
 
 ## Translating
 
-1. Copy `lang/nb.js` to `lang/<code>.js` and change the code in the
-   `SimGlasses.addLanguage("nb", …)` call.
+1. Copy `lang/en.js` to `lang/<code>.js` and change the code in the
+   `SimGlasses.addLanguage("en", …)` call.
 2. Translate the values. Keep the keys, the HTML tags and the placeholders
    such as `{p:lenses}` (page numbers are filled in by the page builder).
 3. Add the language to `lang/languages.js`.
@@ -107,7 +107,6 @@ Norwegian.
 
 - Source list with research on disability simulation
 - Version, date and how to cite the booklet
-- English version
 - Blur lenses. Matte tape probably gives uneven results and has been left
   out. Alternatives to try: one layer of matte film, sanded film, reading
   glasses, and a reading chart for 40–50 cm
@@ -115,8 +114,8 @@ Norwegian.
 - Shop-bought safety glasses and a 3D-printed frame as alternatives to paper
 - Colour vision deficiency, which is better simulated on screen than with
   filters
-- The lens-to-WCAG mapping is a suggestion; the Norwegian criterion names
-  are taken from uu-tilsynet
+- The lens-to-WCAG mapping is a suggestion. English criterion names are
+  from WCAG 2.2 (W3C); the Norwegian names are taken from uu-tilsynet
 
 ## Prior art
 

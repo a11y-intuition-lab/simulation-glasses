@@ -14,5 +14,5 @@ Notes:
 - Google serves Nunito Sans as one variable file for all weights, so one file covers 400–800.
 - Latin subset only (U+0000-00FF and the common punctuation range, as declared in `fonts.css`). Other scripts fall back to `'Segoe UI', Arial, sans-serif`.
 - Licence: SIL Open Font License 1.1, see `OFL.txt`. The copyright lines there were written from the upstream
-  repositories' notices (itfoundry/Poppins, googlefonts/nunitosans) and not checked against the font files' name tables.
+  repositories' notices (itfoundry/Poppins, googlefonts/nunitosans).
 - Copyright lines in `OFL.txt` checked against google/fonts `ofl/poppins/OFL.txt` and `ofl/nunitosans/OFL.txt` (2026-10-10).
