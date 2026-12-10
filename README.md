@@ -20,20 +20,27 @@ strategies. Use the glasses to find barriers in a design, then fix the
 design. They do not replace testing with people who have vision
 impairments.
 
-The booklet is in Norwegian for now: see [`no/`](no/) and its
-[README](no/README.md). An English version is planned.
+The booklet text is in Norwegian (bokmål) for now. An English version is
+on its way, and all text lives in one file per language, so more
+translations can be added (see [Translating](#translating)).
 
 ## Contents
 
 | File | What it is |
 |---|---|
-| [`no/simuleringsbriller.html`](no/simuleringsbriller.html) | The 14-page booklet: guide, lens fronts and frames. Open in Chrome or Edge and print at 100 %. |
-| [`no/simuleringsbriller-alternativ.html`](no/simuleringsbriller-alternativ.html) | 4-page add-on: separate lenses, an eye chart and a two-layer frame. |
-| `no/simuleringsbriller.js`, `.css` | Shared drawing code and styles for both files and the laser script. |
-| [`no/ramme-laser.svg`](no/ramme-laser.svg) | A4 sheet with two single frames for a laser cutter (red = cut, blue = score). |
-| [`no/lag-laserfil.mjs`](no/lag-laserfil.mjs) | Regenerates the laser file from the booklet: `node lag-laserfil.mjs` (add `--logo` to engrave the logo). |
-| [`fonts/`](fonts/) | Self-hosted Poppins and Nunito Sans (SIL OFL 1.1). |
+| [`booklet.html`](booklet.html) | The 14-page booklet: guide, lens fronts and frames. Open in Chrome or Edge, pick a language (`booklet.html?lang=nb`) and print at 100 %. |
+| [`booklet-addon.html`](booklet-addon.html) | 4-page add-on: separate lenses, an eye chart and a two-layer frame. Same `?lang=` choice. |
+| [`assets/glasses.js`](assets/glasses.js) | Geometry, SVG drawing and page builder for both booklets and the laser script. No human-language text. |
+| [`assets/glasses.css`](assets/glasses.css) | Styles for both booklets. |
+| [`assets/fonts/`](assets/fonts/) | Self-hosted Poppins and Nunito Sans (SIL OFL 1.1). |
+| [`lang/`](lang/) | One file per language with all text (`nb.js`), and the list of languages (`languages.js`). |
+| [`laser/frame-laser.svg`](laser/frame-laser.svg) | A4 sheet with two single frames for a laser cutter (red = cut, blue = score). |
+| [`laser/make-laser-file.mjs`](laser/make-laser-file.mjs) | Regenerates the laser file from `assets/glasses.js`: `node laser/make-laser-file.mjs` (add `--logo` to engrave the logo). |
 | [`docs/prior-art.md`](docs/prior-art.md) | Existing commercial and DIY simulation glasses. |
+
+The pages are drawn with JavaScript when the file opens, so the booklets
+work straight from disk (`file://`) without a server or build step. All
+measurements are in millimetres.
 
 ## Lenses
 
@@ -66,10 +73,50 @@ flaps back instead.
 **Use transparency film made for your printer type.** Inkjet film in a
 laser printer can melt and damage the printer.
 
+The add-on (`booklet-addon.html`) has separate lenses for both eyes on
+film and 80 g paper, a rough eye chart for 3 metres, and a double frame on
+160–250 g paper with the lenses glued between the two layers.
+
+### Laser cutting
+
+`laser/frame-laser.svg` is an A4 sheet with two single frames for a laser
+cutter. Red is cut, blue is score. The cut lines have small tabs, so the
+parts stay in the sheet and can be handed out as a kit. Regenerate it with
+`node laser/make-laser-file.mjs`, or `node laser/make-laser-file.mjs --logo`
+to engrave the logo. The tab width (`TAB`) is set in `assets/glasses.js`
+and needs testing for the material.
+
+## Translating
+
+1. Copy `lang/nb.js` to `lang/<code>.js` and change the code in the
+   `SimGlasses.addLanguage("nb", …)` call.
+2. Translate the values. Keep the keys, the HTML tags and the placeholders
+   such as `{p:lenses}` (page numbers are filled in by the page builder).
+3. Add the language to `lang/languages.js`.
+4. Open `booklet.html?lang=<code>` and check that the text fits each page.
+
+If a language file is missing, the booklet falls back to English, then
+Norwegian.
+
 ## Safety
 
 - Do not walk, use stairs, cycle or drive while wearing the glasses.
 - Sit down, and take them off if you feel dizzy or get a headache.
+
+## Roadmap
+
+- Source list with research on disability simulation
+- Version, date and how to cite the booklet
+- English version
+- Blur lenses. Matte tape probably gives uneven results and has been left
+  out. Alternatives to try: one layer of matte film, sanded film, reading
+  glasses, and a reading chart for 40–50 cm
+- Child size (frame printed at 90 %, lenses at the same scale)
+- Shop-bought safety glasses and a 3D-printed frame as alternatives to paper
+- Colour vision deficiency, which is better simulated on screen than with
+  filters
+- The lens-to-WCAG mapping is a suggestion; the Norwegian criterion names
+  are taken from uu-tilsynet
 
 ## Prior art
 
@@ -79,5 +126,5 @@ simulation glasses.
 ## License
 
 - Templates, images and text: [CC BY 4.0](LICENSE-CC-BY-4.0.txt)
-- Code (`no/lag-laserfil.mjs` and the script in the booklet): [MIT](LICENSE-MIT.txt)
-- Fonts: SIL Open Font License 1.1, see [`fonts/OFL.txt`](fonts/OFL.txt)
+- Code (`assets/glasses.js`, `laser/make-laser-file.mjs`): [MIT](LICENSE-MIT.txt)
+- Fonts: SIL Open Font License 1.1, see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)
