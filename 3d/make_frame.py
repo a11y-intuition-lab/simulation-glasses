@@ -189,18 +189,18 @@ def arm_polygon():
 
 def clip_profile():
     """The clip seen along the hinge axis: x = along the arm (0 = front end),
-    z = across the arm (0 = inner side, the opening faces outwards). The
-    inner front corner is round so the arm can fold in; the square outer front
-    corner meets the stop block when the arm is open."""
+    z = across the arm (0 = outer side, where the arm lies; the opening faces
+    inwards). The inner front corner is round so the arm can fold in; the
+    square outer front corner meets the stop block when the arm is open."""
     c = CLIP_R
-    body = unary_union([Point(c, c).buffer(c, quad_segs=SEG), box(c, 0, 2 * c, 2 * c), box(0, c, 2 * c, 2 * c)])
+    body = unary_union([Point(c, c).buffer(c, quad_segs=SEG), box(c, 0, 2 * c, 2 * c), box(0, 0, 2 * c, c)])
     return body.difference(Point(c, c).buffer(HOLE_R, quad_segs=SEG)) \
                .difference(box(c - CLIP_OPEN / 2, c, c + CLIP_OPEN / 2, 2 * c + 1))
 
 
 def arm():
-    """One arm as printed, flat, clip opening up. This is the left arm; the
-    right arm is its mirror image."""
+    """One arm as printed, flat, clip opening up. This is the right arm; the
+    left arm is its mirror image. The arm lies on the outside of the hinge."""
     reach = 2 * CLIP_R + 6          # keep the arm low near the hinge so it clears the lugs
     poly = arm_polygon().difference(box(-1, -30, reach, -CLIP_H / 2)).difference(box(-1, CLIP_H / 2, reach, 30))
     poly = poly.difference(box(-1, -30, 2 * CLIP_R - 0.01, 30))
@@ -223,8 +223,8 @@ def assembled(fr, ar):
     """The arms clipped on the bars, open, for the viewer only."""
     bz = PLATE + BAR_BACK
     a = to_trimesh(ar)
-    # print frame -> worn: x (along arm) -> z (backwards), z (across) -> x (outwards), y stays
-    m = np.array([[0, 0, 1, FRONT_HB - 2 * CLIP_R], [0, 1, 0, -ARM_Y], [1, 0, 0, bz - CLIP_R], [0, 0, 0, 1]], float)
+    # print frame -> worn: x (along arm) -> z (backwards), z (across) -> x (inwards), y stays
+    m = np.array([[0, 0, -1, FRONT_HB], [0, 1, 0, -ARM_Y], [1, 0, 0, bz - CLIP_R], [0, 0, 0, 1]], float)
     right = a.copy(); right.apply_transform(m)
     left = right.copy(); left.apply_transform(np.diag([-1.0, 1, 1, 1]))
     return trimesh.util.concatenate([to_trimesh(fr), right, left])
@@ -239,7 +239,7 @@ def pack(mesh):
 
 def main():
     fr, ar = front(), arm()
-    for name, man in (("frame-front", fr), ("arm-left", ar), ("arm-right", ar.mirror((0, 1, 0)))):
+    for name, man in (("frame-front", fr), ("arm-right", ar), ("arm-left", ar.mirror((0, 1, 0)))):
         t = to_trimesh(man)
         assert man.status().name == "NoError" and man.genus() >= 0 and t.is_watertight, name
         t.export(HERE / f"{name}.stl")
