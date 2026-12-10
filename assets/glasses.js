@@ -26,6 +26,11 @@ function rrekt(cx, cy, b, h, r) {
          `V${y0 + r} A${r},${r} 0 0 1 ${x0 + r},${y0} Z`;
 }
 
+// The nose curve at the bottom of the frame: from x = 9 up to 12 mm above the
+// bottom edge at x = 0 and down to x = -9. yb: y of the bottom edge.
+// Starts with H9 from the current point and ends with a space.
+const neseKurve = (yb) => `H9 C8,${yb - 5} 4,${yb - 12} 0,${yb - 12} C-4,${yb - 12} -8,${yb - 5} -9,${yb} `;
+
 // Tabs: short uncut bits so the parts stay in the sheet when the single frame
 // is laser cut (see laser/make-laser-file.mjs). They also show on the printout.
 const TAB = 0.8;        // width of each tab in mm. Adjust for the material.
@@ -273,8 +278,7 @@ function ramme(modus, nr = "") {
   const apX = R.bro / 2 + APNING.b / 2;
   // Double frame: the top edge between -hb and hb is the fold and is drawn dashed.
   // Single frame: the top edge is an ordinary cutting edge.
-  const kant = `M${hb},${-hh} L${yt},${-hh + s} V${hh - s} L${hb},${hh} H9 ` +
-               `C8,${hh - 5} 4,${hh - 12} 0,${hh - 12} C-4,${hh - 12} -8,${hh - 5} -9,${hh} ` +
+  const kant = `M${hb},${-hh} L${yt},${-hh + s} V${hh - s} L${hb},${hh} ${neseKurve(hh)}` +
                `H${-hb} L${-yt},${hh - s} V${-hh + s} L${-hb},${-hh}`;
   const apninger = rrekt(-apX, 0, APNING.b, APNING.h, APNING.r) + " " + rrekt(apX, 0, APNING.b, APNING.h, APNING.r);
   const forside = `
@@ -358,8 +362,7 @@ function monteringstegning() {
   const R = RAMME, hb = R.bredde / 2, hh = R.hoyde / 2, yt = hb + R.klaff, s = R.klaffSmalning;
   const apX = R.bro / 2 + APNING.b / 2;
   const glue = nyId("glue");
-  const omriss = `M${-hb},${-hh} H${hb} L${yt},${-hh + s} V${hh - s} L${hb},${hh} H9 ` +
-                 `C8,${hh - 5} 4,${hh - 12} 0,${hh - 12} C-4,${hh - 12} -8,${hh - 5} -9,${hh} ` +
+  const omriss = `M${-hb},${-hh} H${hb} L${yt},${-hh + s} V${hh - s} L${hb},${hh} ${neseKurve(hh)}` +
                  `H${-hb} L${-yt},${hh - s} V${-hh + s} Z`;
   const apninger = rrekt(-apX, 0, APNING.b, APNING.h, APNING.r) + " " + rrekt(apX, 0, APNING.b, APNING.h, APNING.r);
   const linse = (cx) => `<path d="${rrekt(cx, 0, LINSE.b, LINSE.h, LINSE.r)}" fill="none" stroke="#1c516b" stroke-width=".6" stroke-dasharray="1.6 1"/>`;
@@ -457,6 +460,34 @@ function kalibrering() {
     <line x1="0" y1="3" x2="100" y2="3" stroke="#000" stroke-width=".4"/>${streker}</svg><span>${T.svg.scale}</span>`;
 }
 
+// Paper front: paper is opaque, so whatever should be seen through must be cut out.
+// The pattern is drawn in the opening only. Grey area = cut out.
+// Used by the lens fronts and the paper inserts. cx: centre of the opening.
+function papirglass(linse, cx, oye, nese) {
+  const apning = rrekt(0, 0, APNING.b, APNING.h, APNING.r);
+  const klipp = nyId("pfront"), apen = nyId("apen");
+  const halv = linse.monster === "halvVenstre" ? -1 : linse.monster === "halvHoyre" ? 1 : 0;
+  let innhold = "";
+  if (halv) {
+    // The open half is opposite the black one (see monstre.halvVenstre/halvHoyre)
+    const x0 = halv < 0 ? -30 : 0;
+    innhold = `<defs><clipPath id="${apen}"><rect x="${x0}" y="-25" width="30" height="50"/></clipPath></defs>
+      <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese)}
+        <rect x="${x0}" y="-25" width="30" height="50" fill="#e6e6e6"/></g>
+      <g clip-path="url(#${apen})"><path d="${apning}" fill="none" stroke="#000" stroke-width=".3"/></g>
+      <line x1="0" y1="${-APNING.h / 2}" x2="0" y2="${APNING.h / 2}" stroke="#000" stroke-width=".3"/>
+      <text x="${x0 + 15}" y="1" font-size="2.6" text-anchor="middle" fill="#888" font-family="sans-serif">${T.svg.cutOut}</text>`;
+  } else if (linse.monster === "tunnel") {
+    innhold = `<g clip-path="url(#${klipp})">${monstre.tunnel()}</g>
+      <path d="${apning}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>`;
+  } else {
+    innhold = `<path d="${apning}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>
+      <text x="0" y="1" font-size="2.4" text-anchor="middle" fill="#888" font-family="sans-serif">${T.svg.doNotCut}</text>`;
+  }
+  return `<defs><clipPath id="${klipp}"><path d="${apning}"/></clipPath></defs>
+    <g transform="translate(${cx} 0)">${innhold}</g>`;
+}
+
 // Lens front: the whole front in one piece, with both glasses and the side flaps.
 // Same outline as the single frame. The pattern is drawn in the lens area (3 mm larger
 // than the opening), and the opening is shown with a thin dashed line.
@@ -465,48 +496,21 @@ function linsefront(linse) {
   const apX = R.bro / 2 + APNING.b / 2;
   // The front with side flaps. The dashed line is where the flaps are cut off
   // when the front goes in a frame, or folded when it is used without a frame.
-  const kant = `M${hb},${-hh} L${yt},${-hh + s} V${hh - s} L${hb},${hh} H9 ` +
-               `C8,${hh - 5} 4,${hh - 12} 0,${hh - 12} C-4,${hh - 12} -8,${hh - 5} -9,${hh} ` +
+  const kant = `M${hb},${-hh} L${yt},${-hh + s} V${hh - s} L${hb},${hh} ${neseKurve(hh)}` +
                `H${-hb} L${-yt},${hh - s} V${-hh + s} L${-hb},${-hh} Z`;
   const klaffTekst = (x) => T.svg.flap
     .map((t, i) => `<text x="${x}" y="${-7 + i * 3.4}" font-size="2.1" text-anchor="middle" fill="#888" font-family="sans-serif">${t}</text>`).join("");
   // The user's right eye is to the left on the sheet (seen from the front)
-  const apning = rrekt(0, 0, APNING.b, APNING.h, APNING.r);
   const glass = (cx, oye) => {
     const klipp = nyId("front");
     const nese = oye === "h" ? 1 : -1;
-    if (linse.medium === "paper") return papirglass(cx, oye, nese);
+    if (linse.medium === "paper") return papirglass(linse, cx, oye, nese);
     return `<defs><clipPath id="${klipp}"><path d="${rrekt(0, 0, LINSE.b, LINSE.h, LINSE.r)}"/></clipPath></defs>
       <g transform="translate(${cx} 0)">
         <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese)}</g>
         <path d="${rrekt(0, 0, APNING.b, APNING.h, APNING.r)}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>
       </g>`;
   };
-  // Paper front: paper is opaque, so whatever should be seen through must be cut out.
-  // The pattern is drawn in the opening only. Grey area = cut out.
-  function papirglass(cx, oye, nese) {
-    const klipp = nyId("pfront"), apen = nyId("apen");
-    const halv = linse.monster === "halvVenstre" ? -1 : linse.monster === "halvHoyre" ? 1 : 0;
-    let innhold = "";
-    if (halv) {
-      // The open half is opposite the black one (see monstre.halvVenstre/halvHoyre)
-      const x0 = halv < 0 ? -30 : 0;
-      innhold = `<defs><clipPath id="${apen}"><rect x="${x0}" y="-25" width="30" height="50"/></clipPath></defs>
-        <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese)}
-          <rect x="${x0}" y="-25" width="30" height="50" fill="#e6e6e6"/></g>
-        <g clip-path="url(#${apen})"><path d="${apning}" fill="none" stroke="#000" stroke-width=".3"/></g>
-        <line x1="0" y1="${-APNING.h / 2}" x2="0" y2="${APNING.h / 2}" stroke="#000" stroke-width=".3"/>
-        <text x="${x0 + 15}" y="1" font-size="2.6" text-anchor="middle" fill="#888" font-family="sans-serif">${T.svg.cutOut}</text>`;
-    } else if (linse.monster === "tunnel") {
-      innhold = `<g clip-path="url(#${klipp})">${monstre.tunnel()}</g>
-        <path d="${apning}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>`;
-    } else {
-      innhold = `<path d="${apning}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>
-        <text x="0" y="1" font-size="2.4" text-anchor="middle" fill="#888" font-family="sans-serif">${T.svg.doNotCut}</text>`;
-    }
-    return `<defs><clipPath id="${klipp}"><path d="${apning}"/></clipPath></defs>
-      <g transform="translate(${cx} 0)">${innhold}</g>`;
-  }
   const b = 2 * yt + 1, h = R.hoyde + 1;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${b}mm" height="${h}mm" viewBox="${-b / 2} ${-h / 2} ${b} ${h}" aria-hidden="true">
     ${glass(-apX, "h")}${glass(apX, "v")}
@@ -517,6 +521,64 @@ function linsefront(linse) {
     <text x="0" y="${-hh + 4.5}" font-size="2.6" font-weight="700" text-anchor="middle" fill="#444" font-family="sans-serif">${linse.nr}</text>
     <text x="${-apX}" y="${-hh + 3.5}" font-size="2" text-anchor="middle" fill="#444" font-family="sans-serif">${T.svg.eyeRight} · ${linse.short}</text>
     <text x="${apX}" y="${-hh + 3.5}" font-size="2" text-anchor="middle" fill="#444" font-family="sans-serif">${T.svg.eyeLeft} · ${linse.short}</text>
+  </svg>`;
+}
+
+// Insert for a 3D-printed frame: one piece of film or paper per lens that covers
+// both openings and the bridge, and slides into a slot on the back of the frame
+// front, tab up. Derived from the frame: the openings plus a margin all round.
+const INNLEGG_MARG = 3;   // margin around the openings, in mm
+const INNLEGG = {
+  b: RAMME.bro + 2 * APNING.b + 2 * INNLEGG_MARG,   // 122
+  h: APNING.h + 2 * INNLEGG_MARG,                    // 40
+  r: APNING.r + INNLEGG_MARG,
+  flikB: 16, flikH: 5, flikR: 1.5,                   // grip tab on the top edge, centred
+};
+
+// Outline of the insert with the tab and the nose notch (the frame's nose curve,
+// which stays within |x| <= 9, inside the bridge). Centred on (0, 0).
+function innleggKant() {
+  const { b, h, r, flikB, flikH, flikR } = INNLEGG;
+  const hb = b / 2, hh = h / 2, fb = flikB / 2, ft = -hh - flikH;
+  return `M${-hb + r},${-hh} H${-fb} V${ft + flikR} A${flikR},${flikR} 0 0 1 ${-fb + flikR},${ft} ` +
+         `H${fb - flikR} A${flikR},${flikR} 0 0 1 ${fb},${ft + flikR} V${-hh} H${hb - r} ` +
+         `A${r},${r} 0 0 1 ${hb},${-hh + r} V${hh - r} A${r},${r} 0 0 1 ${hb - r},${hh} ${neseKurve(hh)}` +
+         `H${-hb + r} A${r},${r} 0 0 1 ${-hb},${hh - r} V${-hh + r} A${r},${r} 0 0 1 ${-hb + r},${-hh} Z`;
+}
+
+// One insert, seen from the front (the user's right eye on the left), drawn
+// rotated 90° so it stands upright on the sheet with the tab to the left.
+// medium: "film" draws the pattern over the whole lens area as on the film fronts,
+// "paper" uses the paper front treatment (see papirglass).
+function innleggSVG(linse, medium) {
+  const { b, h, flikB, flikH } = INNLEGG;
+  const hh = h / 2;
+  const apX = RAMME.bro / 2 + APNING.b / 2;
+  const glass = (cx, oye) => {
+    const nese = oye === "h" ? 1 : -1;
+    if (medium === "paper") return papirglass(linse, cx, oye, nese);
+    const klipp = nyId("innlegg");
+    return `<defs><clipPath id="${klipp}"><path d="${rrekt(0, 0, LINSE.b, LINSE.h, LINSE.r)}"/></clipPath></defs>
+      <g transform="translate(${cx} 0)">
+        <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese)}</g>
+        <path d="${rrekt(0, 0, APNING.b, APNING.h, APNING.r)}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>
+      </g>`;
+  };
+  // Eye letters in the margin above each opening, with a light halo so they read on dark patterns
+  const oyeY = -APNING.h / 2 - 0.8;
+  const oyeTekst = (x, t) => `<text x="${x}" y="${oyeY}" font-size="2" font-weight="700" text-anchor="middle" fill="#444" stroke="#fff" stroke-width=".5" paint-order="stroke" font-family="sans-serif">${t}</text>`;
+  // Tab text: number and short name. Squeezed only if it would not fit.
+  const flikTekst = `${linse.nr} ${linse.short}`.trim();
+  const plass = flikB - 2, fs = 1.8;
+  const klem = flikTekst.length * fs * 0.52 > plass ? ` textLength="${plass}" lengthAdjust="spacingAndGlyphs"` : "";
+  const vb = [-hh - flikH - .5, -b / 2 - .5, h + flikH + 1, b + 1];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${vb[2]}mm" height="${vb[3]}mm" viewBox="${vb.join(" ")}" aria-hidden="true">
+    <g transform="rotate(-90)">
+      ${glass(-apX, "h")}${glass(apX, "v")}
+      ${oyeTekst(-apX, T.svg.eyeRight)}${oyeTekst(apX, T.svg.eyeLeft)}
+      <text x="0" y="${-hh - flikH / 2 + fs * 0.35}" font-size="${fs}" text-anchor="middle" fill="#444" font-family="sans-serif"${klem}><tspan font-weight="700">${linse.nr}</tspan> ${linse.short}</text>
+      <path class="innlegg-kant" d="${innleggKant()}" fill="none" stroke="#000" stroke-width=".25"/>
+    </g>
   </svg>`;
 }
 
@@ -546,6 +608,11 @@ const BOOKLETS = {
     { id: "lenses-film", kind: "lensSheet", lenses: [1, 2, 3, 4, 5, "r"] },
     { id: "lenses-paper", kind: "lensSheet", lenses: [6, 7, 8, 9], two: true, eyeChart: true },
     { id: "double-frame", kind: "doubleFrame" },
+  ],
+  print3d: [
+    { id: "inserts-guide", kind: "prose" },
+    { id: "inserts-film", kind: "inserts", medium: "film", lenses: [1, 2, 3, 4, 5, "r", "r", "r"] },
+    { id: "inserts-paper", kind: "inserts", medium: "paper", lenses: [6, 7, 8, 9, "r", "r"] },
   ],
 };
 
@@ -623,6 +690,13 @@ function buildPage(page, n, total) {
   ${page.eyeChart ? `<div class="synstavle">${synstavle()}</div>` : ""}
   ${sidefot(pageFooter(t.footer, n, total))}
 </section>`;
+    case "inserts":
+      return `<section class="side ark innleggside" aria-labelledby="${hid}">
+  ${sidehode(hid, t.title, t.medium)}
+  <p class="arkhjelp">${t.help}</p>
+  <div class="innleggark">${page.lenses.map(finnLinse).map((l) => innleggSVG(l, page.medium)).join("")}</div>
+  ${sidefot(pageFooter(t.footer, n, total))}
+</section>`;
     case "frame": {
       const f = T.frameSheet;
       const [a, b] = page.lenses;
@@ -691,7 +765,7 @@ function injectLogo() {
   document.body.prepend(holder.firstChild);
 }
 
-// Builds a whole booklet ("main" or "addon") into <main> in the given language
+// Builds a whole booklet ("main", "addon" or "print3d") into <main> in the given language
 function buildBooklet(booklet, code) {
   T = LANGUAGES[code];
   document.documentElement.lang = code;
@@ -748,13 +822,14 @@ const SimGlasses = {
   // SVG strings for previews. They need assets/glasses.css for the dashed lines.
   lensFrontSVG: (nr, code) => withLanguage(code, () => linsefront(finnLinse(nr))),
   lensSVG: (nr, eye, code) => withLanguage(code, () => linseSVG(finnLinse(nr), eye === "left" ? "v" : "h")),
+  insertSVG: (nr, medium, code) => withLanguage(code, () => innleggSVG(finnLinse(nr), medium)),
   coverPictureSVG: (code) => withLanguage(code, () => forsidebilde()),
   logoSymbol: LOGO_SYMBOL,
   injectLogo,
 };
 window.SimGlasses = SimGlasses;
 
-// Pages with <body data-booklet="main|addon"> build themselves from ?lang=
+// Pages with <body data-booklet="main|addon|print3d"> build themselves from ?lang=
 document.addEventListener("DOMContentLoaded", () => {
   const booklet = document.body.dataset.booklet;
   if (!booklet || !BOOKLETS[booklet]) return;

@@ -6,8 +6,8 @@
 //   2. Translate the values. Keep every key, all HTML tags and attributes
 //      (class="...", id="linseoversikt") and every placeholder unchanged.
 //   3. Add the language to lang/languages.js (code and native name).
-//   4. Open booklet.html?lang=<code> and booklet-addon.html?lang=<code> and
-//      check that the text fits on each page.
+//   4. Open booklet.html?lang=<code>, booklet-addon.html?lang=<code> and
+//      booklet-3d.html?lang=<code> and check that the text fits on each page.
 //
 // Placeholders, filled in by assets/glasses.js:
 //   {p:start}           page number of a page in this booklet, e.g. 2
@@ -20,6 +20,7 @@
 // Page ids, main booklet: cover, start, build, test, lenses, teachers, tasks,
 // fronts-film, fronts-paper, frames (frame-1 … frame-5).
 // Page ids, add-on: guide, lenses-film, lenses-paper, double-frame.
+// Page ids, 3D-frame inserts: inserts-guide, inserts-film, inserts-paper.
 // Never write page numbers as plain digits: the page order may change.
 
 SimGlasses.addLanguage("nb", {
@@ -27,6 +28,7 @@ SimGlasses.addLanguage("nb", {
   title: {
     main: "Simuleringsbriller – utskriftsmal · A11y Intuition Lab",
     addon: "Simuleringsbriller, alternativ: enkeltlinser og dobbel ramme · A11y Intuition Lab",
+    print3d: "Simuleringsbriller, alternativ: innlegg for 3D-printet ramme · A11y Intuition Lab",
   },
 
   ui: {
@@ -47,7 +49,7 @@ SimGlasses.addLanguage("nb", {
   decimalSeparator: ",",
   media: { film: "Film", paper: "Papir" },
 
-  // Lens texts, keyed by lens number. "R" is the spare lens on the add-on film sheet.
+  // Lens texts, keyed by lens number. "R" is the spare lens or insert.
   lenses: {
     1: { short: "Grå stær", name: "Grå stær (katarakt)",
       what: "Tåkete, gulnet syn med blending og lav kontrast.",
@@ -427,6 +429,52 @@ SimGlasses.addLanguage("nb", {
       medium: "Skriv ut på 160–250 g papir",
       note: "Brett på midten med trykket ut og klipp gjennom begge lag. Lim og linser: se side {p:guide}.",
       footer: "Dobbel ramme",
+    },
+
+    // ---------- Inserts for a 3D-printed frame ----------
+    "inserts-guide": {
+      title: "Alternativ: innlegg for 3D-printet ramme",
+      footer: "Slik gjør du",
+      html: `
+  <p class="ingress">Et tillegg til heftet <strong>Simuleringsbriller</strong>. Innleggene er for en 3D-printet ramme som fortsatt er under utvikling. Filene til 3D-rammen kommer senere.</p>
+  <p>Hvert innlegg er ett lite stykke som dekker begge åpningene og broen. Det skyves inn i en spalte bak på rammefronten, så du kan bytte linse raskt.</p>
+
+  <h3>Dette skriver du ut</h3>
+  <table>
+    <thead><tr><th>Side</th><th>Innhold</th><th>Skriv ut på</th></tr></thead>
+    <tbody>
+      <tr><td>{p:inserts-film}</td><td>Innlegg 1–5 og tre reserver</td><td><strong>Overheadfilm</strong> som passer til skriveren</td></tr>
+      <tr><td>{p:inserts-paper}</td><td>Innlegg 6–9 og to reserver</td><td>Vanlig 80 g papir</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Lag innleggene</h3>
+  <ol>
+    <li>Skriv ut i faktisk størrelse (100 %) og sjekk at målestreken er 100 mm.</li>
+    <li>Klipp ut hvert innlegg langs den heltrukne linjen. Fliken er til å holde i og kan klippes bort.</li>
+    <li>På papirinnleggene skjærer du ut de grå feltene (linse 7 og 8) og stikker hull i den hvite sirkelen (linse 6). Ikke skjær ut linse 9: papiret er linsen.</li>
+    <li>Skyv innlegget inn i spalten bak på rammen, med fliken opp.</li>
+  </ol>
+  <p>Etterarbeidet for hver linse (tape, filter) står i tabellen på side {main:lenses} i hovedheftet.</p>
+
+  <div class="boks viktig">
+    <p><strong>Trygghet:</strong> Ikke gå i trapper eller trafikk med brillene på (se side {main:test} i hovedheftet).</p>
+    <p><strong>Et verktøy for å finne barrierer, ikke en opplevelse av å ha en funksjonsnedsettelse:</strong> bruk brillene til å finne barrierer i en løsning, slik det står på side {main:test} i hovedheftet.</p>
+  </div>`,
+    },
+
+    "inserts-film": {
+      title: "Innlegg 1–5 og reserver",
+      medium: "Skriv ut på overheadfilm",
+      help: "Sett forfra med fliken opp: H = høyre øye, V = venstre øye. Klipp langs den heltrukne linjen. Fliken kan klippes bort. Reservene er blanke.",
+      footer: "Overheadfilm",
+    },
+
+    "inserts-paper": {
+      title: "Innlegg 6–9 og reserver",
+      medium: "Skriv ut på vanlig 80 g papir",
+      help: "Sett forfra med fliken opp. Klipp langs den heltrukne linjen, og skjær ut de grå feltene. Linse 6: stikk hull i den hvite sirkelen. Linse 9 og reservene: ikke skjær ut, papiret er linsen.",
+      footer: "Papir",
     },
   },
 });

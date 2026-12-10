@@ -6,8 +6,8 @@
 //   2. Translate the values. Keep every key, all HTML tags and attributes
 //      (class="...", id="linseoversikt") and every placeholder unchanged.
 //   3. Add the language to lang/languages.js (code and native name).
-//   4. Open booklet.html?lang=<code> and booklet-addon.html?lang=<code> and
-//      check that the text fits on each page.
+//   4. Open booklet.html?lang=<code>, booklet-addon.html?lang=<code> and
+//      booklet-3d.html?lang=<code> and check that the text fits on each page.
 //
 // Placeholders, filled in by assets/glasses.js:
 //   {p:start}           page number of a page in this booklet, e.g. 2
@@ -20,6 +20,7 @@
 // Page ids, main booklet: cover, start, build, test, lenses, teachers, tasks,
 // fronts-film, fronts-paper, frames (frame-1 … frame-5).
 // Page ids, add-on: guide, lenses-film, lenses-paper, double-frame.
+// Page ids, 3D-frame inserts: inserts-guide, inserts-film, inserts-paper.
 // Never write page numbers as plain digits: the page order may change.
 
 SimGlasses.addLanguage("en", {
@@ -27,6 +28,7 @@ SimGlasses.addLanguage("en", {
   title: {
     main: "Simulation glasses – printable template · A11y Intuition Lab",
     addon: "Simulation glasses, alternative: single lenses and double frame · A11y Intuition Lab",
+    print3d: "Simulation glasses, alternative: inserts for a 3D-printed frame · A11y Intuition Lab",
   },
 
   ui: {
@@ -47,7 +49,7 @@ SimGlasses.addLanguage("en", {
   decimalSeparator: ".",
   media: { film: "Film", paper: "Paper" },
 
-  // Lens texts, keyed by lens number. "R" is the spare lens on the add-on film sheet.
+  // Lens texts, keyed by lens number. "R" is the spare lens or insert.
   lenses: {
     1: { short: "Cataract", name: "Cataract",
       what: "Cloudy, yellowed vision with glare and low contrast.",
@@ -427,6 +429,52 @@ SimGlasses.addLanguage("en", {
       medium: "Print on 160–250 gsm paper",
       note: "Fold in half with the print outwards and cut through both layers. Glue and lenses: see page {p:guide}.",
       footer: "Double frame",
+    },
+
+    // ---------- Inserts for a 3D-printed frame ----------
+    "inserts-guide": {
+      title: "Alternative: inserts for a 3D-printed frame",
+      footer: "How to",
+      html: `
+  <p class="ingress">An add-on to the booklet <strong>Simulation glasses</strong>. The inserts are for a 3D-printed frame that is still under development. The files for the 3D frame will follow.</p>
+  <p>Each insert is one small piece that covers both openings and the bridge. It slides into a slot on the back of the frame front, so you can swap lenses quickly.</p>
+
+  <h3>What to print</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Contents</th><th>Print on</th></tr></thead>
+    <tbody>
+      <tr><td>{p:inserts-film}</td><td>Inserts 1–5 and three spares</td><td><strong>Transparency film</strong> that suits your printer</td></tr>
+      <tr><td>{p:inserts-paper}</td><td>Inserts 6–9 and two spares</td><td>Plain 80 gsm paper</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Make the inserts</h3>
+  <ol>
+    <li>Print at actual size (100%) and check that the scale bar measures 100 mm.</li>
+    <li>Cut out each insert along the solid line. The tab is for gripping and can be cut off.</li>
+    <li>On the paper inserts, cut out the grey areas (lenses 7 and 8) and pierce the white circle (lens 6). Do not cut out lens 9: the paper is the lens.</li>
+    <li>Slide the insert into the slot on the back of the frame, tab up.</li>
+  </ol>
+  <p>The finishing steps for each lens (tape, filter) are in the table on page {main:lenses} of the main booklet.</p>
+
+  <div class="boks viktig">
+    <p><strong>Safety:</strong> Do not climb stairs or go near traffic with the glasses on (see page {main:test} of the main booklet).</p>
+    <p><strong>A barrier-finding tool, not a disability experience:</strong> use the glasses to find barriers in a design, as described on page {main:test} of the main booklet.</p>
+  </div>`,
+    },
+
+    "inserts-film": {
+      title: "Inserts 1–5 and spares",
+      medium: "Print on transparency film",
+      help: "Seen from the front with the tab up: R = right eye, L = left eye. Cut along the solid line; the tab is optional. The spares are blank.",
+      footer: "Transparency film",
+    },
+
+    "inserts-paper": {
+      title: "Inserts 6–9 and spares",
+      medium: "Print on plain 80 gsm paper",
+      help: "Seen from the front with the tab up. Cut along the solid line and cut out the grey areas. Lens 6: pierce the white circle. Lens 9 and the spares: do not cut out, the paper is the lens.",
+      footer: "Paper",
     },
   },
 });

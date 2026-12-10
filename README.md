@@ -30,8 +30,9 @@ text lives in one file per language, so more translations can be added
 |---|---|
 | [`booklet.html`](booklet.html) | The 14-page booklet: guide, lens fronts and frames. Open in a browser, pick a language (`booklet.html?lang=nb`) and print at 100 %. |
 | [`booklet-addon.html`](booklet-addon.html) | 4-page add-on: separate lenses, an eye chart and a two-layer frame. Same `?lang=` choice. |
-| [`assets/glasses.js`](assets/glasses.js) | Geometry, SVG drawing and page builder for both booklets and the laser script. No human-language text. |
-| [`assets/glasses.css`](assets/glasses.css) | Styles for both booklets. |
+| [`booklet-3d.html`](booklet-3d.html) | 3-page add-on, in progress: one small film or paper insert per lens for a 3D-printed frame. Same `?lang=` choice. |
+| [`assets/glasses.js`](assets/glasses.js) | Geometry, SVG drawing and page builder for all three booklets and the laser script. No human-language text. |
+| [`assets/glasses.css`](assets/glasses.css) | Styles for the booklets. |
 | [`assets/fonts/`](assets/fonts/) | Self-hosted Poppins and Nunito Sans (SIL OFL 1.1). |
 | [`lang/`](lang/) | One file per language with all text (`en.js`, `nb.js`), and the list of languages (`languages.js`). |
 | [`laser/frame-laser.svg`](laser/frame-laser.svg) | A4 sheet with two single frames for a laser cutter (red = cut, blue = score). |
@@ -76,6 +77,13 @@ laser printer can melt and damage the printer.
 The add-on (`booklet-addon.html`) has separate lenses for both eyes on
 film and 80 g paper, a rough eye chart for 3 metres, and a double frame on
 160–250 g paper with the lenses glued between the two layers.
+
+The inserts (`booklet-3d.html`) are for a 3D-printed frame that is still
+under development; the frame files will follow. Each insert is one small
+piece, 122 × 40 mm plus a grip tab, that covers both openings and the
+bridge and slides into a slot on the back of the frame front, tab up.
+Inserts 1–5 go on transparency film and inserts 6–9 on plain 80 g paper,
+with the see-through parts cut out as on the paper lens fronts.
 
 ### Laser cutting
 

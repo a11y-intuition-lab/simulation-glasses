@@ -56,6 +56,14 @@ th { background: #f2f2f2; }
 .side.fronter { padding-left: 9mm; padding-right: 9mm; }
 .frontark { display: flex; flex-direction: column; align-items: center; gap: 2.5mm; }
 .frontark svg { display: block; }
+/* Innlegg for 3D-printet ramme: 4 kolonner x 2 rader, stående. Marger minst 8 mm. */
+.side.innleggside { padding-left: 9mm; padding-right: 9mm; }
+.side.ark.innleggside .sidefot { left: 9mm; right: 9mm; bottom: 8mm; }
+.innleggark {
+  display: grid; grid-template-columns: repeat(4, 46mm); grid-auto-rows: 123mm;
+  column-gap: 2mm; row-gap: 3mm; justify-content: center;
+}
+.innleggark svg { display: block; }
 .synstavle { margin-top: 6mm; display: flex; justify-content: center; }
 .liten { font-size: 8.5pt; color: var(--dempet); }
 .to-kol-liste { columns: 2; column-gap: 8mm; }
