@@ -60,6 +60,10 @@ th { background: #f2f2f2; }
 }
 .linseark svg { display: block; }
 .linseark.to { grid-template-columns: repeat(2, 55mm); grid-template-rows: repeat(4, 41mm); }
+/* Linsefronter: hele forsiden i ett stykke, 5 per ark */
+.side.fronter { padding-left: 9mm; padding-right: 9mm; }
+.frontark { display: flex; flex-direction: column; align-items: center; gap: 2.5mm; }
+.frontark svg { display: block; }
 .synstavle { margin-top: 6mm; display: flex; justify-content: center; }
 .liten { font-size: 8.5pt; color: var(--dempet); }
 .to-kol-liste { columns: 2; column-gap: 8mm; }
@@ -162,6 +166,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
     <li><span class="sidetall">9</span><span>Linse 8–11 og synstavle</span><span class="papir">80 g papir</span></li>
     <li><span class="sidetall">10</span><span>Dobbel ramme, én per ark</span><span class="papir tykt">160–250 g</span></li>
     <li><span class="sidetall">11</span><span>Enkel ramme, to per ark</span><span class="papir tykt">250 g</span></li>
+    <li><span class="sidetall">12–13</span><span>Linsefronter: linse 1–7 med begge glass i ett stykke (valgfritt)</span><span class="papir film">Overheadfilm</span></li>
   </ul>
 
   <p class="forside-fot">a11y-intuition-lab.github.io</p>
@@ -181,6 +186,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
       <tr><td>9</td><td>Linse 8–11 og en synstavle</td><td>Vanlig 80 g papir</td></tr>
       <tr><td>10</td><td>Dobbel ramme, én per ark</td><td><strong>160–250 g papir</strong></td></tr>
       <tr><td>11</td><td>Enkel ramme, to per ark</td><td><strong>250 g papir</strong></td></tr>
+      <tr><td>12–13</td><td>Valgfritt: linsefronter, hele forsiden i ett stykke for linse 1–7</td><td><strong>Overheadfilm</strong>, to ark per sett</td></tr>
     </tbody>
   </table>
 
@@ -218,7 +224,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
   <h2>Passer brillene?</h2>
   <p>Rammen er laget for voksne. Fronten er 140 mm bred, og glassene sitter 68 mm fra midt til midt. Armene når ca. 140 mm bakover før de bøyer ned bak øret. Det er vanlige mål for voksenbriller, men de er ikke prøvd på et hode ennå.</p>
 
-  <div class="sidefot"><span>Side 2 av 11 · Kom i gang</span><span class="kalibrering" data-kalibrering></span></div>
+  <div class="sidefot"><span>Side 2 av 13 · Kom i gang</span><span class="kalibrering" data-kalibrering></span></div>
 </section>
 
 <!-- SIDE 3: Bygg -->
@@ -251,6 +257,14 @@ table.funnskjema th { border: .2mm solid #bbb; }
     <li>Tape eller lim linsene på innsiden av rammen (se punkt 2).</li>
   </ol>
 
+  <h3>1c. Linsefront på film (side 12–13, valgfritt)</h3>
+  <p>Hele forsiden med begge glass er ett stykke film. Den er raskere å klippe ut enn to linser, og kan ikke settes på feil vei.</p>
+  <ul>
+    <li><strong>Uten ramme:</strong> Hold fronten foran øynene, eller rill de stiplede linjene, brett sideklaffene bakover og tape på armene fra side 11.</li>
+    <li><strong>I dobbel ramme:</strong> Klipp 1 mm innenfor linjen og lim fronten mellom lagene i stedet for to linser (se 1a).</li>
+    <li><strong>Bak enkel ramme:</strong> Tape fronten på innsiden av rammen.</li>
+  </ul>
+
   <h3>2. Linsene (side 8–9)</h3>
   <ol>
     <li>Klipp ut linsene langs den heltrukne kanten. Linsen er 3 mm større enn åpningen på alle kanter, så teksten i kanten blir skjult bak rammen.</li>
@@ -259,7 +273,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
     <li><strong>Byttbare linser:</strong> Tape linsen på innsiden av rammen med tape som er lett å ta av. Da kan samme ramme brukes til alle linsene. <strong>Faste linser:</strong> Lim dem mellom lagene i den doble rammen (se 1a), eller med lim på innsiden av den enkle.</li>
   </ol>
 
-  <div class="sidefot"><span>Side 3 av 11 · Bygg brillene</span><span class="kalibrering" data-kalibrering></span></div>
+  <div class="sidefot"><span>Side 3 av 13 · Bygg brillene</span><span class="kalibrering" data-kalibrering></span></div>
 </section>
 
 <!-- SIDE 4: Bruk i en test -->
@@ -322,7 +336,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
     <p><strong>Trygghet:</strong> Ikke gå i trapper eller trafikk med brillene på. Ta dem av hvis noen blir svimle eller får hodepine.</p>
   </div>
 
-  <div class="sidefot"><span>Side 4 av 11 · Bruk i en test</span><span class="kalibrering" data-kalibrering></span></div>
+  <div class="sidefot"><span>Side 4 av 13 · Bruk i en test</span><span class="kalibrering" data-kalibrering></span></div>
 </section>
 
 <!-- SIDE 5: Linsene -->
@@ -340,7 +354,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
   <h3>Briller over briller</h3>
   <p>Papirrammene passer dårlig over vanlige briller. Deltakere som bruker briller kan holde rammen foran egne briller, eller teste uten egne briller hvis det er trygt.</p>
 
-  <div class="sidefot"><span>Side 5 av 11 · Linsene</span><span class="kalibrering" data-kalibrering></span></div>
+  <div class="sidefot"><span>Side 5 av 13 · Linsene</span><span class="kalibrering" data-kalibrering></span></div>
 </section>
 
 <!-- SIDE 6: For lærere og forelesere -->
@@ -383,7 +397,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
     <p><strong>Ramm inn økten som barrierejakt.</strong> Forskning på simulering av funksjonsnedsettelser tyder på at den kan gi mer medlidenhet i stedet for bedre forståelse. Hold fokus på løsningen, og avslutt med hva dere skal endre.</p>
   </div>
 
-  <div class="sidefot"><span>Side 6 av 11 · For lærere og forelesere</span><span class="kalibrering" data-kalibrering></span></div>
+  <div class="sidefot"><span>Side 6 av 13 · For lærere og forelesere</span><span class="kalibrering" data-kalibrering></span></div>
 </section>
 
 <!-- SIDE 7: Oppgavekort og funnskjema -->
@@ -415,7 +429,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
     </tbody>
   </table>
 
-  <div class="sidefot"><span>Side 7 av 11 · Oppgavekort og funnskjema</span><span class="kalibrering" data-kalibrering></span></div>
+  <div class="sidefot"><span>Side 7 av 13 · Oppgavekort og funnskjema</span><span class="kalibrering" data-kalibrering></span></div>
 </section>
 
 <!-- SIDE 8: Film -->
@@ -423,7 +437,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
   <div class="sidehode"><h2 id="s8">Linse 1–7, ett komplett sett</h2><span class="medium">Skriv ut på overheadfilm</span></div>
   <p class="arkhjelp">H = høyre øye, V = venstre øye, sett forfra (slik andre ser deg). Pilen peker mot nesen. Klipp langs den heltrukne kanten.</p>
   <div class="linseark" data-linseark="1,2,3,4,5,6,7,5b,r"></div>
-  <div class="sidefot"><span>Side 8 av 11 · Overheadfilm</span><span class="kalibrering" data-kalibrering></span></div>
+  <div class="sidefot"><span>Side 8 av 13 · Overheadfilm</span><span class="kalibrering" data-kalibrering></span></div>
 </section>
 
 <!-- SIDE 9: Papir -->
@@ -432,7 +446,7 @@ table.funnskjema th { border: .2mm solid #bbb; }
   <p class="arkhjelp">H = høyre øye, V = venstre øye, sett forfra. På linse 8–10 står nummer, navn og «nese» på den svarte delen.</p>
   <div class="linseark to" data-linseark="8,9,10,11"></div>
   <div class="synstavle" data-synstavle></div>
-  <div class="sidefot"><span>Side 9 av 11 · Papir</span><span class="kalibrering" data-kalibrering></span></div>
+  <div class="sidefot"><span>Side 9 av 13 · Papir</span><span class="kalibrering" data-kalibrering></span></div>
 </section>
 
 <!-- SIDE 10: Dobbel ramme -->
@@ -445,6 +459,22 @@ table.funnskjema th { border: .2mm solid #bbb; }
 <section class="side rammeside" aria-labelledby="s11">
   <h2 id="s11" class="visuelt-skjult">Enkel brilleramme</h2>
   <div data-rammeark-enkel></div>
+</section>
+
+<!-- SIDE 12: Linsefronter 1–5 -->
+<section class="side ark fronter" aria-labelledby="s12">
+  <div class="sidehode"><h2 id="s12">Linsefront 1–5</h2><span class="medium">Skriv ut på overheadfilm</span></div>
+  <p class="arkhjelp">Sett forfra. Klipp langs den heltrukne kanten. Stiplet: rill og brett bakover. Etterarbeid som for linsene (side 5).</p>
+  <div class="frontark" data-frontark="1,2,3,4,5"></div>
+  <div class="sidefot"><span>Side 12 av 13 · Overheadfilm</span><span class="kalibrering" data-kalibrering></span></div>
+</section>
+
+<!-- SIDE 13: Linsefronter 6, 7, 5b og reserve -->
+<section class="side ark fronter" aria-labelledby="s13">
+  <div class="sidehode"><h2 id="s13">Linsefront 6, 7, 5b og reserve</h2><span class="medium">Skriv ut på overheadfilm</span></div>
+  <p class="arkhjelp">Legg 5b oppå front 5 for mørkere kanter. Reservefronten er tom, så du kan lage egne linser.</p>
+  <div class="frontark" data-frontark="6,7,5b,r"></div>
+  <div class="sidefot"><span>Side 13 av 13 · Overheadfilm</span><span class="kalibrering" data-kalibrering></span></div>
 </section>
 
 </main>
@@ -766,7 +796,7 @@ function rammeark() {
     <line class="brettelinje" x1="${B - 8}" y1="${F}" x2="${B}" y2="${F}"/>
     ${arkhode("Dobbel brilleramme", "Skriv ut på 160–250 g papir")}
     <text x="12" y="${H - 15}" font-size="3" fill="#1a1a1a" font-family="Nunito Sans, sans-serif">Brett på midten med trykket ut og klipp gjennom begge lag. Lim og linser: se side 3.</text>
-    <text x="12" y="${H - 8}" font-size="2.8" fill="#555" font-family="Nunito Sans, sans-serif">Side 10 av 11 · Dobbel ramme</text>
+    <text x="12" y="${H - 8}" font-size="2.8" fill="#555" font-family="Nunito Sans, sans-serif">Side 10 av 13 · Dobbel ramme</text>
     <g transform="translate(${B - 128} ${H - 11})">${kalibreringSVG()}</g>
     <text x="${B - 25}" y="${H - 8}" font-size="2.8" fill="#555" font-family="Nunito Sans, sans-serif">= 100 mm</text>
   </svg>`;
@@ -841,7 +871,7 @@ function rammearkEnkel() {
     ${sett(148)}
     <text x="12" y="${H - 15}" font-size="3" fill="#1a1a1a" font-family="Nunito Sans, sans-serif">Stiplet linje: rill og brett bakover. Heltrukken linje: klipp. Den ene armen er speilvendt: én til hver side. Se side 3.</text>
     <text x="12" y="${H - 19.5}" font-size="3" fill="#1a1a1a" font-family="Nunito Sans, sans-serif">Små opphold i klippelinjen er tabber, så laserkuttede deler blir sittende i arket. Klipper du for hånd, klipper du rett over dem.</text>
-    <text x="12" y="${H - 8}" font-size="2.8" fill="#555" font-family="Nunito Sans, sans-serif">Side 11 av 11 · Enkel ramme</text>
+    <text x="12" y="${H - 8}" font-size="2.8" fill="#555" font-family="Nunito Sans, sans-serif">Side 11 av 13 · Enkel ramme</text>
     <g transform="translate(${B - 128} ${H - 11})">${kalibreringSVG()}</g>
     <text x="${B - 25}" y="${H - 8}" font-size="2.8" fill="#555" font-family="Nunito Sans, sans-serif">= 100 mm</text>
   </svg>`;
@@ -881,9 +911,45 @@ function kalibrering() {
     <line x1="0" y1="3" x2="100" y2="3" stroke="#000" stroke-width=".4"/>${streker}</svg><span>= 100 mm</span>`;
 }
 
+// Linsefront: hele forsiden i ett stykke film, med begge glass og sideklaffene.
+// Samme omriss som den enkle rammen. Mønsteret tegnes i linsens areal (3 mm større
+// enn åpningen), og åpningen vises med en tynn stiplet linje.
+function linsefront(linse) {
+  const R = RAMME, hb = R.bredde / 2, hh = R.hoyde / 2, yt = hb + R.klaff, s = R.klaffSmalning;
+  const apX = R.bro / 2 + APNING.b / 2;
+  const kant = `M${hb},${-hh} L${yt},${-hh + s} V${hh - s} L${hb},${hh} H9 ` +
+               `C8,${hh - 5} 4,${hh - 12} 0,${hh - 12} C-4,${hh - 12} -8,${hh - 5} -9,${hh} ` +
+               `H${-hb} L${-yt},${hh - s} V${-hh + s} L${-hb},${-hh} Z`;
+  // Brukerens høyre øye står til venstre på arket (sett forfra)
+  const glass = (cx, oye) => {
+    const klipp = nyId("front");
+    const nese = oye === "h" ? 1 : -1;
+    return `<defs><clipPath id="${klipp}"><path d="${rrekt(0, 0, LINSE.b, LINSE.h, LINSE.r)}"/></clipPath></defs>
+      <g transform="translate(${cx} 0)">
+        <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese)}</g>
+        <path d="${rrekt(0, 0, APNING.b, APNING.h, APNING.r)}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>
+      </g>`;
+  };
+  const b = 2 * yt + 1, h = R.hoyde + 1;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${b}mm" height="${h}mm" viewBox="${-b / 2} ${-h / 2} ${b} ${h}" aria-hidden="true">
+    ${glass(-apX, "h")}${glass(apX, "v")}
+    <path d="${kant}" fill="none" stroke="#000" stroke-width=".25"/>
+    <line class="brettelinje" x1="${-hb}" y1="${-hh}" x2="${-hb}" y2="${hh}"/>
+    <line class="brettelinje" x1="${hb}" y1="${-hh}" x2="${hb}" y2="${hh}"/>
+    <text x="0" y="${-hh + 4.5}" font-size="2.6" font-weight="700" text-anchor="middle" fill="#444" font-family="sans-serif">${linse.nr}</text>
+    <text x="${-apX}" y="${-hh + 3.5}" font-size="2" text-anchor="middle" fill="#444" font-family="sans-serif">H · ${linse.kort}</text>
+    <text x="${apX}" y="${-hh + 3.5}" font-size="2" text-anchor="middle" fill="#444" font-family="sans-serif">V · ${linse.kort}</text>
+    <text x="${hb + R.klaff / 2}" y="1" font-size="2" text-anchor="middle" fill="#888" font-family="sans-serif">brett</text>
+    <text x="${-hb - R.klaff / 2}" y="1" font-size="2" text-anchor="middle" fill="#888" font-family="sans-serif">brett</text>
+  </svg>`;
+}
+
 // Bygg sidene
 document.querySelectorAll("[data-linseark]").forEach((el) => {
   el.innerHTML = linseark(el.dataset.linseark.split(","));
+});
+document.querySelectorAll("[data-frontark]").forEach((el) => {
+  el.innerHTML = el.dataset.frontark.split(",").map(finnLinse).map(linsefront).join("");
 });
 document.querySelectorAll("[data-rammeark]").forEach((el) => { el.innerHTML = rammeark(); });
 document.querySelectorAll("[data-rammeark-enkel]").forEach((el) => { el.innerHTML = rammearkEnkel(); });
