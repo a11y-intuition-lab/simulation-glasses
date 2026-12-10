@@ -533,16 +533,22 @@ const INNLEGG = {
   h: APNING.h + 2 * INNLEGG_MARG,                    // 40
   r: APNING.r + INNLEGG_MARG,
   flikB: 16, flikH: 5, flikR: 1.5,                   // grip tab on the top edge, centred
+  broH: 10,      // the two lens areas are joined only by a strip this high along the top,
+  broR: 2,       // leaving the nose area free for the frame; fillet where strip meets lens
 };
 
-// Outline of the insert with the tab and the nose notch (the frame's nose curve,
-// which stays within |x| <= 9, inside the bridge). Centred on (0, 0).
+// Outline of the insert: two lens areas joined by a narrow strip along the top
+// (with the grip tab), so the frame has room around the nose. Centred on (0, 0).
 function innleggKant() {
-  const { b, h, r, flikB, flikH, flikR } = INNLEGG;
+  const { b, h, r, flikB, flikH, flikR, broH, broR } = INNLEGG;
   const hb = b / 2, hh = h / 2, fb = flikB / 2, ft = -hh - flikH;
+  const ix = RAMME.bro / 2 - INNLEGG_MARG;   // inner edge of each lens area (7 mm)
+  const yb = -hh + broH;                     // underside of the strip
   return `M${-hb + r},${-hh} H${-fb} V${ft + flikR} A${flikR},${flikR} 0 0 1 ${-fb + flikR},${ft} ` +
          `H${fb - flikR} A${flikR},${flikR} 0 0 1 ${fb},${ft + flikR} V${-hh} H${hb - r} ` +
-         `A${r},${r} 0 0 1 ${hb},${-hh + r} V${hh - r} A${r},${r} 0 0 1 ${hb - r},${hh} ${neseKurve(hh)}` +
+         `A${r},${r} 0 0 1 ${hb},${-hh + r} V${hh - r} A${r},${r} 0 0 1 ${hb - r},${hh} ` +
+         `H${ix + r} A${r},${r} 0 0 1 ${ix},${hh - r} V${yb + broR} A${broR},${broR} 0 0 0 ${ix - broR},${yb} ` +
+         `H${-ix + broR} A${broR},${broR} 0 0 0 ${-ix},${yb + broR} V${hh - r} A${r},${r} 0 0 1 ${-ix - r},${hh} ` +
          `H${-hb + r} A${r},${r} 0 0 1 ${-hb},${hh - r} V${-hh + r} A${r},${r} 0 0 1 ${-hb + r},${-hh} Z`;
 }
 
