@@ -39,6 +39,10 @@ is left out for now. Software simulators are a better fit for that.
 **Use transparency film made for your printer type.** Inkjet film in a
 laser printer can melt and damage the printer.
 
+## Prior art
+
+See [docs/prior-art.md](docs/prior-art.md) for existing commercial and DIY simulation glasses.
+
 ## Safety
 
 - Do not walk, use stairs, cycle or drive while wearing the glasses.
