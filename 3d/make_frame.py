@@ -22,6 +22,7 @@ import numpy as np
 import trimesh
 from manifold3d import CrossSection, FillRule, Manifold
 from shapely.geometry import Point, Polygon, box
+from shapely.affinity import translate
 from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
@@ -42,11 +43,11 @@ ARM_STI = [  # the paper arm outline, same as ARM_STI in glasses.js
 
 # ---- Print parameters (adjust to your printer) ------------------------------
 PLATE = 2.0          # thickness of the front plate
-GAP = 0.6            # slot height for the insert (film/paper is about 0.1 mm)
+GAP = 0.8            # slot height for the insert (film/paper is about 0.1 mm)
 CLEAR = 0.3          # clearance around the insert in the slot
 WALL = 2.0           # width of the slot walls
 LIP = 1.2            # thickness of the lip that holds the insert
-LIP_OVER = 2.0       # how far the lip reaches over the insert edge (< INNLEGG_MARG)
+LIP_OVER = 1.5       # how far the lip reaches over the insert edge (< INNLEGG_MARG)
 FRONT_HB = 73        # half width of the 3D front, out to the hinge ears
 RIM = 1.5            # extra rim outside the slot walls
 EAR_W = 14           # width of the hinge ear at each end
@@ -144,7 +145,10 @@ def front():
     for s in (-1, 1):
         x0, x1 = sorted((s * (hb_i + CLEAR), s * (hb_i + CLEAR + WALL)))
         walls = walls.union(box(x0, -hh, x1, 0))
-    walls = walls.intersection(fr)
+    # keep the whole path of the insert clear, from above the frame down to
+    # where it stops (the round top corners would otherwise catch on the walls)
+    path = unary_union([translate(ins_c, 0, -0.25 * k) for k in range(0, 200)])
+    walls = walls.difference(path).intersection(fr)
     lip = insert_shape(CLEAR + WALL).difference(insert_shape(-LIP_OVER)).difference(top_open)
     lip = lip.union(walls).intersection(fr).difference(openings().buffer(0.5))
 
