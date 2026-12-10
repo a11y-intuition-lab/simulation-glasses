@@ -38,7 +38,7 @@ The booklet is in Norwegian for now: see [`no/`](no/) and its
 |---|---|---|
 | 1 | Cataract | Film, yellow tint + matte tape |
 | 2 | Age-related macular degeneration | Film |
-| 3 | Glaucoma (plus an extra layer, 3b) | Film |
+| 3 | Glaucoma | Film |
 | 4 | Diabetic retinopathy | Film |
 | 5 | Retinal detachment, one eye | Film |
 | 6 | Tunnel vision | Paper with a pinhole |
