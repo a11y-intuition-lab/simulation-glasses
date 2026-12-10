@@ -28,7 +28,8 @@ clashes and explain what it adds. Inclusion is not an endorsement.
 
 ## Overviews
 
-- *(Norwegian overview of kits with pros and cons: link to be added.)*
+- [Verktøylisten – IKT for alle](https://iktforalle.no/verktoylisten/) (Norwegian): list of tools for simulating disabilities, including vision simulation glasses.
+- [Empatilab](https://iktforalle.no/empatilab/) (Norwegian), from the Norsk Regnesentral project [A resource bank for disability simulation](https://nr.no/en/projects/a-resource-bank-for-disability-simulation/). Includes a [tool overview](https://iktforalle.no/empatilab/verktoyoversikten/) and [recommended tools](https://iktforalle.no/empatilab/verktoylisten/anbefalte-verktoy/) in basic, extended and advanced tiers. Home-made glasses are in the basic tier.
 
 ## What this project adds
 
