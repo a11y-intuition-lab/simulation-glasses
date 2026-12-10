@@ -4,7 +4,7 @@ Et hefte du skriver ut og bruker til å lage simuleringsbriller selv: papirramme
 
 ## Bruk
 
-Åpne `simuleringsbriller.html` i Chrome eller Edge og velg «Skriv ut / lagre som PDF». Skriv ut i faktisk størrelse (100 %). Heftet er 12 sider, og noen av dem skal på annet papir:
+Åpne `simuleringsbriller.html` i Chrome eller Edge og velg «Skriv ut / lagre som PDF». Skriv ut i faktisk størrelse (100 %). Heftet er 13 sider, og noen av dem skal på annet papir:
 
 | Side | Innhold | Papir |
 |---|---|---|
@@ -14,6 +14,7 @@ Et hefte du skriver ut og bruker til å lage simuleringsbriller selv: papirramme
 | 10 | Dobbel ramme | 160–250 g papir |
 | 11 | Enkel ramme | 250 g papir |
 | 12 | Valgfritt: linsefronter, begge glass i ett stykke for linse 1–5 | Overheadfilm |
+| 13 | Valgfritt: linsefronter for linse 6–9 | 160 g papir |
 
 ### Laserkutting
 
