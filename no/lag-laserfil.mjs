@@ -1,5 +1,5 @@
-// Lager laserkuttefila for den enkle brillerammen fra en av HTML-filene.
-// Målene, armen, tabbene og logoen hentes fra HTML-fila, så laserfila følger malen.
+// Lager laserkuttefila for brillerammen fra heftet.
+// Målene, armen og tabbene hentes fra simuleringsbriller.js og logoen fra HTML-fila, så laserfila følger malen.
 //
 //   node lag-laserfil.mjs                              -> ramme-laser.svg
 //   node lag-laserfil.mjs simuleringsbriller-x.html    -> ramme-laser-x.svg
@@ -18,7 +18,9 @@ const args = process.argv.slice(2);
 const LOGO = args.includes("--logo");
 const kilde = resolve(args.find((a) => !a.startsWith("--")) ?? join(mappe, "simuleringsbriller.html"));
 const utfil = join(dirname(kilde), basename(kilde, ".html").replace("simuleringsbriller", "ramme-laser") + ".svg");
-const html = readFileSync(kilde, "utf8");
+// Målene og funksjonene står i skriptfila ved siden av (simuleringsbriller.js), logoen i HTML-fila.
+const skript = join(dirname(kilde), "simuleringsbriller.js");
+const html = readFileSync(kilde, "utf8") + "\n" + readFileSync(skript, "utf8");
 
 const hent = (re, navn) => {
   const m = html.match(re);

@@ -7,8 +7,9 @@ Part of [A11y Intuition Lab](https://a11y-intuition-lab.github.io) — *Play. Re
 
 ## What this is
 
-A printable booklet for making your own vision simulation glasses: paper
-frames, lenses on transparency film (overhead sheets) and paper lenses that
+A printable booklet for making your own vision simulation glasses: a paper
+frame with swappable lens fronts on transparency film (overhead sheets) and
+paper that
 give a rough impression of nine vision conditions. Use them in workshops
 and teaching to find barriers in digital products: websites, apps, forms.
 
@@ -26,7 +27,9 @@ The booklet is in Norwegian for now: see [`no/`](no/) and its
 
 | File | What it is |
 |---|---|
-| [`no/simuleringsbriller.html`](no/simuleringsbriller.html) | The 11-page booklet. Open in Chrome or Edge and print at 100 %. |
+| [`no/simuleringsbriller.html`](no/simuleringsbriller.html) | The 10-page booklet: guide, frame and lens fronts. Open in Chrome or Edge and print at 100 %. |
+| [`no/simuleringsbriller-alternativ.html`](no/simuleringsbriller-alternativ.html) | 4-page add-on: separate lenses, an eye chart and a two-layer frame. |
+| `no/simuleringsbriller.js`, `.css` | Shared drawing code and styles for both files and the laser script. |
 | [`no/ramme-laser.svg`](no/ramme-laser.svg) | A4 sheet with two single frames for a laser cutter (red = cut, blue = score). |
 | [`no/lag-laserfil.mjs`](no/lag-laserfil.mjs) | Regenerates the laser file from the booklet: `node lag-laserfil.mjs` (add `--logo` to engrave the logo). |
 | [`fonts/`](fonts/) | Self-hosted Poppins and Nunito Sans (SIL OFL 1.1). |
@@ -53,8 +56,10 @@ physical filters.
 ## Making them
 
 Print the booklet at actual size (100 %) and check that the scale bar
-measures 100 mm. Pages 1–7 go on plain paper, page 8 on transparency film,
-page 9 on 80 g paper and the frames on 160–250 g card.
+measures 100 mm. Pages 1–7 go on plain paper, the frame (page 8) on 250 g
+card, lens fronts 1–5 (page 9) on transparency film and lens fronts 6–9
+(page 10) on 160 g paper. Fix a front to the inside of the frame with tape
+to swap it, or with double-sided tape to make it permanent.
 
 **Use transparency film made for your printer type.** Inkjet film in a
 laser printer can melt and damage the printer.

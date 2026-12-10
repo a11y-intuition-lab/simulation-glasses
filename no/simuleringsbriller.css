@@ -1,0 +1,118 @@
+:root {
+  --tekst: #1a1a1a;
+  --dempet: #555;
+  --aksent: #1c516b;
+  --lab-mork: #103c52;
+  --lab-gul: #f0c96b;
+  --ramme: #ffffff;
+  --ramme-tekst: #103c52;
+  --font: "Nunito Sans", system-ui, "Segoe UI", Arial, sans-serif;
+  --font-tittel: "Poppins", system-ui, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+@page { size: A4; margin: 0; }
+html { background: #d4d4d4; }
+body { margin: 0; font-family: var(--font); color: var(--tekst); font-size: 10pt; line-height: 1.38; }
+
+.side {
+  position: relative; width: 210mm; height: 297mm; margin: 10mm auto; padding: 12mm 12mm 10mm;
+  background: #fff; box-shadow: 0 2px 14px rgb(0 0 0 / .2); overflow: hidden;
+  page-break-after: always; break-after: page;
+}
+.side:last-of-type { page-break-after: auto; break-after: auto; }
+.visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidehode { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; border-bottom: .3mm solid #ccc; padding-bottom: 2mm; margin-bottom: 4mm; }
+.sidehode h2 { margin: 0; font-size: 13pt; }
+.sidehode .medium { font-weight: 700; color: var(--aksent); white-space: nowrap; }
+.sidefot { position: absolute; left: 12mm; right: 12mm; bottom: 7mm; display: flex; justify-content: space-between; align-items: center; font-size: 8pt; color: var(--dempet); }
+.kalibrering { display: flex; align-items: center; gap: 2mm; }
+
+h1, h2, h3 { font-family: var(--font-tittel); }
+h1 { font-size: 22pt; margin: 0 0 2mm; line-height: 1.1; }
+h2 { font-size: 13pt; margin: 6mm 0 2mm; }
+h3 { font-size: 11pt; margin: 4mm 0 1mm; }
+p, li { margin: 0 0 1.5mm; }
+ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+.ingress { font-size: 11.5pt; margin-bottom: 3mm; }
+.boks { border: .3mm solid #bbb; border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0; }
+.boks.viktig { border-color: var(--aksent); border-left-width: 1.5mm; }
+.to-kol { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; }
+th, td { text-align: left; vertical-align: top; padding: 1.2mm 2mm; border-bottom: .2mm solid #ddd; }
+th { background: #f2f2f2; }
+
+/* Linseark: 3 kolonner x 6 rader, parene står over hverandre */
+.side.ark { padding-top: 8mm; }
+.side.ark .sidehode { margin-bottom: 1.5mm; }
+.side.ark .sidefot { bottom: 4mm; }
+.arkhjelp { font-size: 8.5pt; color: var(--dempet); margin: 0 0 2mm; }
+.linseark {
+  display: grid; grid-template-columns: repeat(3, 55mm); grid-template-rows: repeat(6, 41mm);
+  grid-auto-flow: column; column-gap: 6mm; row-gap: 3mm; justify-content: center;
+}
+.linseark svg { display: block; }
+.linseark.to { grid-template-columns: repeat(2, 55mm); grid-template-rows: repeat(4, 41mm); }
+/* Linsefronter: hele forsiden i ett stykke, 5 per ark */
+.side.fronter { padding-left: 9mm; padding-right: 9mm; }
+.frontark { display: flex; flex-direction: column; align-items: center; gap: 2.5mm; }
+.frontark svg { display: block; }
+.synstavle { margin-top: 6mm; display: flex; justify-content: center; }
+.liten { font-size: 8.5pt; color: var(--dempet); }
+.to-kol-liste { columns: 2; column-gap: 8mm; }
+table.wcag td:first-child { width: 34%; font-weight: 700; }
+.monteringsfigur { margin: 3mm 0 2mm; text-align: center; }
+.monteringsfigur svg { display: block; margin: 0 auto; }
+.monteringsfigur figcaption { font-size: 8.5pt; color: var(--dempet); margin-top: 1mm; }
+table.tidsplan td:first-child { width: 18mm; font-weight: 700; white-space: nowrap; }
+.oppgavekort { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 5mm; }
+.kort { border: .4mm dashed #999; border-radius: 3mm; padding: 4mm 5mm; min-height: 30mm; }
+.kort p { margin: 0; font-size: 11pt; }
+.kort .kort-nr { font-family: var(--font-tittel); font-weight: 700; color: var(--aksent); font-size: 10pt; margin-bottom: 1.5mm; }
+table.funnskjema td { height: 13mm; border: .2mm solid #bbb; }
+table.funnskjema th { border: .2mm solid #bbb; }
+#linseoversikt td:first-child { font-weight: 700; color: var(--aksent); }
+
+/* Rammer */
+.side.rammeside { padding: 0; }
+.rammeside > svg { display: block; position: absolute; inset: 0; }
+.merke-tekst { font-family: var(--font-tittel); font-weight: 600; }
+.ramme-fyll { fill: var(--ramme); stroke: #000; stroke-width: .3; fill-rule: evenodd; }
+.brettelinje { stroke: #000; stroke-width: .25; stroke-dasharray: 1.5 1; fill: none; }
+.ramme-tekst { fill: var(--ramme-tekst); font-family: var(--font); }
+.hjelpetekst { fill: #888; font-family: var(--font); }
+
+/* Forside */
+.forside { padding: 16mm 16mm 12mm; background: #fdfdfb; display: flex; flex-direction: column; }
+.forside-topp { display: flex; align-items: center; gap: 4mm; }
+.forside-logo { width: 16mm; height: 16mm; }
+.forside-lab { margin: 0; font-family: var(--font-tittel); font-weight: 700; font-size: 14pt; color: var(--lab-mork); }
+.forside-slagord { margin: 0; font-size: 10.5pt; color: var(--aksent); }
+.forside-tittel { margin: 16mm 0 4mm; font-size: 44pt; line-height: 1; letter-spacing: -.01em; color: var(--lab-mork); }
+.forside-undertittel { margin: 0; font-size: 14pt; line-height: 1.4; max-width: 160mm; }
+.forside-bilde { margin: 10mm 0 0; background: var(--lab-mork); border-radius: 6mm; padding: 9mm 0 7mm; }
+.forside-bilde svg { display: block; margin: 0 auto; }
+.forside-bilde p { margin: 4mm 0 0; text-align: center; color: #fdfdfb; font-size: 9.5pt; }
+.forside-h2 { margin: 9mm 0 2mm; font-size: 12pt; color: var(--lab-mork); }
+.innhold { list-style: none; margin: 0; padding: 0; }
+.innhold li { display: grid; grid-template-columns: 12mm 1fr auto; gap: 3mm; align-items: center; padding: 1.8mm 0; border-bottom: .2mm solid #e5e5e5; font-size: 10pt; }
+.innhold .sidetall { font-family: var(--font-tittel); font-weight: 700; color: var(--aksent); }
+.papir { font-size: 8.5pt; font-weight: 700; padding: .8mm 3mm; border-radius: 99px; background: #eef3f5; color: var(--lab-mork); white-space: nowrap; }
+.papir.film { background: #dcebf6; color: #223f57; }
+.papir.tykt { background: #fbecc6; color: #6b4f14; }
+.forside-fot { margin: auto 0 0; padding-top: 6mm; font-size: 9pt; color: var(--dempet); }
+
+/* Verktøylinje, bare på skjerm */
+.verktoy {
+  position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #bbb;
+  padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px;
+}
+.verktoy button, .verktoy select { font: inherit; padding: 6px 12px; }
+.verktoy button { background: var(--aksent); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.verktoy button:focus-visible, .verktoy select:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+
+@media print {
+  html { background: none; }
+  .side { margin: 0; box-shadow: none; }
+  .verktoy { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
