@@ -47,10 +47,10 @@ table.params td:first-child { white-space: nowrap; }
           <legend>Show</legend>
           <label><input type="radio" name="model" value="assembled" checked> Assembled</label>
           <label><input type="radio" name="model" value="folded"> Folded</label>
-          <label><input type="radio" name="model" value="shielded"> With shield</label>
+          <label><input type="radio" name="model" value="shielded"> With side shields</label>
           <label><input type="radio" name="model" value="front"> Frame (as printed)</label>
           <label><input type="radio" name="model" value="slot"> Slot piece (as printed)</label>
-          <label><input type="radio" name="model" value="shield"> Shield (as printed)</label>
+          <label><input type="radio" name="model" value="shield"> Side shields (as printed)</label>
           <label><input type="radio" name="model" value="arm"> Arm</label>
         </fieldset>
         <button type="button" class="btn" id="zoom-in" aria-label="Zoom in">+</button>
@@ -66,7 +66,7 @@ table.params td:first-child { white-space: nowrap; }
     <ul>
       <li><a href="frame-front.stl" download>frame-front.stl</a>: the frame plate with the nose support, a hinge bar at each end, six pins and a raised border that holds the slot pieces. Print one.</li>
       <li><a href="frame-slot.stl" download>frame-slot.stl</a>: the slot piece (walls and lip, joined by a band that runs down the bridge to the nose root and rests against the nose support) that sits on the back of the frame. Print one.</li>
-      <li><a href="frame-shield.stl" download>frame-shield.stl</a>: optional shield. It blocks the view round the lenses, as simulation glasses usually do, so you see only through the inserts. It has an opening in the top over the slot, so you can change inserts with the shield on. Print it front lip down, with supports touching the build plate only, under the top wall.</li>
+      <li><a href="side-shields.stl" download>side-shields.stl</a>: optional side shields, one for each end of the front. They block the view out to the side, as on many simulation and safety glasses, and leave the top free, so they do not touch your forehead and inserts change as usual.</li>
       <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each. The clip at the front end snaps onto the hinge bar.</li>
       <li><a href="make_frame.py">make_frame.py</a>: the source. Change the sizes at the top and run <code>python3 3d/make_frame.py</code> (needs numpy, shapely, manifold3d and trimesh).</li>
     </ul>
@@ -75,10 +75,10 @@ table.params td:first-child { white-space: nowrap; }
   <section class="ail-section" aria-labelledby="print-h">
     <h2 id="print-h">Printing and assembly</h2>
     <ol>
-      <li>Print the frame face down, the slot pieces lip down and the arms flat. No supports, except under the top of the shield. PLA or PETG, 0.2 mm layers.</li>
+      <li>Print the frame face down, the slot pieces lip down and the arms flat. No supports; the side shields print lip down. PLA or PETG, 0.2 mm layers.</li>
       <li>Turn the slot pieces over and press them onto the pins on the back of the frame, inside the raised border, lip outwards. Add a little glue if they are loose.</li>
       <li>Hold an arm with the ear bend down and the clip opening facing inwards, and press the clip onto the hinge bar until it clicks. The arm sits on the outside of the front, folds inwards and stops when it is open. To fold the glasses, fold the right arm first, then the left over it.</li>
-      <li>Optional: push the shield onto the frame from behind until its front lip rests on the front. With the shield on, the arms fold to about 80°, and inserts go in and out through the opening in its top.</li>
+      <li>Optional: before you clip on the arms, push a side shield onto each end of the front from behind until its lip rests on the front, plate outwards. With side shields on, the right arm folds to about 85° and the left over it to about 60°.</li>
       <li>Slide an insert down into the slot on the back of the front, tab up, until it stops.</li>
     </ol>
     <div class="table-wrap" role="region" aria-label="Main sizes, table" tabindex="0">
@@ -89,7 +89,7 @@ table.params td:first-child { white-space: nowrap; }
           <tr><th scope="row">Insert slot</th><td>0.4 mm high, 0.3 mm clearance, open at the top; the lip reaches 1.5 mm over the insert edge; nothing at the top middle</td></tr>
           <tr><th scope="row">Nose</th><td>U-shaped opening 15 mm wide at the narrowest (glasses usually have 14–24 mm between the lenses), with a 2.4 mm support band, 7 mm deep</td></tr>
           <tr><th scope="row">Hinge</th><td>3.2 mm bar, clip opening 2.7 mm so it snaps on; the hinges sit far enough back that the arms fold flat behind the nose support, the left one 2.6 mm further back so its arm folds over the right</td></tr>
-          <tr><th scope="row">Shield (optional)</th><td>1.2 mm wall round the frame, 30 mm deep at the sides, 22 mm at the top and 15 mm at the bottom, with room for the nose; held by friction and a 1 mm front lip</td></tr>
+          <tr><th scope="row">Side shields (optional)</th><td>48 mm high, 28 mm deep, rounded at the back, 1.2 mm plate (2.6 mm with a pocket for the hinge clip); an 8 mm collar round the end of the front holds each one, with a 1 mm front lip</td></tr>
           <tr><th scope="row">Arms</th><td>2 mm thick (6.4 mm at the clip), same outline as the paper arms, angled 5° down from the front so the front tilts in towards the cheeks, as ordinary glasses do</td></tr>
         </tbody>
       </table>
@@ -119,8 +119,8 @@ table.params td:first-child { white-space: nowrap; }
   var descs = {
     assembled: "Showing the assembled glasses: the frame with the slot pieces on its back and an arm clipped onto each hinge.",
     folded: "Showing the glasses with both arms folded in behind the front, the left arm over the right.",
-    shielded: "Showing the assembled glasses with the shield: a wall round the frame that reaches back towards the face, deepest at the sides, with room for the nose.",
-    shield: "Showing the shield as it lies on the print bed, front lip down, walls up.",
+    shielded: "Showing the assembled glasses with side shields: a rounded plate at each end of the front that reaches back towards the face, outside the hinges. The top is open.",
+    shield: "Showing the two side shields as they lie on the print bed, front lip down, plates up.",
     front: "Showing the frame as it lies on the print bed, face down, with the nose support, hinge bars and pins on top.",
     slot: "Showing the slot piece as it lies on the print bed, lip down.",
     arm: "Showing the right arm, flat as printed, with the hinge clip at the front end."

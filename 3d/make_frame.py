@@ -82,8 +82,12 @@ SH_CLEAR = 0.2       # play between the frame edge and the shield wall
 SH_WALL = 1.2        # shield wall thickness
 SH_LIP = 1.0         # front lip that rests on the frame's front face
 SH_LIP_IN = 2.0      # how far the lip reaches in over the frame rim
-SH_SLOT_ROOF = 0.4   # how far the top opening reaches behind the slot
-SH_DEPTH = dict(top=22, side=30, bottom=15)   # how far the shield reaches back
+SH_DEPTH = 28        # how far the side shields reach back
+SH_H = 48            # side shield height
+SH_ROUND = 14        # corner radius at the back of the side shields
+SH_COLLAR = 8        # depth of the collar that holds a side shield on the front
+SH_POCKET = 1.4      # extra plate thickness, for a pocket where the hinge clip turns
+SH_X0 = 62           # the collar covers the front from here out to the end
 SEG = 24             # segments per quarter circle / curve
 
 
@@ -236,35 +240,35 @@ def front():
 
 
 def shield():
-    """Optional add-on, in place as worn: slides over the frame from behind and
-    rests on the front face with a thin lip. Prints lip down, walls up."""
-    bottom = INNLEGG["h"] / 2 + CLEAR + WALL + RIM
-    outline = unary_union([front_outline(), nose_opening().intersection(box(-30, -30, 30, bottom))])
-    outline = outline.buffer(1, quad_segs=SEG).buffer(-1, quad_segs=SEG)
+    """Optional side shields, in place as worn: a D-shaped plate at each end of
+    the front, like on many simulation and safety glasses. Nothing at the top,
+    so the forehead is free and inserts change as usual. A short collar slides
+    onto the end of the front from behind and rests on the front face with a
+    thin lip; the arm's clip sits in a window in it, so the shield stays on
+    once the arm is clipped on. Prints lip down, walls up."""
+    outline = front_outline().buffer(1, quad_segs=SEG).buffer(-1, quad_segs=SEG)
     outer = outline.buffer(SH_CLEAR + SH_WALL, quad_segs=SEG)
-    wall = slab(outer.difference(outline.buffer(SH_CLEAR, quad_segs=SEG)), 0, SH_DEPTH["side"])
-    lip = slab(outer.difference(outline.buffer(-SH_LIP_IN, quad_segs=SEG)).difference(openings().buffer(1, quad_segs=SEG)),
-               -SH_LIP, 0)
-    # side view: depth per height (manifold y is up), smooth steps between top, sides and bottom
-    t, sd, b = SH_DEPTH["top"], SH_DEPTH["side"], SH_DEPTH["bottom"]
-    prof = Polygon([(-SH_LIP - 1, 40), (t, 40), (t, 24), (sd, 12), (sd, -6), (b, -20), (b, -40), (-SH_LIP - 1, -40)])
-    prof = prof.buffer(-3, quad_segs=SEG).buffer(3, quad_segs=SEG)
-    cs = CrossSection([np.array(list(prof.exterior.coords)[:-1])], FillRule.EvenOdd)
-    side = Manifold.extrude(cs, 200).rotate((0, -90, 0)).translate((100, 0, 0))
-    body = (wall + lip) ^ side
-    # room for the nose, and a notch beside each hinge so the clip can turn
-    body -= slab(nose_opening().buffer(2, quad_segs=SEG), -SH_LIP - 1, sd + 1)
-    # an opening in the top, in front of and level with the slot, so inserts
-    # can be changed with the shield on; the frame itself blocks the view there
-    ih = INNLEGG["h"] / 2
-    tab = box(-8, -ih - 9, 8, -ih + 1)   # the 16 × 9 mm tab (flikB, flikH in glasses.js)
-    ins = unary_union([insert_shape(CLEAR), tab]).buffer(SH_CLEAR + 0.3, quad_segs=SEG)
-    way_out = unary_union([translate(ins, 0, -1.0 * k) for k in range(0, 61)])
-    body -= slab(way_out, -SH_LIP - 1, PLATE + GAP + SH_SLOT_ROOF)
-    half = CLIP_H / 2 + HINGE_GAP
+    ring = outer.difference(outline.buffer(SH_CLEAR, quad_segs=SEG))
+    face = outer.difference(outline.buffer(-SH_LIP_IN, quad_segs=SEG)).difference(openings().buffer(1, quad_segs=SEG))
+    end = FRONT_HB + SH_CLEAR + SH_WALL
+    # the plate in side view (depth, height): square at the front, round at the back
+    h, r = SH_H / 2, SH_ROUND
+    d = unary_union([box(-SH_LIP, -h, SH_DEPTH - r, h), box(-SH_LIP, -h + r, SH_DEPTH, h - r),
+                     Point(SH_DEPTH - r, h - r).buffer(r, quad_segs=SEG),
+                     Point(SH_DEPTH - r, -h + r).buffer(r, quad_segs=SEG)])
+    d = d.buffer(-1, quad_segs=SEG).buffer(1, quad_segs=SEG)
+    plate = Manifold.extrude(CrossSection([np.array(list(d.exterior.coords)[:-1])], FillRule.EvenOdd), SH_WALL + SH_POCKET)
+    plate = plate.rotate((0, -90, 0))   # x from -(SH_WALL + SH_POCKET) to 0
+    body = None
     for s_ in (-1, 1):
-        xa, xb = sorted((s_ * (FRONT_HB - 1), s_ * (FRONT_HB + 5)))
-        body -= slab(box(xa, ARM_Y - half, xb, ARM_Y + half), 0.01, bar_z(s_) + CLIP_R + 1.5)
+        reg = box(min(s_ * SH_X0, s_ * (end + 1)), -50, max(s_ * SH_X0, s_ * (end + 1)), 50)
+        piece = slab(ring.intersection(reg), 0, SH_COLLAR) + slab(face.intersection(reg), -SH_LIP, 0)
+        piece += plate.translate((end + SH_POCKET, 0, 0)) if s_ > 0 else plate.translate((-end + SH_WALL, 0, 0))
+        # a pocket on the inside, where the hinge clip turns; the plate stays whole outside it
+        hw = CLIP_H / 2 + HINGE_GAP
+        xa, xb = sorted((s_ * (FRONT_HB - 10), s_ * (FRONT_HB + SH_CLEAR + SH_POCKET)))
+        piece -= slab(box(xa, ARM_Y - hw, xb, ARM_Y + hw), 0.01, bar_z(s_) + CLIP_R + 1.5)
+        body = piece if body is None else body + piece
     return body
 
 
@@ -363,10 +367,11 @@ def main():
     (fr, slot), ar = front(), arm()
     printed_slot = slot_as_printed(slot)
     sh = shield()
-    for name, man in (("frame-front", fr), ("frame-slot", printed_slot), ("frame-shield", shield_as_printed(sh)),
+    for name, man in (("frame-front", fr), ("frame-slot", printed_slot), ("side-shields", shield_as_printed(sh)),
                       ("arm-right", ar), ("arm-left", ar.mirror((0, 1, 0)))):
         t = to_trimesh(man)
-        assert man.status().name == "NoError" and man.genus() >= 0 and t.is_watertight, name
+        assert man.status().name == "NoError" and t.is_watertight, name
+        assert all(part.genus() >= 0 for part in man.decompose()), name
         t.export(HERE / f"{name}.stl")
         print(f"{name}.stl: {len(t.faces)} triangles, size {np.ptp(t.bounds, axis=0).round(1)} mm")
     models = {"assembled": pack(assembled(fr, slot, ar)), "folded": pack(assembled(fr, slot, ar, 90)),
