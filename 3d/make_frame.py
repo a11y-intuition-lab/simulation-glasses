@@ -63,7 +63,7 @@ NOSE_FLARE = 2       # how much wider the nose opening is at the bottom edge
 NOSE_PAD = 2.4       # width of the extra nose support band
 NOSE_PAD_H = 7.0     # how far the nose support reaches back from the plate
 ARM_T = 2.0          # arm thickness
-TILT = 8             # arms angle down from the front by this much (pantoscopic tilt, degrees)
+TILT = 5             # arms angle down from the front by this much (pantoscopic tilt, degrees)
 ARM_Y = -4           # height of the hinge centre (y, negative is up)
 # Click hinge: a bar on the front, a C-clip on the arm that snaps over it
 BAR_R = 1.6          # bar radius (3.2 mm bar)
