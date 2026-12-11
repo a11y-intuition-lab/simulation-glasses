@@ -83,11 +83,14 @@ SH_WALL = 1.2        # shield wall thickness
 SH_LIP = 1.0         # front lip that rests on the frame's front face
 SH_LIP_IN = 2.0      # how far the lip reaches in over the frame rim
 SH_SLOT_ROOF = 0.4   # how far the top opening reaches behind the slot
-# how far the shield reaches back, as (distance from the middle, depth) in mm:
-# 10 mm over the nose, 12 over the eyes, 40 at the sides, 20 under the eyes;
-# beside the nose no deeper than the front itself (4 mm)
-SH_TOP = [(0, 10), (20, 11), (34, 12), (48, 15), (58, 22), (66, 33), (72, 40), (80, 40)]
-SH_BOTTOM = [(0, 4), (16, 4), (24, 12), (32, 20), (48, 22), (58, 27), (66, 35), (72, 40), (80, 40)]
+# how far the shield reaches back: one smooth curve along the top and one along
+# the bottom, from the middle out to the sides. It rises steeply near the corners
+# and flattens towards the middle (a superellipse: 2 is a quarter ellipse, closer
+# to 1 is straighter). (depth in the middle, where the curve starts, exponent)
+SH_SIDE = 40         # depth at the sides
+SH_SIDE_X = 74       # ... reached here, at the ends of the front
+SH_TOP = (10, 0, 2.0)       # 10 mm over the nose
+SH_BOTTOM = (4, 14, 1.3)    # no deeper than the front (4 mm) beside the nose
 SEG = 24             # segments per quarter circle / curve
 
 
@@ -239,6 +242,14 @@ def front():
     return body, slot
 
 
+def depth_profile(d0, x0, n, steps=120):
+    """(x, depth) across the whole width, left to right, for one shield curve."""
+    xs = np.linspace(0, 80, steps * 2 + 1)
+    t = np.clip((xs - x0) / (SH_SIDE_X - x0), 0, 1)
+    ds = d0 + (SH_SIDE - d0) * (1 - (1 - t ** n) ** (1 / n))
+    return [(-x, d) for x, d in zip(xs[::-1], ds[::-1])] + [(x, d) for x, d in zip(xs[1:], ds[1:])]
+
+
 def shield():
     """Optional add-on, in place as worn: slides over the frame from behind and
     rests on the front face with a thin lip. Prints lip down, walls up."""
@@ -251,15 +262,12 @@ def shield():
                -SH_LIP, 0)
     # depth seen from above, one curve for the top half and one for the bottom
     # half (manifold y is up): shallow at the forehead, deepest at the sides
-    def depth_body(pts, upper):
-        xs = np.linspace(0, 80, 161)
-        ds = np.interp(xs, [x for x, _ in pts], [d for _, d in pts])
-        ring = [(-x, d) for x, d in zip(xs[::-1], ds[::-1])] + [(x, d) for x, d in zip(xs[1:], ds[1:])]
-        prof = Polygon(ring + [(80, -SH_LIP - 1), (-80, -SH_LIP - 1)]).buffer(-2, quad_segs=SEG).buffer(2, quad_segs=SEG)
+    def depth_body(curve, upper):
+        prof = Polygon(depth_profile(*curve) + [(80, -SH_LIP - 1), (-80, -SH_LIP - 1)])
         cs = CrossSection([np.array(list(prof.exterior.coords)[:-1])], FillRule.EvenOdd)
         m = Manifold.extrude(cs, 60).rotate((90, 0, 0))          # y from -60 to 0
         return m.translate((0, 60, 0)) if upper else m
-    sd = max(d for _, d in SH_TOP + SH_BOTTOM)
+    sd = SH_SIDE
     side = depth_body(SH_TOP, True) + depth_body(SH_BOTTOM, False)
     body = (wall + lip) ^ side
     # room for the nose, and a notch beside each hinge so the clip can turn
