@@ -82,6 +82,7 @@ SH_CLEAR = 0.2       # play between the frame edge and the shield wall
 SH_WALL = 1.2        # shield wall thickness
 SH_LIP = 1.0         # front lip that rests on the frame's front face
 SH_LIP_IN = 2.0      # how far the lip reaches in over the frame rim
+SH_SLOT_ROOF = 0.4   # how far the top opening reaches behind the slot
 SH_DEPTH = dict(top=22, side=30, bottom=15)   # how far the shield reaches back
 SEG = 24             # segments per quarter circle / curve
 
@@ -253,6 +254,13 @@ def shield():
     body = (wall + lip) ^ side
     # room for the nose, and a notch beside each hinge so the clip can turn
     body -= slab(nose_opening().buffer(2, quad_segs=SEG), -SH_LIP - 1, sd + 1)
+    # an opening in the top, in front of and level with the slot, so inserts
+    # can be changed with the shield on; the frame itself blocks the view there
+    ih = INNLEGG["h"] / 2
+    tab = box(-8, -ih - 9, 8, -ih + 1)   # the 16 × 9 mm tab (flikB, flikH in glasses.js)
+    ins = unary_union([insert_shape(CLEAR), tab]).buffer(SH_CLEAR + 0.3, quad_segs=SEG)
+    way_out = unary_union([translate(ins, 0, -1.0 * k) for k in range(0, 61)])
+    body -= slab(way_out, -SH_LIP - 1, PLATE + GAP + SH_SLOT_ROOF)
     half = CLIP_H / 2 + HINGE_GAP
     for s_ in (-1, 1):
         xa, xb = sorted((s_ * (FRONT_HB - 1), s_ * (FRONT_HB + 5)))
