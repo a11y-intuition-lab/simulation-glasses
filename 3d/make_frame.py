@@ -79,8 +79,8 @@ FOLD_STEP = ARM_T + 0.6   # the other hinge sits this much further back, so its
                           # arm folds over the first one
 # Optional shield: a wall round the frame that blocks the view outside the lenses
 SH_CLEAR = 0.2       # play between the frame edge and the shield wall
-SH_WALL = 1.2        # shield wall thickness
-SH_LIP = 1.0         # front lip that rests on the frame's front face
+SH_WALL = 1.6        # shield wall thickness
+SH_LIP = 1.2         # front lip that rests on the frame's front face
 SH_LIP_IN = 2.0      # how far the lip reaches in over the frame rim
 SH_SLOT_ROOF = 0.4   # how far the top opening reaches behind the slot
 # how far the shield reaches back: one smooth curve along the top and one along
