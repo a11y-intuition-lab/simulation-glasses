@@ -299,7 +299,7 @@ def snap_catches(sd):
 
 
 def shield():
-    """Optional add-on, in place as worn: slides over the frame from behind and
+    """Optional add-on, in place as worn: the frame goes in through its open back and
     rests on the front face with a thin lip. Prints lip down, walls up."""
     outline = shield_outline()
     outer = outline.buffer(SH_CLEAR + SH_WALL, quad_segs=SEG)
