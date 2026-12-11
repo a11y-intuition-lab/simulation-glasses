@@ -54,7 +54,6 @@ PIN_R = 1.0          # pins on the frame that locate the slot pieces
 PIN_FIT = 0.15       # extra radius of the holes for the pins
 BORDER = 1.2         # raised border on the frame that the slot pieces fit inside
 BORDER_FIT = 0.15    # play between the border and the slot pieces
-BAND_DOWN = 5        # the top band of the slot piece reaches this far down over the insert
 LIP_OVER = 1.5       # how far the lip reaches over the insert edge (< INNLEGG_MARG)
 FRONT_HB = 73        # half width of the 3D front, out to the hinge ears
 RIM = 1.5            # extra rim outside the slot walls
@@ -187,10 +186,17 @@ def front():
     inside = rim.difference(border.buffer(BORDER_FIT, quad_segs=SEG))
     walls = inside.difference(path).difference(keep_out)
     lip = inside.difference(insert_shape(-LIP_OVER)).difference(keep_out).difference(openings().buffer(0.5))
-    # join the two halves with a wide band across the top middle (lip layer only, so
-    # the insert and its tab slide in underneath it without touching it)
-    band = fr.intersection(box(-RAMME_BRO, -hh - 1, RAMME_BRO, -INNLEGG["h"] / 2 + BAND_DOWN))
-    lip = lip.union(band.difference(border.buffer(BORDER_FIT, quad_segs=SEG)))
+    # join the two halves with a band down the bridge to the nose root, where it
+    # meets the nose support. It stays out of the lens openings. Over the insert it
+    # is in the lip layer only, so the insert slides in underneath; below the
+    # insert it is full depth.
+    ap_top = -APNING["h"] / 2
+    band = fr.intersection(unary_union([box(-RAMME_BRO, -hh - 1, RAMME_BRO, ap_top - 0.5),
+                                        box(-RAMME_BRO / 2, -hh - 1, RAMME_BRO / 2, hh)]))
+    band = band.difference(openings().buffer(0.5, quad_segs=SEG)).difference(pad.buffer(0.3, quad_segs=SEG))
+    band = band.difference(border.buffer(BORDER_FIT, quad_segs=SEG))
+    lip = lip.union(band)
+    walls = walls.union(band.difference(path))
     hb_i = INNLEGG["b"] / 2
     yb = INNLEGG["h"] / 2 + CLEAR + 2.0
     pins = [Point(sd * x, y) for sd in (-1, 1) for x, y in ((hb_i + CLEAR + 1.8, 0), (22, yb), (46, yb))]
