@@ -82,7 +82,7 @@ SH_CLEAR = 0.2       # play between the frame edge and the shield wall
 SH_WALL = 1.6        # shield wall thickness
 SH_LIP = 1.2         # front lip that rests on the frame's front face
 SH_LIP_IN = 2.0      # how far the lip reaches in over the frame rim
-SH_SLOT_ROOF = 0.4   # how far the top opening reaches behind the slot
+SH_SLIT = (PLATE - 0.6, PLATE + GAP + 0.8)   # the slit for the inserts in the shield's top wall (z)
 # how far the shield reaches back: one smooth curve along the top and one along
 # the bottom, from the middle out to the sides. It rises steeply near the corners
 # and flattens towards the middle (a superellipse: 2 is a quarter ellipse, closer
@@ -320,7 +320,17 @@ def shield():
     body -= slab(nose_opening().buffer(2, quad_segs=SEG), -SH_LIP - 1, sd + 1)
     # an opening in the top, in front of and level with the slot, so inserts
     # can be changed with the shield on; the frame itself blocks the view there
-    body -= slab(insert_way_out(), -SH_LIP - 1, PLATE + GAP + SH_SLOT_ROOF)
+    # a slit in the top wall, level with the slot, so inserts can be changed with
+    # the shield on; the front lip and a narrow band of wall stay in front of it
+    way_out = insert_way_out()
+    body -= slab(way_out, SH_SLIT[0], SH_SLIT[1])
+    # an inside lip just behind the slot piece, so light has two edges to get past;
+    # it snaps over the frame edge like the hooks, sloping off towards the back
+    z = PLATE + GAP + LIP + 0.1
+    for reach, length in ((SH_SNAP, 0.5), (SH_SNAP - 0.15, 0.4), (SH_SNAP - 0.3, 0.4)):
+        ridge = outline.buffer(SH_CLEAR + 0.4, quad_segs=SEG).difference(outline.buffer(-reach, quad_segs=SEG))
+        body += slab(ridge.intersection(way_out.buffer(-0.3, quad_segs=SEG)), z, z + length)
+        z += length
     half = CLIP_H / 2 + HINGE_GAP
     for s_ in (-1, 1):
         xa, xb = sorted((s_ * (FRONT_HB - 1), s_ * (FRONT_HB + 5)))

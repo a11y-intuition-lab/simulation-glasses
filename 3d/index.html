@@ -38,7 +38,7 @@ table.params td:first-child { white-space: nowrap; }
     <p class="eyebrow">Draft · not yet printed</p>
     <h1 id="title">3D-printable frame</h1>
     <p><strong>Draft: not yet test-printed.</strong> Sizes, fit and the hinges may change after the first prints.</p>
-    <p class="lead">A frame you can print quickly, with no supports (only the optional shield needs a little). The front is two parts: the frame, and a slot piece on its back. The lens insert slides into the slot, tab up. Print the inserts from <a href="../booklet-3d.html">the insert sheets</a>.</p>
+    <p class="lead">A frame you can print quickly, with no supports. The front is two parts: the frame, and a slot piece on its back. The lens insert slides into the slot, tab up. Print the inserts from <a href="../booklet-3d.html">the insert sheets</a>.</p>
 
     <div class="viewer">
       <canvas id="view" tabindex="0" role="img" aria-describedby="view-desc"></canvas>
@@ -67,7 +67,7 @@ table.params td:first-child { white-space: nowrap; }
     <ul>
       <li><a href="frame-front.stl" download>frame-front.stl</a>: the frame plate with the nose support, a hinge bar at each end, six pins and a raised border that holds the slot piece. Print one.</li>
       <li><a href="frame-slot.stl" download>frame-slot.stl</a>: the slot piece (walls and lip, joined by a band that runs down the bridge to the nose root and rests against the nose support) that sits on the back of the frame. Print one.</li>
-      <li><a href="frame-shield.stl" download>frame-shield.stl</a>: optional shield. It blocks the view round the lenses, as simulation glasses usually do, so you see only through the inserts. It has an opening in the top over the slot, so you can change inserts with the shield on. Print it front lip down, with supports touching the build plate only, under the top wall.</li>
+      <li><a href="frame-shield.stl" download>frame-shield.stl</a>: optional shield. It blocks the view round the lenses, as simulation glasses usually do, so you see only through the inserts. It has a slit in the top wall, level with the slot, so you can change inserts with the shield on; a front lip and a small lip on the inside keep light out round the slit. Print it front lip down. The wall over the slit is a long bridge: if it sags, trim the slit open with a knife.</li>
       <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each. The clip at the front end snaps onto the hinge bar.</li>
       <li><a href="make_frame.py">make_frame.py</a>: the source. Change the sizes at the top and run <code>python3 3d/make_frame.py</code> (needs numpy, shapely, manifold3d and trimesh).</li>
     </ul>
@@ -76,10 +76,10 @@ table.params td:first-child { white-space: nowrap; }
   <section class="ail-section" aria-labelledby="print-h">
     <h2 id="print-h">Printing and assembly</h2>
     <ol>
-      <li>Print the frame face down, the slot pieces lip down and the arms flat. No supports, except under the top of the shield. PLA or PETG, 0.2 mm layers.</li>
+      <li>Print the frame face down, the slot pieces lip down and the arms flat. No supports. PLA or PETG, 0.2 mm layers.</li>
       <li>Turn the slot pieces over and press them onto the pins on the back of the frame, inside the raised border, lip outwards. Add a little glue if they are loose.</li>
       <li>Hold an arm with the ear bend down and the clip opening facing inwards, and press the clip onto the hinge bar until it clicks. The arm sits on the outside of the front, folds inwards and stops when it is open. To fold the glasses, fold the right arm first, then the left over it.</li>
-      <li>Optional: hold the shield in front of the glasses and push the frame into its open back (or the shield back over the frame) until the front of the frame rests against the shield's front lip and the small hooks above and below each hinge click in behind the frame. Inserts go in and out through the opening in its top. With the shield on, the glasses only fold part of the way, so take it off to fold them flat.</li>
+      <li>Optional: hold the shield in front of the glasses and push the frame into its open back (or the shield back over the frame) until the front of the frame rests against the shield's front lip and the small hooks above and below each hinge click in behind the frame. The inside lip at the top clicks in behind the frame too. Inserts go in and out through the slit in its top. With the shield on, the glasses only fold part of the way, so take it off to fold them flat.</li>
       <li>Slide an insert down into the slot on the back of the front, tab up, until it stops.</li>
     </ol>
     <div class="table-wrap" role="region" aria-label="Main sizes, table" tabindex="0">
