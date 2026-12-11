@@ -121,13 +121,19 @@ def openings():
     return unary_union([rrect(s * apx, 0, APNING["b"], APNING["h"], APNING["r"]) for s in (-1, 1)])
 
 
+def bridge_top():
+    """Fills the dip between the lens areas so the top edge runs straight over the bridge."""
+    top = -INNLEGG["h"] / 2 - (CLEAR + WALL + RIM)
+    return box(-RAMME_BRO - 2, top, RAMME_BRO + 2, -INNLEGG["h"] / 2 + INNLEGG["broH"])
+
+
 def front_outline():
     """Follows the insert: round lens rims joined by a bridge along the top,
     with a small ear at each end for the hinge."""
     rim = insert_shape(CLEAR + WALL + RIM)
     half = CLIP_H / 2 + HINGE_GAP + LUG
     ears = [rrect(s * (FRONT_HB - EAR_W / 2), ARM_Y, EAR_W, 2 * half + 2, 2.5) for s in (-1, 1)]
-    out = unary_union([rim] + ears)
+    out = unary_union([rim, bridge_top()] + ears)
     out = out.buffer(3, quad_segs=SEG).buffer(-3, quad_segs=SEG)   # soften the joins
     return out.difference(nose_opening())
 
@@ -175,7 +181,7 @@ def front():
     # the top middle, and the whole path of the insert is kept clear, from
     # above the frame down to where it stops.
     ins_c = insert_shape(CLEAR)
-    rim = insert_shape(CLEAR + WALL + RIM).intersection(fr)
+    rim = insert_shape(CLEAR + WALL + RIM).union(bridge_top()).intersection(fr)
     centre = box(-RAMME_BRO / 2 - 4, -hh - 1, RAMME_BRO / 2 + 4, -INNLEGG["h"] / 2 + INNLEGG["broH"] + 3)
     keep_out = centre.union(pad.buffer(0.3, quad_segs=SEG))
     path = unary_union([translate(ins_c, 0, -0.25 * k) for k in range(0, 200)])
@@ -185,14 +191,14 @@ def front():
     border = unary_union([g for g in getattr(border, "geoms", [border]) if g.area > 2])
     inside = rim.difference(border.buffer(BORDER_FIT, quad_segs=SEG))
     walls = inside.difference(path).difference(keep_out)
-    lip = inside.difference(insert_shape(-LIP_OVER)).difference(keep_out).difference(openings().buffer(0.5))
+    lip = inside.difference(openings().buffer(0.5, quad_segs=SEG)).difference(pad.buffer(0.3, quad_segs=SEG))   # follows the openings
     # join the two halves with a band down the bridge to the nose root, where it
     # meets the nose support. It stays out of the lens openings. Over the insert it
     # is in the lip layer only, so the insert slides in underneath; below the
     # insert it is full depth.
     ap_top = -APNING["h"] / 2
-    band = fr.intersection(unary_union([box(-RAMME_BRO, -hh - 1, RAMME_BRO, ap_top - 0.5),
-                                        box(-RAMME_BRO / 2, -hh - 1, RAMME_BRO / 2, hh)]))
+    band = inside.intersection(unary_union([box(-FRONT_HB - 1, -hh - 1, FRONT_HB + 1, ap_top - 0.5),
+                                            box(-RAMME_BRO / 2, -hh - 1, RAMME_BRO / 2, hh)]))
     band = band.difference(openings().buffer(0.5, quad_segs=SEG)).difference(pad.buffer(0.3, quad_segs=SEG))
     band = band.difference(border.buffer(BORDER_FIT, quad_segs=SEG))
     lip = lip.union(band)
