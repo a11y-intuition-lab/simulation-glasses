@@ -191,7 +191,11 @@ def front():
     border = unary_union([g for g in getattr(border, "geoms", [border]) if g.area > 2])
     inside = rim.difference(border.buffer(BORDER_FIT, quad_segs=SEG))
     walls = inside.difference(path).difference(keep_out)
-    lip = inside.difference(openings().buffer(0.5, quad_segs=SEG)).difference(pad.buffer(0.3, quad_segs=SEG))   # follows the openings
+    # the lip follows the openings 0.5 mm out, but goes right up to them beside the
+    # nose, where there is little room between the opening and the nose support
+    near_nose = box(-RAMME_BRO / 2 - 6, -INNLEGG["h"] / 2 + INNLEGG["broH"], RAMME_BRO / 2 + 6, hh + 1)
+    keep_view = openings().buffer(0.5, quad_segs=SEG).difference(near_nose).union(openings())
+    lip = inside.difference(keep_view).difference(pad.buffer(0.15, quad_segs=SEG))
     # join the two halves with a band down the bridge to the nose root, where it
     # meets the nose support. It stays out of the lens openings. Over the insert it
     # is in the lip layer only, so the insert slides in underneath; below the
