@@ -87,8 +87,7 @@ SH_SLOT_ROOF = 0.4   # how far the top opening reaches behind the slot
 # the bottom, from the middle out to the sides. It rises steeply near the corners
 # and flattens towards the middle (a superellipse: 2 is a quarter ellipse, closer
 # to 1 is straighter). (depth in the middle, where the curve starts, exponent)
-SH_SNAP = 0.35       # how far the snap catches overlap the hinge lugs while sliding on
-SH_SNAP_Z = 5.9      # depth of the catch grooves in the lugs
+SH_SNAP = 0.35       # how far the snap hooks reach in behind the front plate
 SH_CORNER = 5        # extra depth at the top and bottom near the corners
 SH_CORNER_X = (34, 58)   # ... growing from nothing over the eyes to full here
 SH_SIDE = 45         # depth at the sides
@@ -243,9 +242,6 @@ def front():
         body += slab(box(sa, ARM_Y - half, sb, ARM_Y + half), PLATE, bz - CLIP_R - 0.25)
         bar = Manifold.cylinder(CLIP_H + 2 * HINGE_GAP + 2 * LUG - 0.2, BAR_R, BAR_R, 48, True)
         body += bar.rotate((90, 0, 0)).translate((x0, -ARM_Y, bz))
-        body -= snap_catches(sd)[0]
-    # fills the shield's top opening in front of the slot (harmless without a shield)
-    body += slab(top_cover(), 0, PLATE - 0.2)
     return body, slot
 
 
@@ -275,41 +271,31 @@ def insert_way_out():
     return unary_union([translate(ins, 0, -1.0 * k) for k in range(0, 61)])
 
 
-def top_cover():
-    """A strip on the frame's top edge, in front of the slot, that fills the
-    shield's top opening so no light gets in between the front and the shield."""
-    outline = shield_outline()
-    ring = outline.buffer(SH_CLEAR + SH_WALL, quad_segs=SEG).difference(outline)
-    return ring.intersection(insert_way_out().buffer(-0.3, quad_segs=SEG))
-
-
 def snap_catches(sd):
-    """The shield's snap catches on side sd: a groove across the top face of the
-    upper hinge lug and the bottom face of the lower one, and a matching ramped
-    catch on the inside of the shield's top and bottom wall. Manifold y is up.
-    Returns (grooves, catches)."""
-    half = CLIP_H / 2 + HINGE_GAP
-    faces = (-(ARM_Y - half - LUG), ARM_Y + half + LUG)        # lug faces, manifold y: top +, bottom -
-    walls = (faces[0] + 1.2 + SH_CLEAR, -(faces[1] + 1.2 + SH_CLEAR))
-    xa, xb = FRONT_HB - 2 * CLIP_R + 0.8, FRONT_HB - 1.2
-    zc, flat = SH_SNAP_Z, 1.0
-    grooves = catches = None
-    for k, (face, wall) in enumerate(((faces[0], walls[0]), (-faces[1], walls[1]))):
-        u = 1 if k == 0 else -1                                  # +1 top, -1 bottom (away from the lug)
-        tip = face - u * SH_SNAP
-        base = wall + u * 0.4
+    """The shield's snap catches on side sd: small hooks on the inside of the
+    shield's top and bottom wall by the hinge ear. Putting the shield on, the
+    frame goes in through the open back; the hooks ride over the edge of the
+    front plate and click in behind it, so the plate is held between them and
+    the front lip. Manifold y is up."""
+    outline = shield_outline()
+    xa, xb = FRONT_HB - 6, FRONT_HB - 2          # where the ear edge is straight
+    catches = None
+    for u in (1, -1):                                            # top, bottom
+        xm = sd * (xa + xb) / 2
+        # the plate edge (manifold y) at the middle of the hook
+        cut = outline.intersection(box(xm - 0.01, -60, xm + 0.01, 60))
+        edge = -cut.bounds[1] if u > 0 else -cut.bounds[3]
+        tip = edge - u * SH_SNAP
+        base = edge + u * (SH_CLEAR + 0.6)
+        z0, flat = PLATE + 0.1, 0.6
         ramp = abs(base - tip)
-        prof = Polygon([(zc - flat / 2 - ramp, base), (zc - flat / 2, tip), (zc + flat / 2, tip), (zc + flat / 2 + ramp, base)])
-        g = box(zc - flat / 2 - SH_SNAP - 0.3, face - u * (SH_SNAP + 0.25), zc + flat / 2 + SH_SNAP + 0.3, face + u * 0.5)
-        made = []
-        for poly in (prof, g):
-            poly = poly if poly.exterior.is_ccw else Polygon(list(poly.exterior.coords)[::-1])
-            m = Manifold.extrude(CrossSection([np.array(list(poly.exterior.coords)[:-1])], FillRule.EvenOdd), xb - xa)
-            m = m.rotate((0, -90, 0)).translate((xb, 0, 0))     # x from xa to xb
-            made.append(m if sd > 0 else m.mirror((1, 0, 0)))
-        catches = made[0] if catches is None else catches + made[0]
-        grooves = made[1] if grooves is None else grooves + made[1]
-    return grooves, catches
+        prof = Polygon([(z0, base), (z0, tip), (z0 + flat, tip), (z0 + flat + ramp, base)])
+        prof = prof if prof.exterior.is_ccw else Polygon(list(prof.exterior.coords)[::-1])
+        m = Manifold.extrude(CrossSection([np.array(list(prof.exterior.coords)[:-1])], FillRule.EvenOdd), xb - xa)
+        m = m.rotate((0, -90, 0)).translate((xb, 0, 0))         # x from xa to xb
+        m = m if sd > 0 else m.mirror((1, 0, 0))
+        catches = m if catches is None else catches + m
+    return catches
 
 
 def shield():
@@ -339,7 +325,7 @@ def shield():
     for s_ in (-1, 1):
         xa, xb = sorted((s_ * (FRONT_HB - 1), s_ * (FRONT_HB + 5)))
         body -= slab(box(xa, ARM_Y - half, xb, ARM_Y + half), 0.01, bar_z(s_) + CLIP_R + 1.5)
-        body += snap_catches(s_)[1]
+        body += snap_catches(s_)
         # the tilted arm runs close to the deep side wall: keep a little room for it
         ar = arm()
         for d in (0, -1):
