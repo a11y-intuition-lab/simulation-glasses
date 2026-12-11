@@ -84,9 +84,10 @@ SH_LIP = 1.0         # front lip that rests on the frame's front face
 SH_LIP_IN = 2.0      # how far the lip reaches in over the frame rim
 SH_SLOT_ROOF = 0.4   # how far the top opening reaches behind the slot
 # how far the shield reaches back, as (distance from the middle, depth) in mm:
-# 10 mm over the nose, 12 over the eyes, 40 at the sides, 20 under the eyes
+# 10 mm over the nose, 12 over the eyes, 40 at the sides, 20 under the eyes;
+# beside the nose no deeper than the front itself (4 mm)
 SH_TOP = [(0, 10), (20, 11), (34, 12), (48, 15), (58, 22), (66, 33), (72, 40), (80, 40)]
-SH_BOTTOM = [(0, 20), (34, 20), (48, 22), (58, 27), (66, 35), (72, 40), (80, 40)]
+SH_BOTTOM = [(0, 4), (16, 4), (24, 12), (32, 20), (48, 22), (58, 27), (66, 35), (72, 40), (80, 40)]
 SEG = 24             # segments per quarter circle / curve
 
 
