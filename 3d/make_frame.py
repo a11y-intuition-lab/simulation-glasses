@@ -244,6 +244,8 @@ def front():
         bar = Manifold.cylinder(CLIP_H + 2 * HINGE_GAP + 2 * LUG - 0.2, BAR_R, BAR_R, 48, True)
         body += bar.rotate((90, 0, 0)).translate((x0, -ARM_Y, bz))
         body -= snap_catches(sd)[0]
+    # fills the shield's top opening in front of the slot (harmless without a shield)
+    body += slab(top_cover(), 0, PLATE - 0.2)
     return body, slot
 
 
@@ -256,6 +258,29 @@ def depth_profile(d0, x0, n, steps=120):
     c = np.clip((xs - SH_CORNER_X[0]) / (SH_CORNER_X[1] - SH_CORNER_X[0]), 0, 1)
     ds = np.minimum(SH_SIDE, ds + SH_CORNER * c * c * (3 - 2 * c))
     return [(-x, d) for x, d in zip(xs[::-1], ds[::-1])] + [(x, d) for x, d in zip(xs[1:], ds[1:])]
+
+
+def shield_outline():
+    """The frame outline the shield fits round: the front with the nose filled in."""
+    bottom = INNLEGG["h"] / 2 + CLEAR + WALL + RIM
+    outline = unary_union([front_outline(), nose_opening().intersection(box(-30, -30, 30, bottom))])
+    return outline.buffer(1, quad_segs=SEG).buffer(-1, quad_segs=SEG)
+
+
+def insert_way_out():
+    """Where an insert and its tab pass on the way up and out of the slot."""
+    ih = INNLEGG["h"] / 2
+    tab = box(-8, -ih - 9, 8, -ih + 1)   # the 16 × 9 mm tab (flikB, flikH in glasses.js)
+    ins = unary_union([insert_shape(CLEAR), tab]).buffer(SH_CLEAR + 0.3, quad_segs=SEG)
+    return unary_union([translate(ins, 0, -1.0 * k) for k in range(0, 61)])
+
+
+def top_cover():
+    """A strip on the frame's top edge, in front of the slot, that fills the
+    shield's top opening so no light gets in between the front and the shield."""
+    outline = shield_outline()
+    ring = outline.buffer(SH_CLEAR + SH_WALL, quad_segs=SEG).difference(outline)
+    return ring.intersection(insert_way_out().buffer(-0.3, quad_segs=SEG))
 
 
 def snap_catches(sd):
@@ -290,9 +315,7 @@ def snap_catches(sd):
 def shield():
     """Optional add-on, in place as worn: slides over the frame from behind and
     rests on the front face with a thin lip. Prints lip down, walls up."""
-    bottom = INNLEGG["h"] / 2 + CLEAR + WALL + RIM
-    outline = unary_union([front_outline(), nose_opening().intersection(box(-30, -30, 30, bottom))])
-    outline = outline.buffer(1, quad_segs=SEG).buffer(-1, quad_segs=SEG)
+    outline = shield_outline()
     outer = outline.buffer(SH_CLEAR + SH_WALL, quad_segs=SEG)
     wall = slab(outer.difference(outline.buffer(SH_CLEAR, quad_segs=SEG)), 0, 50)
     lip = slab(outer.difference(outline.buffer(-SH_LIP_IN, quad_segs=SEG)).difference(openings().buffer(1, quad_segs=SEG)),
@@ -311,11 +334,7 @@ def shield():
     body -= slab(nose_opening().buffer(2, quad_segs=SEG), -SH_LIP - 1, sd + 1)
     # an opening in the top, in front of and level with the slot, so inserts
     # can be changed with the shield on; the frame itself blocks the view there
-    ih = INNLEGG["h"] / 2
-    tab = box(-8, -ih - 9, 8, -ih + 1)   # the 16 × 9 mm tab (flikB, flikH in glasses.js)
-    ins = unary_union([insert_shape(CLEAR), tab]).buffer(SH_CLEAR + 0.3, quad_segs=SEG)
-    way_out = unary_union([translate(ins, 0, -1.0 * k) for k in range(0, 61)])
-    body -= slab(way_out, -SH_LIP - 1, PLATE + GAP + SH_SLOT_ROOF)
+    body -= slab(insert_way_out(), -SH_LIP - 1, PLATE + GAP + SH_SLOT_ROOF)
     half = CLIP_H / 2 + HINGE_GAP
     for s_ in (-1, 1):
         xa, xb = sorted((s_ * (FRONT_HB - 1), s_ * (FRONT_HB + 5)))
