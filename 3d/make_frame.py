@@ -89,6 +89,8 @@ SH_SLOT_ROOF = 0.4   # how far the top opening reaches behind the slot
 # to 1 is straighter). (depth in the middle, where the curve starts, exponent)
 SH_SNAP = 0.35       # how far the snap catches overlap the hinge lugs while sliding on
 SH_SNAP_Z = 5.9      # depth of the catch grooves in the lugs
+SH_CORNER = 5        # extra depth at the top and bottom near the corners
+SH_CORNER_X = (34, 58)   # ... growing from nothing over the eyes to full here
 SH_SIDE = 40         # depth at the sides
 SH_SIDE_X = 74       # ... reached here, at the ends of the front
 SH_TOP = (10, 0, 2.0)       # 10 mm over the nose
@@ -250,6 +252,9 @@ def depth_profile(d0, x0, n, steps=120):
     xs = np.linspace(0, 80, steps * 2 + 1)
     t = np.clip((xs - x0) / (SH_SIDE_X - x0), 0, 1)
     ds = d0 + (SH_SIDE - d0) * (1 - (1 - t ** n) ** (1 / n))
+    # reach further back towards the face near the corners, the sides stay as they are
+    c = np.clip((xs - SH_CORNER_X[0]) / (SH_CORNER_X[1] - SH_CORNER_X[0]), 0, 1)
+    ds = np.minimum(SH_SIDE, ds + SH_CORNER * c * c * (3 - 2 * c))
     return [(-x, d) for x, d in zip(xs[::-1], ds[::-1])] + [(x, d) for x, d in zip(xs[1:], ds[1:])]
 
 
