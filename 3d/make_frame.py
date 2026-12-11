@@ -7,11 +7,11 @@ match the paper frame and the inserts in assets/glasses.js.
 
     python3 3d/make_frame.py
 
-writes 3d/frame-front.stl, 3d/arm-left.stl, 3d/arm-right.stl and 3d/models.js (the
+writes 3d/frame-front.stl, 3d/frame-slot.stl, 3d/arm-left.stl, 3d/arm-right.stl and 3d/models.js (the
 meshes for the viewer, 3d/index.html). Needs numpy, shapely, manifold3d and
 trimesh (pip install numpy shapely manifold3d trimesh).
 
-Print: front face down, arms flat. No supports. PLA or PETG, 0.2 mm layers.
+Print: frame face down, slot pieces lip down, arms flat. No supports. PLA or PETG, 0.2 mm layers.
 """
 import base64
 import json
@@ -42,18 +42,22 @@ ARM_STI = [  # the paper arm outline, same as ARM_STI in glasses.js
 ]
 
 # ---- Print parameters (adjust to your printer) ------------------------------
-PLATE = 2.0          # thickness of the front plate
-GAP = 0.8            # slot height for the insert (film/paper is about 0.1 mm)
+# The front is two parts: the frame plate, and the slot pieces (walls + lip)
+# that sit on its back. Each prints flat with no overhang. Total 2 mm.
+PLATE = 1.0          # thickness of the frame plate
+GAP = 0.4            # slot height for the insert (film/paper is about 0.1 mm)
 CLEAR = 0.3          # clearance around the insert in the slot
 WALL = 2.0           # width of the slot walls
-LIP = 1.2            # thickness of the lip that holds the insert
+LIP = 0.6            # thickness of the lip that holds the insert
+PIN_R = 0.9          # pins on the frame that locate the slot pieces
+PIN_FIT = 0.2        # extra radius of the holes for the pins
 LIP_OVER = 1.5       # how far the lip reaches over the insert edge (< INNLEGG_MARG)
 FRONT_HB = 73        # half width of the 3D front, out to the hinge ears
 RIM = 1.5            # extra rim outside the slot walls
 EAR_W = 14           # width of the hinge ear at each end
 NOSE_PAD = 2.4       # width of the extra nose support band
 NOSE_PAD_H = 7.0     # how far the nose support reaches back from the plate
-ARM_T = 3.0          # arm thickness
+ARM_T = 2.0          # arm thickness
 ARM_Y = -4           # height of the hinge centre (y, negative is up)
 # Click hinge: a bar on the front, a C-clip on the arm that snaps over it
 BAR_R = 1.6          # bar radius (3.2 mm bar)
@@ -132,25 +136,10 @@ def slab(poly, z0, z1):
 
 
 def front():
+    """Returns (frame, slot), both in place as worn: z = 0 is the front face,
+    the slot pieces sit on the back of the plate."""
     hh = RAMME_HOYDE / 2
     fr = front_outline()
-    plate = fr.difference(openings())
-
-    # Slot: walls round the insert, a lip over its edge, open at the top
-    ins_c = insert_shape(CLEAR)
-    top_open = box(-FRONT_HB + WALL + 2, -hh - 1, FRONT_HB - WALL - 2, -INNLEGG["h"] / 2 + 1.5)
-    walls = insert_shape(CLEAR + WALL).difference(ins_c).difference(top_open)
-    # outer walls run up to the top edge to guide the insert in
-    hb_i = INNLEGG["b"] / 2
-    for s in (-1, 1):
-        x0, x1 = sorted((s * (hb_i + CLEAR), s * (hb_i + CLEAR + WALL)))
-        walls = walls.union(box(x0, -hh, x1, 0))
-    # keep the whole path of the insert clear, from above the frame down to
-    # where it stops (the round top corners would otherwise catch on the walls)
-    path = unary_union([translate(ins_c, 0, -0.25 * k) for k in range(0, 200)])
-    walls = walls.difference(path).intersection(fr)
-    lip = insert_shape(CLEAR + WALL).difference(insert_shape(-LIP_OVER)).difference(top_open)
-    lip = lip.union(walls).intersection(fr).difference(openings().buffer(0.5))
 
     # Nose support: a band along the underside of the bridge, reaching back
     # from the plate, kept clear of the insert slot
@@ -158,10 +147,25 @@ def front():
     pad = fr.difference(fr.buffer(-NOSE_PAD, quad_segs=SEG)).intersection(nose)
     pad = pad.difference(insert_shape(CLEAR + 0.5)).difference(openings())
 
-    body = slab(plate, 0, PLATE)
-    body += slab(walls, PLATE, PLATE + GAP)
-    body += slab(lip, PLATE + GAP, PLATE + GAP + LIP)
+    # Slot pieces: walls round the insert and a lip over its edge. Nothing at
+    # the top middle, and the whole path of the insert is kept clear, from
+    # above the frame down to where it stops.
+    ins_c = insert_shape(CLEAR)
+    rim = insert_shape(CLEAR + WALL + RIM).intersection(fr)
+    centre = box(-RAMME_BRO / 2 - 4, -hh - 1, RAMME_BRO / 2 + 4, -INNLEGG["h"] / 2 + INNLEGG["broH"] + 3)
+    keep_out = centre.union(pad.buffer(0.3, quad_segs=SEG))
+    path = unary_union([translate(ins_c, 0, -0.25 * k) for k in range(0, 200)])
+    walls = rim.difference(path).difference(keep_out)
+    lip = rim.difference(insert_shape(-LIP_OVER)).difference(keep_out).difference(openings().buffer(0.5))
+    hb_i = INNLEGG["b"] / 2
+    pins = [Point(sd * (hb_i + CLEAR + 2.2), py) for sd in (-1, 1)
+            for py in (0,)] + [Point(sd * (RAMME_BRO / 2 + APNING["b"] / 2), INNLEGG["h"] / 2 + CLEAR + 2.2) for sd in (-1, 1)]
+    holes = unary_union([p.buffer(PIN_R + PIN_FIT, quad_segs=SEG) for p in pins])
+    slot = slab(walls.difference(holes), PLATE, PLATE + GAP) + slab(lip.difference(holes), PLATE + GAP, PLATE + GAP + LIP)
+
+    body = slab(fr.difference(openings()), 0, PLATE)
     body += slab(pad, PLATE, PLATE + NOSE_PAD_H)
+    body += slab(unary_union([p.buffer(PIN_R, quad_segs=SEG) for p in pins]), PLATE, PLATE + GAP + LIP - 0.1)
 
     # Hinges: two lugs at each end carry a bar; a low stop block in front of
     # the clip stops the arm from opening past straight
@@ -176,7 +180,13 @@ def front():
         body += slab(box(sa, ARM_Y - half, sb, ARM_Y + half), PLATE, bz - CLIP_R - 0.25)
         bar = Manifold.cylinder(CLIP_H + 2 * HINGE_GAP + 2 * LUG - 0.2, BAR_R, BAR_R, 48, True)
         body += bar.rotate((90, 0, 0)).translate((x0, -ARM_Y, bz))
-    return body
+    return body, slot
+
+
+def slot_as_printed(slot):
+    """Turned over, lip down on the bed."""
+    m = slot.rotate((0, 180, 0))
+    return m.translate((0, 0, -m.bounding_box()[2]))
 
 
 def arm_polygon():
@@ -223,7 +233,7 @@ def to_trimesh(m):
                            faces=np.asarray(mesh.tri_verts), process=False)
 
 
-def assembled(fr, ar):
+def assembled(fr, slot, ar):
     """The arms clipped on the bars, open, for the viewer only."""
     bz = PLATE + BAR_BACK
     a = to_trimesh(ar)
@@ -231,7 +241,7 @@ def assembled(fr, ar):
     m = np.array([[0, 0, -1, FRONT_HB], [0, 1, 0, -ARM_Y], [1, 0, 0, bz - CLIP_R], [0, 0, 0, 1]], float)
     right = a.copy(); right.apply_transform(m)
     left = right.copy(); left.apply_transform(np.diag([-1.0, 1, 1, 1]))
-    return trimesh.util.concatenate([to_trimesh(fr), right, left])
+    return trimesh.util.concatenate([to_trimesh(fr), to_trimesh(slot), right, left])
 
 
 def pack(mesh):
@@ -242,13 +252,16 @@ def pack(mesh):
 
 
 def main():
-    fr, ar = front(), arm()
-    for name, man in (("frame-front", fr), ("arm-right", ar), ("arm-left", ar.mirror((0, 1, 0)))):
+    (fr, slot), ar = front(), arm()
+    printed_slot = slot_as_printed(slot)
+    for name, man in (("frame-front", fr), ("frame-slot", printed_slot),
+                      ("arm-right", ar), ("arm-left", ar.mirror((0, 1, 0)))):
         t = to_trimesh(man)
         assert man.status().name == "NoError" and man.genus() >= 0 and t.is_watertight, name
         t.export(HERE / f"{name}.stl")
         print(f"{name}.stl: {len(t.faces)} triangles, size {np.ptp(t.bounds, axis=0).round(1)} mm")
-    models = {"assembled": pack(assembled(fr, ar)), "front": pack(to_trimesh(fr)), "arm": pack(to_trimesh(ar))}
+    models = {"assembled": pack(assembled(fr, slot, ar)), "front": pack(to_trimesh(fr)),
+              "slot": pack(to_trimesh(printed_slot)), "arm": pack(to_trimesh(ar))}
     (HERE / "models.js").write_text(
         "// Generated by make_frame.py. Do not edit.\nwindow.GLASSES_MODELS = " + json.dumps(models) + ";\n")
     print("models.js written")

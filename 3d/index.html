@@ -37,7 +37,7 @@ table.params td:first-child { white-space: nowrap; }
     <p><a href="../index.html">← A11y Simulation Glasses</a></p>
     <p class="eyebrow">Draft · not yet printed</p>
     <h1 id="title">3D-printable frame</h1>
-    <p class="lead">A frame you can print quickly, with no supports. The lens insert slides into a slot on the back of the front, tab up. Print the inserts from <a href="../booklet-3d.html">the insert sheets</a>.</p>
+    <p class="lead">A frame you can print quickly, with no supports. The front is two thin parts: the frame, and slot pieces on its back. The lens insert slides into the slot, tab up. Print the inserts from <a href="../booklet-3d.html">the insert sheets</a>.</p>
 
     <div class="viewer">
       <canvas id="view" tabindex="0" role="img" aria-describedby="view-desc"></canvas>
@@ -46,7 +46,8 @@ table.params td:first-child { white-space: nowrap; }
         <fieldset>
           <legend>Show</legend>
           <label><input type="radio" name="model" value="assembled" checked> Assembled</label>
-          <label><input type="radio" name="model" value="front"> Front (as printed)</label>
+          <label><input type="radio" name="model" value="front"> Frame (as printed)</label>
+          <label><input type="radio" name="model" value="slot"> Slot pieces (as printed)</label>
           <label><input type="radio" name="model" value="arm"> Arm</label>
         </fieldset>
         <button type="button" class="btn" id="zoom-in" aria-label="Zoom in">+</button>
@@ -60,7 +61,8 @@ table.params td:first-child { white-space: nowrap; }
   <section class="ail-section" aria-labelledby="files-h">
     <h2 id="files-h">Files</h2>
     <ul>
-      <li><a href="frame-front.stl" download>frame-front.stl</a>: the front with the insert slot, nose support and a hinge bar at each end. Print one.</li>
+      <li><a href="frame-front.stl" download>frame-front.stl</a>: the frame plate with the nose support, a hinge bar at each end and four pins. Print one.</li>
+      <li><a href="frame-slot.stl" download>frame-slot.stl</a>: the two slot pieces (walls and lip) that sit on the back of the frame. Print one set.</li>
       <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each. The clip at the front end snaps onto the hinge bar.</li>
       <li><a href="make_frame.py">make_frame.py</a>: the source. Change the sizes at the top and run <code>python3 3d/make_frame.py</code> (needs numpy, shapely, manifold3d and trimesh).</li>
     </ul>
@@ -69,7 +71,8 @@ table.params td:first-child { white-space: nowrap; }
   <section class="ail-section" aria-labelledby="print-h">
     <h2 id="print-h">Printing and assembly</h2>
     <ol>
-      <li>Print the front face down and the arms flat. No supports. PLA or PETG, 0.2 mm layers, 3 walls.</li>
+      <li>Print the frame face down, the slot pieces lip down and the arms flat. No supports. PLA or PETG, 0.2 mm layers.</li>
+      <li>Turn the slot pieces over and press them onto the pins on the back of the frame, lip outwards. Add a little glue.</li>
       <li>Hold an arm with the ear bend down and the clip opening facing inwards, and press the clip onto the hinge bar until it clicks. The arm sits on the outside of the front, folds inwards and stops when it is open.</li>
       <li>Slide an insert down into the slot on the back of the front, tab up, until it stops.</li>
     </ol>
@@ -77,11 +80,11 @@ table.params td:first-child { white-space: nowrap; }
       <table class="params">
         <thead><tr><th scope="col">Part</th><th scope="col">Size</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Front</th><td>146 × 48 mm, follows the lens shape, plate 2 mm, 10 mm deep at the hinges</td></tr>
-          <tr><th scope="row">Insert slot</th><td>0.8 mm high, 0.3 mm clearance, open at the top; the lip reaches 1.5 mm over the insert edge</td></tr>
+          <tr><th scope="row">Front</th><td>146 × 48 mm, follows the lens shape, 2 mm thick in all (frame 1 mm, slot 0.4 mm, lip 0.6 mm), 9 mm deep at the hinges</td></tr>
+          <tr><th scope="row">Insert slot</th><td>0.4 mm high, 0.3 mm clearance, open at the top; the lip reaches 1.5 mm over the insert edge; nothing at the top middle</td></tr>
           <tr><th scope="row">Nose support</th><td>2.4 mm band under the bridge, 7 mm deep</td></tr>
           <tr><th scope="row">Hinge</th><td>3.2 mm bar, clip opening 2.7 mm so it snaps on</td></tr>
-          <tr><th scope="row">Arms</th><td>152 mm long, 3 mm thick (6.4 mm at the clip), same outline as the paper arms</td></tr>
+          <tr><th scope="row">Arms</th><td>152 mm long, 2 mm thick (6.4 mm at the clip), same outline as the paper arms</td></tr>
         </tbody>
       </table>
     </div>
@@ -108,8 +111,9 @@ table.params td:first-child { white-space: nowrap; }
   var M = window.GLASSES_MODELS, canvas = document.getElementById("view");
   var gl = canvas.getContext("webgl");
   var descs = {
-    assembled: "Showing the assembled glasses: the front with an arm clipped onto each hinge.",
-    front: "Showing the front as it lies on the print bed, face down, with the slot, nose support and hinge bars on top.",
+    assembled: "Showing the assembled glasses: the frame with the slot pieces on its back and an arm clipped onto each hinge.",
+    front: "Showing the frame as it lies on the print bed, face down, with the nose support, hinge bars and pins on top.",
+    slot: "Showing the two slot pieces as they lie on the print bed, lip down.",
     arm: "Showing the right arm, flat as printed, with the hinge clip at the front end."
   };
   function label(name) {
@@ -154,7 +158,7 @@ table.params td:first-child { white-space: nowrap; }
   gl.enable(gl.DEPTH_TEST);
 
   var models = {}, cur = "assembled";
-  var start = { assembled: [-0.35, 0.6], front: [-0.3, 0.0], arm: [0.2, 0.0] };
+  var start = { assembled: [-0.35, 0.6], front: [-0.3, 0.0], slot: [-0.3, 0.0], arm: [0.2, 0.0] };
   var rx, ry, zoom;
   function reset() { rx = start[cur][0]; ry = start[cur][1]; zoom = 1; draw(); }
 
