@@ -44,12 +44,12 @@ ARM_STI = [  # the paper arm outline, same as ARM_STI in glasses.js
 
 # ---- Print parameters (adjust to your printer) ------------------------------
 # The front is two parts: the frame plate, and the slot pieces (walls + lip)
-# that sit on its back. Each prints flat with no overhang. Total 3 mm.
-PLATE = 1.6          # thickness of the frame plate
+# that sit on its back. Each prints flat with no overhang. Total 4 mm.
+PLATE = 2.4          # thickness of the frame plate
 GAP = 0.4            # slot height for the insert (film/paper is about 0.1 mm)
 CLEAR = 0.3          # clearance around the insert in the slot
 WALL = 2.0           # width of the slot walls
-LIP = 1.0            # thickness of the lip that holds the insert
+LIP = 1.2            # thickness of the lip that holds the insert
 PIN_R = 1.0          # pins on the frame that locate the slot pieces
 PIN_FIT = 0.15       # extra radius of the holes for the pins
 BORDER = 1.2         # raised border on the frame that the slot pieces fit inside
@@ -180,6 +180,10 @@ def front():
     inside = rim.difference(border.buffer(BORDER_FIT, quad_segs=SEG))
     walls = inside.difference(path).difference(keep_out)
     lip = inside.difference(insert_shape(-LIP_OVER)).difference(keep_out).difference(openings().buffer(0.5))
+    # join the two halves with a band along the top edge, above the insert (lip layer only,
+    # so the insert and its tab slide in underneath it)
+    band = fr.intersection(box(-RAMME_BRO / 2 - 6, -hh - 1, RAMME_BRO / 2 + 6, -INNLEGG["h"] / 2 - CLEAR))
+    lip = lip.union(band.difference(border.buffer(BORDER_FIT, quad_segs=SEG)))
     hb_i = INNLEGG["b"] / 2
     yb = INNLEGG["h"] / 2 + CLEAR + 2.0
     pins = [Point(sd * x, y) for sd in (-1, 1) for x, y in ((hb_i + CLEAR + 1.8, 0), (22, yb), (46, yb))]

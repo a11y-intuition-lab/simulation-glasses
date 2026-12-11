@@ -48,7 +48,7 @@ table.params td:first-child { white-space: nowrap; }
           <label><input type="radio" name="model" value="assembled" checked> Assembled</label>
           <label><input type="radio" name="model" value="folded"> Folded</label>
           <label><input type="radio" name="model" value="front"> Frame (as printed)</label>
-          <label><input type="radio" name="model" value="slot"> Slot pieces (as printed)</label>
+          <label><input type="radio" name="model" value="slot"> Slot piece (as printed)</label>
           <label><input type="radio" name="model" value="arm"> Arm</label>
         </fieldset>
         <button type="button" class="btn" id="zoom-in" aria-label="Zoom in">+</button>
@@ -63,7 +63,7 @@ table.params td:first-child { white-space: nowrap; }
     <h2 id="files-h">Files</h2>
     <ul>
       <li><a href="frame-front.stl" download>frame-front.stl</a>: the frame plate with the nose support, a hinge bar at each end, six pins and a raised border that holds the slot pieces. Print one.</li>
-      <li><a href="frame-slot.stl" download>frame-slot.stl</a>: the two slot pieces (walls and lip) that sit on the back of the frame. Print one set.</li>
+      <li><a href="frame-slot.stl" download>frame-slot.stl</a>: the slot piece (walls and lip, joined by a band along the top) that sits on the back of the frame. Print one.</li>
       <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each. The clip at the front end snaps onto the hinge bar.</li>
       <li><a href="make_frame.py">make_frame.py</a>: the source. Change the sizes at the top and run <code>python3 3d/make_frame.py</code> (needs numpy, shapely, manifold3d and trimesh).</li>
     </ul>
@@ -81,7 +81,7 @@ table.params td:first-child { white-space: nowrap; }
       <table class="params">
         <thead><tr><th scope="col">Part</th><th scope="col">Size</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Front</th><td>146 × 48 mm, follows the lens shape, 3 mm thick in all (frame 1.6 mm, slot 0.4 mm, lip 1 mm), about 14 mm deep at the hinges</td></tr>
+          <tr><th scope="row">Front</th><td>146 × 48 mm, follows the lens shape, 4 mm thick in all (frame 2.4 mm, slot 0.4 mm, lip 1.2 mm), about 14 mm deep at the hinges</td></tr>
           <tr><th scope="row">Insert slot</th><td>0.4 mm high, 0.3 mm clearance, open at the top; the lip reaches 1.5 mm over the insert edge; nothing at the top middle</td></tr>
           <tr><th scope="row">Nose</th><td>U-shaped opening 15 mm wide at the narrowest (glasses usually have 14–24 mm between the lenses), with a 2.4 mm support band, 7 mm deep</td></tr>
           <tr><th scope="row">Hinge</th><td>3.2 mm bar, clip opening 2.7 mm so it snaps on; the hinges sit far enough back that the arms fold flat behind the nose support, the left one 2.6 mm further back so its arm folds over the right</td></tr>
@@ -115,7 +115,7 @@ table.params td:first-child { white-space: nowrap; }
     assembled: "Showing the assembled glasses: the frame with the slot pieces on its back and an arm clipped onto each hinge.",
     folded: "Showing the glasses with both arms folded in behind the front, the left arm over the right.",
     front: "Showing the frame as it lies on the print bed, face down, with the nose support, hinge bars and pins on top.",
-    slot: "Showing the two slot pieces as they lie on the print bed, lip down.",
+    slot: "Showing the slot piece as it lies on the print bed, lip down.",
     arm: "Showing the right arm, flat as printed, with the hinge clip at the front end."
   };
   function label(name) {
