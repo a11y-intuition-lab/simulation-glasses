@@ -61,7 +61,7 @@ table.params td:first-child { white-space: nowrap; }
   <section class="ail-section" aria-labelledby="files-h">
     <h2 id="files-h">Files</h2>
     <ul>
-      <li><a href="frame-front.stl" download>frame-front.stl</a>: the frame plate with the nose support, a hinge bar at each end and four pins. Print one.</li>
+      <li><a href="frame-front.stl" download>frame-front.stl</a>: the frame plate with the nose support, a hinge bar at each end, six pins and a raised border that holds the slot pieces. Print one.</li>
       <li><a href="frame-slot.stl" download>frame-slot.stl</a>: the two slot pieces (walls and lip) that sit on the back of the frame. Print one set.</li>
       <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each. The clip at the front end snaps onto the hinge bar.</li>
       <li><a href="make_frame.py">make_frame.py</a>: the source. Change the sizes at the top and run <code>python3 3d/make_frame.py</code> (needs numpy, shapely, manifold3d and trimesh).</li>
@@ -72,7 +72,7 @@ table.params td:first-child { white-space: nowrap; }
     <h2 id="print-h">Printing and assembly</h2>
     <ol>
       <li>Print the frame face down, the slot pieces lip down and the arms flat. No supports. PLA or PETG, 0.2 mm layers.</li>
-      <li>Turn the slot pieces over and press them onto the pins on the back of the frame, lip outwards. Add a little glue.</li>
+      <li>Turn the slot pieces over and press them onto the pins on the back of the frame, inside the raised border, lip outwards. Add a little glue if they are loose.</li>
       <li>Hold an arm with the ear bend down and the clip opening facing inwards, and press the clip onto the hinge bar until it clicks. The arm sits on the outside of the front, folds inwards and stops when it is open.</li>
       <li>Slide an insert down into the slot on the back of the front, tab up, until it stops.</li>
     </ol>
@@ -80,11 +80,11 @@ table.params td:first-child { white-space: nowrap; }
       <table class="params">
         <thead><tr><th scope="col">Part</th><th scope="col">Size</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Front</th><td>146 × 48 mm, follows the lens shape, 2 mm thick in all (frame 1 mm, slot 0.4 mm, lip 0.6 mm), 9 mm deep at the hinges</td></tr>
+          <tr><th scope="row">Front</th><td>146 × 48 mm, follows the lens shape, 3 mm thick in all (frame 1.6 mm, slot 0.4 mm, lip 1 mm), 10 mm deep at the hinges</td></tr>
           <tr><th scope="row">Insert slot</th><td>0.4 mm high, 0.3 mm clearance, open at the top; the lip reaches 1.5 mm over the insert edge; nothing at the top middle</td></tr>
           <tr><th scope="row">Nose</th><td>U-shaped opening 15 mm wide at the narrowest (glasses usually have 14–24 mm between the lenses), with a 2.4 mm support band, 7 mm deep</td></tr>
           <tr><th scope="row">Hinge</th><td>3.2 mm bar, clip opening 2.7 mm so it snaps on</td></tr>
-          <tr><th scope="row">Arms</th><td>152 mm long, 2 mm thick (6.4 mm at the clip), same outline as the paper arms</td></tr>
+          <tr><th scope="row">Arms</th><td>2 mm thick (6.4 mm at the clip), same outline as the paper arms, angled 8° down from the front so the front tilts in towards the cheeks, as ordinary glasses do</td></tr>
         </tbody>
       </table>
     </div>

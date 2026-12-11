@@ -22,7 +22,7 @@ import numpy as np
 import trimesh
 from manifold3d import CrossSection, FillRule, Manifold
 from shapely.geometry import Point, Polygon, box
-from shapely.affinity import translate
+from shapely.affinity import rotate, translate
 from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
@@ -44,14 +44,16 @@ ARM_STI = [  # the paper arm outline, same as ARM_STI in glasses.js
 
 # ---- Print parameters (adjust to your printer) ------------------------------
 # The front is two parts: the frame plate, and the slot pieces (walls + lip)
-# that sit on its back. Each prints flat with no overhang. Total 2 mm.
-PLATE = 1.0          # thickness of the frame plate
+# that sit on its back. Each prints flat with no overhang. Total 3 mm.
+PLATE = 1.6          # thickness of the frame plate
 GAP = 0.4            # slot height for the insert (film/paper is about 0.1 mm)
 CLEAR = 0.3          # clearance around the insert in the slot
 WALL = 2.0           # width of the slot walls
-LIP = 0.6            # thickness of the lip that holds the insert
-PIN_R = 0.9          # pins on the frame that locate the slot pieces
-PIN_FIT = 0.2        # extra radius of the holes for the pins
+LIP = 1.0            # thickness of the lip that holds the insert
+PIN_R = 1.0          # pins on the frame that locate the slot pieces
+PIN_FIT = 0.15       # extra radius of the holes for the pins
+BORDER = 1.2         # raised border on the frame that the slot pieces fit inside
+BORDER_FIT = 0.15    # play between the border and the slot pieces
 LIP_OVER = 1.5       # how far the lip reaches over the insert edge (< INNLEGG_MARG)
 FRONT_HB = 73        # half width of the 3D front, out to the hinge ears
 RIM = 1.5            # extra rim outside the slot walls
@@ -61,6 +63,7 @@ NOSE_FLARE = 2       # how much wider the nose opening is at the bottom edge
 NOSE_PAD = 2.4       # width of the extra nose support band
 NOSE_PAD_H = 7.0     # how far the nose support reaches back from the plate
 ARM_T = 2.0          # arm thickness
+TILT = 8             # arms angle down from the front by this much (pantoscopic tilt, degrees)
 ARM_Y = -4           # height of the hinge centre (y, negative is up)
 # Click hinge: a bar on the front, a C-clip on the arm that snaps over it
 BAR_R = 1.6          # bar radius (3.2 mm bar)
@@ -167,17 +170,23 @@ def front():
     centre = box(-RAMME_BRO / 2 - 4, -hh - 1, RAMME_BRO / 2 + 4, -INNLEGG["h"] / 2 + INNLEGG["broH"] + 3)
     keep_out = centre.union(pad.buffer(0.3, quad_segs=SEG))
     path = unary_union([translate(ins_c, 0, -0.25 * k) for k in range(0, 200)])
-    walls = rim.difference(path).difference(keep_out)
-    lip = rim.difference(insert_shape(-LIP_OVER)).difference(keep_out).difference(openings().buffer(0.5))
+    # a raised border round the outside of the frame holds the slot pieces in place
+    border = fr.difference(fr.buffer(-BORDER, quad_segs=SEG)).intersection(insert_shape(CLEAR + WALL + RIM + 0.5))
+    border = border.difference(path).difference(keep_out)
+    border = unary_union([g for g in getattr(border, "geoms", [border]) if g.area > 2])
+    inside = rim.difference(border.buffer(BORDER_FIT, quad_segs=SEG))
+    walls = inside.difference(path).difference(keep_out)
+    lip = inside.difference(insert_shape(-LIP_OVER)).difference(keep_out).difference(openings().buffer(0.5))
     hb_i = INNLEGG["b"] / 2
-    pins = [Point(sd * (hb_i + CLEAR + 2.2), py) for sd in (-1, 1)
-            for py in (0,)] + [Point(sd * (RAMME_BRO / 2 + APNING["b"] / 2), INNLEGG["h"] / 2 + CLEAR + 2.2) for sd in (-1, 1)]
+    yb = INNLEGG["h"] / 2 + CLEAR + 2.0
+    pins = [Point(sd * x, y) for sd in (-1, 1) for x, y in ((hb_i + CLEAR + 1.8, 0), (22, yb), (46, yb))]
     holes = unary_union([p.buffer(PIN_R + PIN_FIT, quad_segs=SEG) for p in pins])
     slot = slab(walls.difference(holes), PLATE, PLATE + GAP) + slab(lip.difference(holes), PLATE + GAP, PLATE + GAP + LIP)
 
     body = slab(fr.difference(openings()), 0, PLATE)
     body += slab(pad, PLATE, PLATE + NOSE_PAD_H)
     body += slab(unary_union([p.buffer(PIN_R, quad_segs=SEG) for p in pins]), PLATE, PLATE + GAP + LIP - 0.1)
+    body += slab(border, PLATE, PLATE + GAP + LIP)
 
     # Hinges: two lugs at each end carry a bar; a low stop block in front of
     # the clip stops the arm from opening past straight
@@ -228,8 +237,9 @@ def arm():
     """One arm as printed, flat, clip opening up. This is the right arm; the
     left arm is its mirror image. The arm lies on the outside of the hinge."""
     reach = 2 * CLIP_R + 6          # keep the arm low near the hinge so it clears the lugs
-    poly = arm_polygon().difference(box(-1, -30, reach, -CLIP_H / 2)).difference(box(-1, CLIP_H / 2, reach, 30))
-    poly = poly.difference(box(-1, -30, 2 * CLIP_R - 0.01, 30))
+    poly = rotate(arm_polygon(), TILT, origin=(CLIP_R, 0))   # angle the arm down (y is down)
+    poly = poly.difference(box(-9, -30, reach, -CLIP_H / 2)).difference(box(-9, CLIP_H / 2, reach, 30))
+    poly = poly.difference(box(-9, -30, 2 * CLIP_R - 0.01, 30))
     flat = slab(poly, 0, ARM_T)
     prof = clip_profile()
     cs = CrossSection([np.array(list(prof.exterior.coords)[:-1])] +
