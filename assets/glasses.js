@@ -528,6 +528,7 @@ function linsefront(linse) {
 // both openings and the bridge, and slides into a slot on the back of the frame
 // front, tab up. Derived from the frame: the openings plus a margin all round.
 const INNLEGG_MARG = 3;   // margin around the openings, in mm
+const INNLEGG_NESE = 0.5; // smaller margin on the nose side, leaving room for the nose
 const INNLEGG = {
   b: RAMME.bro + 2 * APNING.b + 2 * INNLEGG_MARG,   // 122
   h: APNING.h + 2 * INNLEGG_MARG,                    // 40
@@ -542,7 +543,7 @@ const INNLEGG = {
 function innleggKant() {
   const { b, h, r, flikB, flikH, flikR, broH, broR } = INNLEGG;
   const hb = b / 2, hh = h / 2, fb = flikB / 2, ft = -hh - flikH;
-  const ix = RAMME.bro / 2 - INNLEGG_MARG;   // inner edge of each lens area (7 mm)
+  const ix = RAMME.bro / 2 - INNLEGG_NESE;   // inner edge of each lens area (9.5 mm)
   const yb = -hh + broH;                     // underside of the strip
   return `M${-hb + r},${-hh} H${-fb} V${ft + flikR} A${flikR},${flikR} 0 0 1 ${-fb + flikR},${ft} ` +
          `H${fb - flikR} A${flikR},${flikR} 0 0 1 ${fb},${ft + flikR} V${-hh} H${hb - r} ` +
@@ -560,11 +561,21 @@ function innleggSVG(linse, medium) {
   const { b, h, flikB, flikH } = INNLEGG;
   const hh = h / 2;
   const apX = RAMME.bro / 2 + APNING.b / 2;
+  // The lens area of the insert on the side of cx (insert coordinates)
+  const flate = (cx) => {
+    const ix = RAMME.bro / 2 - INNLEGG_NESE, hb = b / 2;
+    const [x0, x1] = cx > 0 ? [ix, hb] : [-hb, -ix];
+    return { mx: (x0 + x1) / 2, w: x1 - x0 };
+  };
   const glass = (cx, oye) => {
     const nese = oye === "h" ? 1 : -1;
-    if (medium === "paper") return papirglass(linse, cx, oye, nese);
+    const { mx, w } = flate(cx);
     const klipp = nyId("innlegg");
-    return `<defs><clipPath id="${klipp}"><path d="${rrekt(0, 0, LINSE.b, LINSE.h, LINSE.r)}"/></clipPath></defs>
+    if (medium === "paper") {
+      return `<defs><clipPath id="${klipp}"><path d="${rrekt(mx, 0, w, h, INNLEGG.r)}"/></clipPath></defs>
+        <g clip-path="url(#${klipp})">${papirglass(linse, cx, oye, nese)}</g>`;
+    }
+    return `<defs><clipPath id="${klipp}"><path d="${rrekt(mx - cx, 0, w, h, INNLEGG.r)}"/></clipPath></defs>
       <g transform="translate(${cx} 0)">
         <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese)}</g>
         <path d="${rrekt(0, 0, APNING.b, APNING.h, APNING.r)}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>

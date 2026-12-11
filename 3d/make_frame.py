@@ -32,6 +32,7 @@ APNING = dict(b=48, h=34, r=9)          # lens opening
 RAMME_BRO = 20                          # bridge between the openings
 RAMME_HOYDE = 48                        # front height
 INNLEGG_MARG = 3                        # insert margin around the openings
+INNLEGG_NESE = 0.5                      # smaller margin on the nose side
 INNLEGG = dict(b=RAMME_BRO + 2 * APNING["b"] + 2 * INNLEGG_MARG,   # 122
                h=APNING["h"] + 2 * INNLEGG_MARG,                    # 40
                r=APNING["r"] + INNLEGG_MARG, broH=10, broR=2)
@@ -55,6 +56,8 @@ LIP_OVER = 1.5       # how far the lip reaches over the insert edge (< INNLEGG_M
 FRONT_HB = 73        # half width of the 3D front, out to the hinge ears
 RIM = 1.5            # extra rim outside the slot walls
 EAR_W = 14           # width of the hinge ear at each end
+NOSE_W = 15          # width of the nose opening at its narrowest (glasses: 14-24 mm)
+NOSE_FLARE = 2       # how much wider the nose opening is at the bottom edge
 NOSE_PAD = 2.4       # width of the extra nose support band
 NOSE_PAD_H = 7.0     # how far the nose support reaches back from the plate
 ARM_T = 2.0          # arm thickness
@@ -92,10 +95,8 @@ def insert_shape(grow=0.0):
     """The insert outline without its tab (innleggKant in glasses.js), grown by `grow`."""
     b, h, r = INNLEGG["b"], INNLEGG["h"], INNLEGG["r"]
     hb, hh = b / 2, h / 2
-    ix = RAMME_BRO / 2 - INNLEGG_MARG
-    apx = RAMME_BRO / 2 + APNING["b"] / 2
-    lens_b = APNING["b"] + 2 * INNLEGG_MARG
-    lenses = [rrect(s * apx, 0, lens_b, h, r) for s in (-1, 1)]
+    ix = RAMME_BRO / 2 - INNLEGG_NESE
+    lenses = [rrect(s * (ix + hb) / 2, 0, hb - ix, h, r) for s in (-1, 1)]
     strip = box(-ix - 1, -hh, ix + 1, -hh + INNLEGG["broH"])
     shape = unary_union(lenses + [strip])
     # fillets where the strip meets the lens areas
@@ -115,7 +116,18 @@ def front_outline():
     half = CLIP_H / 2 + HINGE_GAP + LUG
     ears = [rrect(s * (FRONT_HB - EAR_W / 2), ARM_Y, EAR_W, 2 * half + 2, 2.5) for s in (-1, 1)]
     out = unary_union([rim] + ears)
-    return out.buffer(3, quad_segs=SEG).buffer(-3, quad_segs=SEG)   # soften the joins
+    out = out.buffer(3, quad_segs=SEG).buffer(-3, quad_segs=SEG)   # soften the joins
+    return out.difference(nose_opening())
+
+
+def nose_opening():
+    """U-shaped opening under the bridge: NOSE_W wide at the top of the U,
+    widening towards the bottom edge."""
+    w = NOSE_W / 2
+    y0 = -INNLEGG["h"] / 2 + INNLEGG["broH"] + CLEAR + WALL + RIM + w   # centre of the round top
+    yb = RAMME_HOYDE / 2 + 1
+    return unary_union([Point(0, y0).buffer(w, quad_segs=SEG),
+                        Polygon([(-w, y0), (w, y0), (w + NOSE_FLARE / 2, yb), (-w - NOSE_FLARE / 2, yb)])])
 
 
 def to_cs(poly):
