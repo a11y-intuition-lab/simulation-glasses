@@ -54,6 +54,7 @@ PIN_R = 1.0          # pins on the frame that locate the slot pieces
 PIN_FIT = 0.15       # extra radius of the holes for the pins
 BORDER = 1.2         # raised border on the frame that the slot pieces fit inside
 BORDER_FIT = 0.15    # play between the border and the slot pieces
+BAND_DOWN = 5        # the top band of the slot piece reaches this far down over the insert
 LIP_OVER = 1.5       # how far the lip reaches over the insert edge (< INNLEGG_MARG)
 FRONT_HB = 73        # half width of the 3D front, out to the hinge ears
 RIM = 1.5            # extra rim outside the slot walls
@@ -82,7 +83,7 @@ SH_CLEAR = 0.2       # play between the frame edge and the shield wall
 SH_WALL = 1.2        # shield wall thickness
 SH_LIP = 1.0         # front lip that rests on the frame's front face
 SH_LIP_IN = 2.0      # how far the lip reaches in over the frame rim
-SH_DEPTH = dict(top=15, side=20, bottom=10)   # how far the shield reaches back
+SH_DEPTH = dict(top=22, side=30, bottom=15)   # how far the shield reaches back
 SEG = 24             # segments per quarter circle / curve
 
 
@@ -186,9 +187,9 @@ def front():
     inside = rim.difference(border.buffer(BORDER_FIT, quad_segs=SEG))
     walls = inside.difference(path).difference(keep_out)
     lip = inside.difference(insert_shape(-LIP_OVER)).difference(keep_out).difference(openings().buffer(0.5))
-    # join the two halves with a band along the top edge, above the insert (lip layer only,
-    # so the insert and its tab slide in underneath it)
-    band = fr.intersection(box(-RAMME_BRO / 2 - 6, -hh - 1, RAMME_BRO / 2 + 6, -INNLEGG["h"] / 2 - CLEAR))
+    # join the two halves with a wide band across the top middle (lip layer only, so
+    # the insert and its tab slide in underneath it without touching it)
+    band = fr.intersection(box(-RAMME_BRO, -hh - 1, RAMME_BRO, -INNLEGG["h"] / 2 + BAND_DOWN))
     lip = lip.union(band.difference(border.buffer(BORDER_FIT, quad_segs=SEG)))
     hb_i = INNLEGG["b"] / 2
     yb = INNLEGG["h"] / 2 + CLEAR + 2.0
@@ -229,7 +230,7 @@ def shield():
                -SH_LIP, 0)
     # side view: depth per height (manifold y is up), smooth steps between top, sides and bottom
     t, sd, b = SH_DEPTH["top"], SH_DEPTH["side"], SH_DEPTH["bottom"]
-    prof = Polygon([(-SH_LIP - 1, 40), (t, 40), (t, 22), (sd, 12), (sd, -6), (b, -18), (b, -40), (-SH_LIP - 1, -40)])
+    prof = Polygon([(-SH_LIP - 1, 40), (t, 40), (t, 24), (sd, 12), (sd, -6), (b, -20), (b, -40), (-SH_LIP - 1, -40)])
     prof = prof.buffer(-3, quad_segs=SEG).buffer(3, quad_segs=SEG)
     cs = CrossSection([np.array(list(prof.exterior.coords)[:-1])], FillRule.EvenOdd)
     side = Manifold.extrude(cs, 200).rotate((0, -90, 0)).translate((100, 0, 0))
