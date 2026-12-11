@@ -83,7 +83,10 @@ SH_WALL = 1.2        # shield wall thickness
 SH_LIP = 1.0         # front lip that rests on the frame's front face
 SH_LIP_IN = 2.0      # how far the lip reaches in over the frame rim
 SH_SLOT_ROOF = 0.4   # how far the top opening reaches behind the slot
-SH_DEPTH = dict(top=22, side=30, bottom=15)   # how far the shield reaches back
+# how far the shield reaches back, as (distance from the middle, depth) in mm:
+# 10 mm over the nose, 12 over the eyes, 40 at the sides, 20 under the eyes
+SH_TOP = [(0, 10), (20, 11), (34, 12), (48, 15), (58, 22), (66, 33), (72, 40), (80, 40)]
+SH_BOTTOM = [(0, 20), (34, 20), (48, 22), (58, 27), (66, 35), (72, 40), (80, 40)]
 SEG = 24             # segments per quarter circle / curve
 
 
@@ -242,15 +245,21 @@ def shield():
     outline = unary_union([front_outline(), nose_opening().intersection(box(-30, -30, 30, bottom))])
     outline = outline.buffer(1, quad_segs=SEG).buffer(-1, quad_segs=SEG)
     outer = outline.buffer(SH_CLEAR + SH_WALL, quad_segs=SEG)
-    wall = slab(outer.difference(outline.buffer(SH_CLEAR, quad_segs=SEG)), 0, SH_DEPTH["side"])
+    wall = slab(outer.difference(outline.buffer(SH_CLEAR, quad_segs=SEG)), 0, 50)
     lip = slab(outer.difference(outline.buffer(-SH_LIP_IN, quad_segs=SEG)).difference(openings().buffer(1, quad_segs=SEG)),
                -SH_LIP, 0)
-    # side view: depth per height (manifold y is up), smooth steps between top, sides and bottom
-    t, sd, b = SH_DEPTH["top"], SH_DEPTH["side"], SH_DEPTH["bottom"]
-    prof = Polygon([(-SH_LIP - 1, 40), (t, 40), (t, 24), (sd, 12), (sd, -6), (b, -20), (b, -40), (-SH_LIP - 1, -40)])
-    prof = prof.buffer(-3, quad_segs=SEG).buffer(3, quad_segs=SEG)
-    cs = CrossSection([np.array(list(prof.exterior.coords)[:-1])], FillRule.EvenOdd)
-    side = Manifold.extrude(cs, 200).rotate((0, -90, 0)).translate((100, 0, 0))
+    # depth seen from above, one curve for the top half and one for the bottom
+    # half (manifold y is up): shallow at the forehead, deepest at the sides
+    def depth_body(pts, upper):
+        xs = np.linspace(0, 80, 161)
+        ds = np.interp(xs, [x for x, _ in pts], [d for _, d in pts])
+        ring = [(-x, d) for x, d in zip(xs[::-1], ds[::-1])] + [(x, d) for x, d in zip(xs[1:], ds[1:])]
+        prof = Polygon(ring + [(80, -SH_LIP - 1), (-80, -SH_LIP - 1)]).buffer(-2, quad_segs=SEG).buffer(2, quad_segs=SEG)
+        cs = CrossSection([np.array(list(prof.exterior.coords)[:-1])], FillRule.EvenOdd)
+        m = Manifold.extrude(cs, 60).rotate((90, 0, 0))          # y from -60 to 0
+        return m.translate((0, 60, 0)) if upper else m
+    sd = max(d for _, d in SH_TOP + SH_BOTTOM)
+    side = depth_body(SH_TOP, True) + depth_body(SH_BOTTOM, False)
     body = (wall + lip) ^ side
     # room for the nose, and a notch beside each hinge so the clip can turn
     body -= slab(nose_opening().buffer(2, quad_segs=SEG), -SH_LIP - 1, sd + 1)
@@ -265,6 +274,11 @@ def shield():
     for s_ in (-1, 1):
         xa, xb = sorted((s_ * (FRONT_HB - 1), s_ * (FRONT_HB + 5)))
         body -= slab(box(xa, ARM_Y - half, xb, ARM_Y + half), 0.01, bar_z(s_) + CLIP_R + 1.5)
+        # the tilted arm runs close to the deep side wall: keep a little room for it
+        ar = arm()
+        for d in (0, -1):
+            a = ar.transform(arm_placement(s_, d)[:3])
+            body -= a + a.translate((0, -0.4, 0)) + a.translate((-s_ * 0.3, 0, 0))
     return body
 
 
