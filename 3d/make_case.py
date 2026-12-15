@@ -1,85 +1,62 @@
 #!/usr/bin/env python3
-"""Generate a flat case for the inserts of the A11y Simulation Glasses.
+"""Generate a front cover for the A11y Simulation Glasses with the shield on.
 
-A shallow tray and a press-on lid, both printed flat with no supports, so the
-case prints quickly. The inserts lie stacked in the tray, tab and all: ten film
-inserts are only about 1 mm thick. The lid has a grip edge that sticks out on
-one long side, for prising it off.
+The cover sits on the front of the shielded glasses, flush with the outside of
+the shield, and is held by a low plug that goes in inside the shield's front
+lip. It protects the insert in the frame, and holds the other inserts loose in
+a narrow gap between the cover and the glasses; their tabs stick out through a
+gap in the top rim. Printed plate down, no supports.
 
     python3 3d/make_case.py
 
-writes 3d/case-tray.stl and 3d/case-lid.stl. make_frame.py also imports this
-file to show the case in the viewer. Needs numpy, manifold3d and trimesh.
+writes 3d/case-cover.stl. The shapes come from make_frame.py, so the cover
+follows any change to the frame or shield. make_frame.py imports this file to
+show the cover in the viewer. Needs the same packages as make_frame.py.
 """
-from pathlib import Path
-
 import numpy as np
-import trimesh
-from manifold3d import CrossSection, JoinType, Manifold
+from shapely.geometry import box
 
-HERE = Path(__file__).resolve().parent
+import make_frame as F
 
-# ---- The insert (INNLEGG in assets/glasses.js and make_frame.py) -----------
-INS_B = 125          # width
-INS_H = 40 + 16      # height with the grip tab (h + flikH)
-
-# ---- Case ------------------------------------------------------------------
-CLEAR = 0.8          # play round the inserts
-DEPTH = 2.5          # inside depth; with the lid on, 1.5 mm is left: room for about 12 films
-WALL = 1.2
-FLOOR = 0.8          # tray floor and lid plate
-R = 3                # corner radius outside
-PLUG_H = 1.0         # the lid's plug, which presses into the tray
-PLUG_W = 0.8
-FIT = 0.15           # play between plug and tray wall, per side
-GRIP = 3             # how far the lid sticks out on one long side
-
-IN_W = INS_B + 2 * CLEAR
-IN_D = INS_H + 2 * CLEAR
-OUT_W = IN_W + 2 * WALL
-OUT_D = IN_D + 2 * WALL
+FIT = 0.15           # play between the plug and the inner edge of the shield lip, per side
+RIM = 1.6            # width of the spacer rim, the same as the shield wall
+PLATE = 1.2          # cover plate thickness
+GAP = 1.4            # room for the loose inserts between the cover and the glasses (about 10 films)
+PLUG = 1.0           # width of the plug that goes in inside the shield lip
+TAB_GAP = 24         # width of the gap in the top rim that the tabs come out through
 
 
-def rrect(w, d, r, x=0.0, y=0.0):
-    """Rounded rectangle centred on (x, y)."""
-    r = max(0.01, min(r, w / 2 - 0.01, d / 2 - 0.01))
-    return CrossSection.square((w - 2 * r, d - 2 * r), True).offset(r, JoinType.Round, 2, 48).translate((x, y))
+def cover():
+    """In place as worn (z = 0 is the frame's front face, the shield lip is in front of it).
+    Flush with the outside of the shield: a plate and a spacer rim with the shield's
+    outline, resting on the shield lip, and a low plug that goes in inside the lip."""
+    seg = F.SEG
+    outline = F.shield_outline()
+    shield_out = outline.buffer(F.SH_CLEAR + F.SH_WALL, quad_segs=seg)
+    lip_in = outline.buffer(-F.SH_LIP_IN - FIT, quad_segs=seg)     # inside edge of the shield lip, less play
+    z_lip = -F.SH_LIP                                               # front of the shield lip
+    z_front = z_lip - GAP - PLATE
+    plate = F.slab(shield_out, z_front, z_lip - GAP)
+    rim = F.slab(shield_out.difference(shield_out.buffer(-RIM, quad_segs=seg)), z_front, z_lip)
+    plug = F.slab(lip_in.difference(lip_in.buffer(-PLUG, quad_segs=seg)), z_front, -0.1)
+    # the tabs come out at the top (negative y), through the rim and the plug
+    top = shield_out.bounds[1]
+    gap = F.slab(box(-TAB_GAP / 2, top - 1, TAB_GAP / 2, lip_in.bounds[1] + PLUG + 1), z_lip - GAP - 0.01, 1)
+    return (plate + rim + plug) - gap
 
 
-def slab(cs, z0, z1):
-    return Manifold.extrude(cs, z1 - z0).translate((0, 0, z0))
-
-
-def tray():
-    outer = slab(rrect(OUT_W, OUT_D, R), 0, FLOOR + DEPTH)
-    inner = slab(rrect(IN_W, IN_D, R - WALL), FLOOR, FLOOR + DEPTH + 1)
-    return outer - inner
-
-
-def lid():
-    """Printed plate down: the plate, with the plug on top (it goes into the tray)."""
-    plate = slab(rrect(OUT_W, OUT_D + GRIP, R, 0, GRIP / 2), 0, FLOOR)
-    pw, pd = IN_W - 2 * FIT, IN_D - 2 * FIT
-    ring = rrect(pw, pd, R - WALL - FIT) - rrect(pw - 2 * PLUG_W, pd - 2 * PLUG_W, R - WALL - FIT - PLUG_W)
-    return plate + slab(ring, FLOOR - 0.01, FLOOR + PLUG_H)
-
-
-def assembled():
-    """Lid on the tray, for the viewer."""
-    return tray() + lid().mirror((0, 0, 1)).translate((0, 0, 2 * FLOOR + DEPTH))
-
-
-def to_trimesh(m):
-    mesh = m.to_mesh()
-    return trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3], np.asarray(mesh.tri_verts), process=False)
+def cover_as_printed(c):
+    """Plate down."""
+    z_front = -F.SH_LIP - GAP - PLATE
+    return c.mirror((0, 0, 1)).translate((0, 0, -z_front))
 
 
 def main():
-    for name, man in (("case-tray", tray()), ("case-lid", lid())):
-        t = to_trimesh(man)
-        assert man.status().name == "NoError" and t.is_watertight, name
-        t.export(HERE / f"{name}.stl")
-        print(f"{name}.stl: {len(t.faces)} triangles, size {np.ptp(t.bounds, axis=0).round(1)} mm")
+    c = cover_as_printed(cover())
+    t = F.to_trimesh(c)
+    assert c.status().name == "NoError" and t.is_watertight, "case-cover"
+    t.export(F.HERE / "case-cover.stl")
+    print(f"case-cover.stl: {len(t.faces)} triangles, size {np.ptp(t.bounds, axis=0).round(1)} mm")
 
 
 if __name__ == "__main__":
