@@ -53,8 +53,7 @@ table.params td:first-child { white-space: nowrap; }
           <label><input type="radio" name="model" value="slot"> Slot piece (as printed)</label>
           <label><input type="radio" name="model" value="shield"> Shield (as printed)</label>
           <label><input type="radio" name="model" value="arm"> Arm</label>
-          <label><input type="radio" name="model" value="case"> Insert case</label>
-          <label><input type="radio" name="model" value="sleeve"> Case sleeve (as printed)</label>
+          <label><input type="radio" name="model" value="case"> Insert case (as printed)</label>
         </fieldset>
         <button type="button" class="btn" id="zoom-in" aria-label="Zoom in">+</button>
         <button type="button" class="btn" id="zoom-out" aria-label="Zoom out">−</button>
@@ -71,7 +70,7 @@ table.params td:first-child { white-space: nowrap; }
       <li><a href="frame-slot.stl" download>frame-slot.stl</a>: the slot piece (walls and lip, joined by a band that runs down the bridge to the nose root and rests against the nose support) that sits on the back of the frame. Print one.</li>
       <li><a href="frame-shield.stl" download>frame-shield.stl</a>: optional shield. It blocks the view round the lenses, as simulation glasses usually do, so you see only through the inserts. It has a slit in the top wall, level with the slot, so you can change inserts with the shield on; a front lip and a small lip on the inside keep light out round the slit. Print it front lip down. The wall over the slit is a long bridge: if it sags, trim the slit open with a knife.</li>
       <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each. The clip at the front end snaps onto the hinge bar.</li>
-      <li><a href="case-box.stl" download>case-box.stl</a> and <a href="case-sleeve.stl" download>case-sleeve.stl</a>: optional case for the inserts. The box has seven slots, one per lens, each wide enough for both copies of lenses 5, 6 and 7. The slots step up 4 mm towards the back, so every tab shows above the one in front. The sleeve slides over the box from the side as a lid. One end of the box is a plate as large as the sleeve: it closes the sleeve and is the handle for pulling the box out. Print the box standing on its base and the sleeve on its closed end. Made by <a href="make_case.py">make_case.py</a>.</li>
+      <li><a href="case-tray.stl" download>case-tray.stl</a> and <a href="case-lid.stl" download>case-lid.stl</a>: optional flat case for the inserts, 129 × 60 mm and about 4 mm thick with the lid on. The inserts lie stacked in the tray; the lid presses on, and its edge sticks out a little on one long side so you can prise it off. Print both flat, the lid plate down. No supports. Made by <a href="make_case.py">make_case.py</a>.</li>
       <li><a href="make_frame.py">make_frame.py</a>: the source. Change the sizes at the top and run <code>python3 3d/make_frame.py</code> (needs numpy, shapely, manifold3d and trimesh).</li>
     </ul>
   </section>
@@ -128,8 +127,7 @@ table.params td:first-child { white-space: nowrap; }
     front: "Showing the frame as it lies on the print bed, face down, with the nose support, hinge bars and pins on top.",
     slot: "Showing the slot piece as it lies on the print bed, lip down.",
     arm: "Showing the right arm, flat as printed, with the hinge clip at the front end.",
-    "case": "Showing the insert case with one insert in each of its seven slots. The slots step up towards the back, so each tab rises above the one in front. One end is a plate as large as the sleeve, which closes it.",
-    sleeve: "Showing the case sleeve standing on its closed end, as printed."
+    "case": "Showing the insert case as printed: a shallow tray, and beside it the lid, plate down, with the rim that presses into the tray."
   };
   function label(name) {
     canvas.setAttribute("aria-label", "3D view of the frame. " + descs[name]);
@@ -173,7 +171,7 @@ table.params td:first-child { white-space: nowrap; }
   gl.enable(gl.DEPTH_TEST);
 
   var models = {}, cur = "assembled";
-  var start = { assembled: [-0.35, 0.6], folded: [-0.6, 0.3], shielded: [-0.35, 0.9], shield: [-0.6, 0.0], front: [-0.3, 0.0], slot: [-0.3, 0.0], arm: [0.2, 0.0], "case": [0.45, -0.5], sleeve: [0.35, -0.6] };
+  var start = { assembled: [-0.35, 0.6], folded: [-0.6, 0.3], shielded: [-0.35, 0.9], shield: [-0.6, 0.0], front: [-0.3, 0.0], slot: [-0.3, 0.0], arm: [0.2, 0.0], "case": [0.9, 0.0] };
   var rx, ry, zoom;
   function reset() { rx = start[cur][0]; ry = start[cur][1]; zoom = 1; draw(); }
 
