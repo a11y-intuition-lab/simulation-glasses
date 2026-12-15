@@ -32,10 +32,12 @@ APNING = dict(b=48, h=34, r=9)          # lens opening
 RAMME_BRO = 20                          # bridge between the openings
 RAMME_HOYDE = 48                        # front height
 INNLEGG_MARG = 3                        # insert margin around the openings
+INNLEGG_SIDE = 4.5                      # larger margin at the outer sides
 INNLEGG_NESE = 0.5                      # smaller margin on the nose side
-INNLEGG = dict(b=RAMME_BRO + 2 * APNING["b"] + 2 * INNLEGG_MARG,   # 122
+INNLEGG = dict(b=RAMME_BRO + 2 * APNING["b"] + 2 * INNLEGG_SIDE,   # 125
                h=APNING["h"] + 2 * INNLEGG_MARG,                    # 40
-               r=APNING["r"] + INNLEGG_MARG, broH=10, broR=2)
+               r=APNING["r"] + INNLEGG_MARG, broH=10, broR=2,
+               flikB=20, flikH=16)                                # grip tab
 ARM_STI = [  # the paper arm outline, same as ARM_STI in glasses.js
     ("M", (0, -8)), ("L", (12, -8)), ("L", (110, -5)),
     ("C", (138, -5), (150, 8), (152, 24)), ("L", (142, 27)),
@@ -266,7 +268,8 @@ def shield_outline():
 def insert_way_out():
     """Where an insert and its tab pass on the way up and out of the slot."""
     ih = INNLEGG["h"] / 2
-    tab = box(-8, -ih - 9, 8, -ih + 1)   # the 16 × 9 mm tab (flikB, flikH in glasses.js)
+    fb = INNLEGG["flikB"] / 2
+    tab = box(-fb, -ih - INNLEGG["flikH"], fb, -ih + 1)   # the grip tab (flikB, flikH in glasses.js)
     ins = unary_union([insert_shape(CLEAR), tab]).buffer(SH_CLEAR + 0.3, quad_segs=SEG)
     return unary_union([translate(ins, 0, -1.0 * k) for k in range(0, 61)])
 

@@ -529,12 +529,13 @@ function linsefront(linse) {
 // both openings and the bridge, and slides into a slot on the back of the frame
 // front, tab up. Derived from the frame: the openings plus a margin all round.
 const INNLEGG_MARG = 3;   // margin around the openings, in mm
+const INNLEGG_SIDE = 4.5; // larger margin at the outer sides, so the edges sit well under the lip of the slot
 const INNLEGG_NESE = 0.5; // smaller margin on the nose side, leaving room for the nose
 const INNLEGG = {
-  b: RAMME.bro + 2 * APNING.b + 2 * INNLEGG_MARG,   // 122
+  b: RAMME.bro + 2 * APNING.b + 2 * INNLEGG_SIDE,   // 125
   h: APNING.h + 2 * INNLEGG_MARG,                    // 40
   r: APNING.r + INNLEGG_MARG,
-  flikB: 16, flikH: 9, flikR: 1.5,                   // grip tab on the top edge, centred
+  flikB: 20, flikH: 16, flikR: 1.5,                  // grip tab on the top edge, centred; reaches well above the shield
   broH: 10,      // the two lens areas are joined only by a strip this high along the top,
   broR: 2,       // leaving the nose area free for the frame; fillet where strip meets lens
 };

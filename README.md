@@ -81,7 +81,7 @@ film and 80 g paper, a rough eye chart for 3 metres, and a double frame on
 160–250 g paper with the lenses glued between the two layers.
 
 The inserts (`booklet-3d.html`) are for the 3D-printed frame in `3d/`.
-Each insert is one piece, 122 × 40 mm plus a grip tab, that covers both
+Each insert is one piece, 125 × 40 mm plus a 20 × 16 mm grip tab, that covers both
 openings and the bridge and slides into a slot on the back of the frame
 front, tab up. Inserts 1–7 all go on transparency film, with 5, 6 and 7
 printed twice. Turned over, insert 7 gives right-side hemianopia (lens 8), and
