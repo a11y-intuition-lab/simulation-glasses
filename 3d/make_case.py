@@ -5,7 +5,8 @@ A slotted box like a card index: one slot per lens (1-7), each wide enough for
 the two copies of lenses 5, 6 and 7. The inserts stand upright, tab up. The
 slots step up towards the back, so each tab rises above the one in front and
 its number can be read. A sleeve, closed at one end, slides over the box from
-the side as a lid.
+the side as a lid; the box's end plate, as large as the sleeve, closes the open
+end and is the handle for pulling the box out.
 
     python3 3d/make_case.py
 
@@ -38,7 +39,7 @@ SIDE_CLEAR = 0.8     # play at each end of the insert
 SHOW = 22            # how much of each insert (tab included) rises above the wall in front of it
 SLEEVE_CLEAR = 0.3   # play between box and sleeve, per side
 SLEEVE_WALL = 1.6
-NOTCH_R = 10         # thumb notch at the open end of the sleeve
+END = 2.0            # end plate of the box, which closes the sleeve
 
 IN_W = INS_B + 2 * SIDE_CLEAR
 OUT_W = IN_W + 2 * WALL
@@ -74,6 +75,10 @@ def box():
     body = Manifold.extrude(prof, OUT_W).rotate((90, 0, 90))   # (y, z, x) -> (x, y, z)
     for i in range(N):
         body -= cube(WALL, slot_y(i), floor_z(i), OUT_W - WALL, slot_y(i) + SLOT, TOP + 10)
+    # end plate: flush with the outside of the sleeve at the sides and top; the
+    # bottom stays level with the box base so the box stands flat
+    c, t = SLEEVE_CLEAR, SLEEVE_WALL
+    body += cube(OUT_W - 0.01, -c - t, 0, OUT_W + END, OUT_D + c + t, TOP + c + t)
     return body
 
 
@@ -84,9 +89,7 @@ def sleeve():
     t = SLEEVE_WALL
     outer = cube(0, 0, 0, in_w + t, in_d + 2 * t, in_h + 2 * t)
     inner = cube(t, t, t, in_w + t + 1, in_d + t, in_h + t)
-    notch = Manifold.cylinder(in_d + 2 * t + 2, NOTCH_R, NOTCH_R, 64).rotate((-90, 0, 0)) \
-        .translate((in_w + t, -1, (in_h + 2 * t) / 2))
-    return outer - inner - notch
+    return outer - inner
 
 
 def to_trimesh(m):
