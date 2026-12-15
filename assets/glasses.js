@@ -190,9 +190,10 @@ const monstre = {
     return `<path d="M-30,-25 H30${bolge} Z" fill="#1a1a1a" fill-opacity=".9"/>`;
   },
 
-  tunnel: () => `<rect x="-30" y="-25" width="60" height="50" fill="#000"/>
-      <circle cx="0" cy="0" r="2.5" fill="#fff" stroke="#000" stroke-width=".15"/>
-      <path d="M-1.2,0 H1.2 M0,-1.2 V1.2" stroke="#999" stroke-width=".15"/>`,
+  // The cross marks where to pierce the paper; on film the hole is just clear (kryss = false)
+  tunnel: (oye, nese, kryss = true) => `<rect x="-30" y="-25" width="60" height="50" fill="#000"/>
+      <circle cx="0" cy="0" r="2.5" fill="#fff"${kryss ? ' stroke="#000" stroke-width=".15"' : ""}/>
+      ${kryss ? '<path d="M-1.2,0 H1.2 M0,-1.2 V1.2" stroke="#999" stroke-width=".15"/>' : ""}`,
 
   // Seen from the front, the user's left side is to the right on the sheet.
   halvVenstre: () => `<rect x="0" y="-25" width="30" height="50" fill="#000"/>`,
@@ -577,7 +578,7 @@ function innleggSVG(linse, medium) {
     }
     return `<defs><clipPath id="${klipp}"><path d="${rrekt(mx - cx, 0, w, h, INNLEGG.r)}"/></clipPath></defs>
       <g transform="translate(${cx} 0)">
-        <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese)}</g>
+        <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese, false)}</g>
         <path d="${rrekt(0, 0, APNING.b, APNING.h, APNING.r)}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>
       </g>`;
   };

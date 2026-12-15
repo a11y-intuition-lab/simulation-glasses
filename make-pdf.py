@@ -47,6 +47,6 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run(["pdftoppm", "-r", str(DPI), "-png", str(vector), str(tmp / "p")], check=True)
     pages = sorted(tmp.glob("p-*.png"))
     images = [Image.open(f).convert("RGB") for f in pages]
-    images[0].save(out, save_all=True, append_images=images[1:], resolution=DPI)
+    images[0].save(out, save_all=True, append_images=images[1:], resolution=DPI, quality=95)
 
 print(f"{out} ({len(images)} pages, {DPI} dpi)")
