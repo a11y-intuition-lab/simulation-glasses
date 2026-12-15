@@ -585,7 +585,8 @@ function innleggSVG(linse, medium) {
   // Eye letters in the margin above each opening, with a light halo so they read on dark patterns
   const oyeY = -APNING.h / 2 - 0.8;
   const oyeTekst = (x, t) => `<text x="${x}" y="${oyeY}" font-size="2" font-weight="700" text-anchor="middle" fill="#444" stroke="#fff" stroke-width=".5" paint-order="stroke" font-family="sans-serif">${t}</text>`;
-  // Tab text: number and short name. Squeezed only if it would not fit.
+  // Tab text: number and short name, at the top of the tab so it shows above the tab
+  // in front when the inserts stand in the case (3d/make_case.py). Squeezed only if it would not fit.
   const flikTekst = `${linse.nr} ${linse.short}`.trim();
   const plass = flikB - 2, fs = 1.8;
   const klem = flikTekst.length * fs * 0.52 > plass ? ` textLength="${plass}" lengthAdjust="spacingAndGlyphs"` : "";
@@ -594,7 +595,7 @@ function innleggSVG(linse, medium) {
     <g transform="rotate(-90)">
       ${glass(-apX, "h")}${glass(apX, "v")}
       ${oyeTekst(-apX, T.svg.eyeRight)}${oyeTekst(apX, T.svg.eyeLeft)}
-      <text x="0" y="${-hh - flikH / 2 + fs * 0.35}" font-size="${fs}" text-anchor="middle" fill="#444" font-family="sans-serif"${klem}><tspan font-weight="700">${linse.nr}</tspan> ${linse.short}</text>
+      <text x="0" y="${-hh - flikH + 1.2 + fs * 0.7}" font-size="${fs}" text-anchor="middle" fill="#444" font-family="sans-serif"${klem}><tspan font-weight="700">${linse.nr}</tspan> ${linse.short}</text>
       <path class="innlegg-kant" d="${innleggKant()}" fill="none" stroke="#000" stroke-width=".25"/>
     </g>
   </svg>`;

@@ -32,7 +32,7 @@ text lives in one file per language, so more translations can be added
 | [`booklet.html`](booklet.html) | The 14-page booklet: guide, lens fronts and frames. Open in a browser, pick a language (`booklet.html?lang=nb`) and print at 100 %. |
 | [`booklet-addon.html`](booklet-addon.html) | 4-page add-on: separate lenses, an eye chart and a two-layer frame. Same `?lang=` choice. |
 | [`booklet-3d.html`](booklet-3d.html) | 3-page add-on: one film insert per lens for the 3D-printed frame. Same `?lang=` choice. |
-| [`3d/`](3d/) | The 3D-printed frame: STL files, a viewer ([`3d/index.html`](3d/index.html)) with printing and assembly steps, and the generator `3d/make_frame.py`. |
+| [`3d/`](3d/) | The 3D-printed frame: STL files, a viewer ([`3d/index.html`](3d/index.html)) with printing and assembly steps, and the generator `3d/make_frame.py`. Also an optional case for the inserts (`3d/make_case.py`). |
 | [`assets/glasses.js`](assets/glasses.js) | Geometry, SVG drawing and page builder for all three booklets and the laser script. No human-language text. |
 | [`assets/glasses.css`](assets/glasses.css) | Styles for the booklets. |
 | [`assets/fonts/`](assets/fonts/) | Self-hosted Poppins and Nunito Sans (SIL OFL 1.1). |
