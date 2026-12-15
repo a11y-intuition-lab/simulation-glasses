@@ -31,7 +31,7 @@ text lives in one file per language, so more translations can be added
 |---|---|
 | [`booklet.html`](booklet.html) | The 14-page booklet: guide, lens fronts and frames. Open in a browser, pick a language (`booklet.html?lang=nb`) and print at 100 %. |
 | [`booklet-addon.html`](booklet-addon.html) | 4-page add-on: separate lenses, an eye chart and a two-layer frame. Same `?lang=` choice. |
-| [`booklet-3d.html`](booklet-3d.html) | 3-page add-on: one film or paper insert per lens for the 3D-printed frame. Same `?lang=` choice. |
+| [`booklet-3d.html`](booklet-3d.html) | 3-page add-on: one film insert per lens for the 3D-printed frame. Same `?lang=` choice. |
 | [`3d/`](3d/) | The 3D-printed frame: STL files, a viewer ([`3d/index.html`](3d/index.html)) with printing and assembly steps, and the generator `3d/make_frame.py`. |
 | [`assets/glasses.js`](assets/glasses.js) | Geometry, SVG drawing and page builder for all three booklets and the laser script. No human-language text. |
 | [`assets/glasses.css`](assets/glasses.css) | Styles for the booklets. |
@@ -83,8 +83,10 @@ film and 80 g paper, a rough eye chart for 3 metres, and a double frame on
 The inserts (`booklet-3d.html`) are for the 3D-printed frame in `3d/`.
 Each insert is one piece, 122 × 40 mm plus a grip tab, that covers both
 openings and the bridge and slides into a slot on the back of the frame
-front, tab up. Inserts 1–5 go on transparency film and inserts 6–9 on plain
-80 g paper, with the see-through parts cut out as on the paper lens fronts.
+front, tab up. Inserts 1–7 all go on transparency film, with 5, 6 and 7
+printed twice. Turned over, insert 7 gives right-side hemianopia (lens 8), and
+lens 9 is cut from plain 80 g paper. `make-pdf.py` makes a print-ready PDF with
+each page as an image, for printers that struggle with transparency.
 
 ### 3D-printed frame (draft)
 

@@ -20,7 +20,7 @@
 // Page ids, main booklet: cover, start, build, test, lenses, teachers, tasks,
 // fronts-film, fronts-paper, frames (frame-1 … frame-5).
 // Page ids, add-on: guide, lenses-film, lenses-paper, double-frame.
-// Page ids, 3D-frame inserts: inserts-guide, inserts-film, inserts-paper.
+// Page ids, 3D-frame inserts: inserts-guide, inserts-film, inserts-film-2.
 // Never write page numbers as plain digits: the page order may change.
 
 SimGlasses.addLanguage("en", {
@@ -443,8 +443,8 @@ SimGlasses.addLanguage("en", {
   <table>
     <thead><tr><th>Page</th><th>Contents</th><th>Print on</th></tr></thead>
     <tbody>
-      <tr><td>{p:inserts-film}</td><td>Inserts 1–5 and one spare</td><td><strong>Transparency film</strong> that suits your printer</td></tr>
-      <tr><td>{p:inserts-paper}</td><td>Inserts 6–9 and two spares</td><td>Plain 80 gsm paper</td></tr>
+      <tr><td>{p:inserts-film}</td><td>Inserts 1–4, and insert 5 twice</td><td><strong>Transparency film</strong> that suits your printer</td></tr>
+      <tr><td>{p:inserts-film-2}</td><td>Inserts 6 and 7, twice each</td><td><strong>Transparency film</strong> that suits your printer</td></tr>
     </tbody>
   </table>
 
@@ -452,7 +452,7 @@ SimGlasses.addLanguage("en", {
   <ol>
     <li>Print at actual size (100%) and check that the scale bar measures 100 mm.</li>
     <li>Cut out each insert along the solid line. The tab is for gripping and can be cut off.</li>
-    <li>On the paper inserts, cut out the grey areas (lenses 7 and 8) and pierce the white circle (lens 6). Do not cut out lens 9: the paper is the lens.</li>
+    <li>Turn insert 5 or 7 over to move the effect to the other eye or the other side (lens 7 then gives right-side hemianopia, as lens 8 in the main booklet). For lens 9, cut an insert from plain 80 gsm paper: the paper is the lens.</li>
     <li>Slide the insert into the slot on the back of the frame, tab up.</li>
   </ol>
   <p>The finishing steps for each lens (tape, filter) are in the table on page {main:lenses} of the main booklet.</p>
@@ -464,17 +464,17 @@ SimGlasses.addLanguage("en", {
     },
 
     "inserts-film": {
-      title: "Inserts 1–5 and spares",
+      title: "Inserts 1–5",
       medium: "Print on transparency film",
-      help: "Seen from the front with the tab up: R = right eye, L = left eye. Cut along the solid line; the tab is optional. The spares are blank.",
+      help: "Seen from the front with the tab up: R = right eye, L = left eye. Cut along the solid line; the tab is optional. Insert 5 is printed twice.",
       footer: "Transparency film",
     },
 
-    "inserts-paper": {
-      title: "Inserts 6–9 and spares",
-      medium: "Print on plain 80 gsm paper",
-      help: "Seen from the front with the tab up. Cut along the solid line and cut out the grey areas. Lens 6: pierce the white circle. Lens 9 and the spares: do not cut out, the paper is the lens.",
-      footer: "Paper",
+    "inserts-film-2": {
+      title: "Inserts 6 and 7",
+      medium: "Print on transparency film",
+      help: "Seen from the front with the tab up: R = right eye, L = left eye. Cut along the solid line; the tab is optional. Each insert is printed twice. Turn insert 7 over for the right side.",
+      footer: "Transparency film",
     },
   },
 });

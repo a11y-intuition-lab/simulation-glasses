@@ -628,8 +628,8 @@ const BOOKLETS = {
   ],
   print3d: [
     { id: "inserts-guide", kind: "prose" },
-    { id: "inserts-film", kind: "inserts", medium: "film", lenses: [1, 2, 3, 4, 5, "r"] },
-    { id: "inserts-paper", kind: "inserts", medium: "paper", lenses: [6, 7, 8, 9, "r", "r"] },
+    { id: "inserts-film", kind: "inserts", medium: "film", lenses: [1, 2, 3, 4, 5, 5] },
+    { id: "inserts-film-2", kind: "inserts", medium: "film", lenses: [6, 6, 7, 7] },
   ],
 };
 

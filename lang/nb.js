@@ -20,7 +20,7 @@
 // Page ids, main booklet: cover, start, build, test, lenses, teachers, tasks,
 // fronts-film, fronts-paper, frames (frame-1 … frame-5).
 // Page ids, add-on: guide, lenses-film, lenses-paper, double-frame.
-// Page ids, 3D-frame inserts: inserts-guide, inserts-film, inserts-paper.
+// Page ids, 3D-frame inserts: inserts-guide, inserts-film, inserts-film-2.
 // Never write page numbers as plain digits: the page order may change.
 
 SimGlasses.addLanguage("nb", {
@@ -443,8 +443,8 @@ SimGlasses.addLanguage("nb", {
   <table>
     <thead><tr><th>Side</th><th>Innhold</th><th>Skriv ut på</th></tr></thead>
     <tbody>
-      <tr><td>{p:inserts-film}</td><td>Innlegg 1–5 og én reserve</td><td><strong>Overheadfilm</strong> som passer til skriveren</td></tr>
-      <tr><td>{p:inserts-paper}</td><td>Innlegg 6–9 og to reserver</td><td>Vanlig 80 g papir</td></tr>
+      <tr><td>{p:inserts-film}</td><td>Innlegg 1–4, og innlegg 5 to ganger</td><td><strong>Overheadfilm</strong> som passer til skriveren</td></tr>
+      <tr><td>{p:inserts-film-2}</td><td>Innlegg 6 og 7, to av hver</td><td><strong>Overheadfilm</strong> som passer til skriveren</td></tr>
     </tbody>
   </table>
 
@@ -452,7 +452,7 @@ SimGlasses.addLanguage("nb", {
   <ol>
     <li>Skriv ut i faktisk størrelse (100 %) og sjekk at målestreken er 100 mm.</li>
     <li>Klipp ut hvert innlegg langs den heltrukne linjen. Fliken er til å holde i og kan klippes bort.</li>
-    <li>På papirinnleggene skjærer du ut de grå feltene (linse 7 og 8) og stikker hull i den hvite sirkelen (linse 6). Ikke skjær ut linse 9: papiret er linsen.</li>
+    <li>Snu innlegg 5 eller 7 for å flytte effekten til det andre øyet eller den andre siden (linse 7 gir da halvsidig synstap til høyre, som linse 8 i hovedheftet). Til linse 9 klipper du et innlegg av vanlig 80 g papir: papiret er linsen.</li>
     <li>Skyv innlegget inn i spalten bak på rammen, med fliken opp.</li>
   </ol>
   <p>Etterarbeidet for hver linse (tape, filter) står i tabellen på side {main:lenses} i hovedheftet.</p>
@@ -464,17 +464,17 @@ SimGlasses.addLanguage("nb", {
     },
 
     "inserts-film": {
-      title: "Innlegg 1–5 og reserver",
+      title: "Innlegg 1–5",
       medium: "Skriv ut på overheadfilm",
-      help: "Sett forfra med fliken opp: H = høyre øye, V = venstre øye. Klipp langs den heltrukne linjen. Fliken kan klippes bort. Reservene er blanke.",
+      help: "Sett forfra med fliken opp: H = høyre øye, V = venstre øye. Klipp langs den heltrukne linjen. Fliken kan klippes bort. Innlegg 5 er skrevet ut to ganger.",
       footer: "Overheadfilm",
     },
 
-    "inserts-paper": {
-      title: "Innlegg 6–9 og reserver",
-      medium: "Skriv ut på vanlig 80 g papir",
-      help: "Sett forfra med fliken opp. Klipp langs den heltrukne linjen, og skjær ut de grå feltene. Linse 6: stikk hull i den hvite sirkelen. Linse 9 og reservene: ikke skjær ut, papiret er linsen.",
-      footer: "Papir",
+    "inserts-film-2": {
+      title: "Innlegg 6 og 7",
+      medium: "Skriv ut på overheadfilm",
+      help: "Sett forfra med fliken opp: H = høyre øye, V = venstre øye. Klipp langs den heltrukne linjen. Fliken kan klippes bort. Hvert innlegg er skrevet ut to ganger. Snu innlegg 7 for høyre side.",
+      footer: "Overheadfilm",
     },
   },
 });
