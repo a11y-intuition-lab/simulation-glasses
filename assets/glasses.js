@@ -580,7 +580,6 @@ function innleggSVG(linse, medium) {
     return `<defs><clipPath id="${klipp}"><path d="${rrekt(mx - cx, 0, w, h, INNLEGG.r)}"/></clipPath></defs>
       <g transform="translate(${cx} 0)">
         <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese, false)}</g>
-        <path d="${rrekt(0, 0, APNING.b, APNING.h, APNING.r)}" fill="none" stroke="#999" stroke-width=".2" stroke-dasharray="1 1"/>
       </g>`;
   };
   // Eye letters in the margin above each opening, with a light halo so they read on dark patterns
