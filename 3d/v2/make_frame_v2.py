@@ -8,7 +8,9 @@ safety glasses. The arms are shorter by as much as the hinges moved back, so
 they reach the ears as before.
 
 Everything else comes from ../make_frame.py (v1), so the inserts, the slot
-piece and the front cover (../make_case.py) are the same for both versions.
+piece are the same for both versions. v2 has no front lip on the shield (it only
+held the loose v1 shield in place), so the v1 front cover (../make_case.py) does
+not fit it.
 
     python3 3d/v2/make_frame_v2.py
 
@@ -65,7 +67,9 @@ def front_v2():
     outline = F.shield_outline()
     fill = outline.buffer(F.SH_CLEAR + 0.05, quad_segs=F.SEG).difference(F.front_outline().buffer(-0.05, quad_segs=F.SEG))
     fill = F.slab(fill, 0, F.PLATE) - F.slab(F.insert_way_out(), F.SH_SLIT[0], F.SH_SLIT[1])
-    body = fr + sh + fill
+    # no front lip: it only held the loose v1 shield against the frame, so cut
+    # everything in front of the frame's front face
+    body = (fr + sh + fill).trim_by_plane((0, 0, 1), 0)
     half = F.CLIP_H / 2 + F.HINGE_GAP
     for sd in (-1, 1):
         bz = bar_z(sd)
