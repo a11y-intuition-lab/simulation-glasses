@@ -38,7 +38,7 @@ table.params td:first-child { white-space: nowrap; }
     <p class="eyebrow">Draft · not yet printed</p>
     <h1 id="title">3D-printable frame, version 2</h1>
     <p><strong>Draft: not yet test-printed.</strong> Sizes, fit and the hinges may change after the first prints.</p>
-    <p class="lead">Version 2 has the shield built into the front, so there are only four parts: the front, a slot piece on its back, and two arms. The hinges sit at the back edge of the shield, so the arms fold in behind it. The lens insert slides into the slot from the top, tab up. Print the inserts from <a href="../../booklet-3d.html">the insert sheets</a>; they and the slot piece are the same as in version 1. The front is flat: the shield has no front lip, so the version 1 front cover does not fit.</p>
+    <p class="lead">Version 2 has the shield built into the front, so there are only four parts: the front, a slot piece on its back, and two arms. The hinges sit at the back edge of the shield, so the arms fold in behind it. The lens insert slides into the slot from the top, tab up. Print the inserts from <a href="../../booklet-3d.html">the insert sheets</a>; they and the slot piece are the same as in version 1. The front is flat: the shield has no front lip, so version 2 has its own front cover.</p>
 
     <div class="viewer">
       <canvas id="view" tabindex="0" role="img" aria-describedby="view-desc"></canvas>
@@ -48,7 +48,9 @@ table.params td:first-child { white-space: nowrap; }
           <legend>Show</legend>
           <label><input type="radio" name="model" value="assembled" checked> Assembled</label>
           <label><input type="radio" name="model" value="folded"> Folded</label>
+          <label><input type="radio" name="model" value="covered"> With cover</label>
           <label><input type="radio" name="model" value="front"> Front with shield (as printed)</label>
+          <label><input type="radio" name="model" value="cover"> Cover (as printed)</label>
           <label><input type="radio" name="model" value="slot"> Slot piece (as printed)</label>
           <label><input type="radio" name="model" value="arm"> Arm</label>
         </fieldset>
@@ -65,6 +67,7 @@ table.params td:first-child { white-space: nowrap; }
     <ul>
       <li><a href="frame-front.stl" download>frame-front.stl</a>: the front with the shield built in: the frame plate with the nose support, six pins and a raised border that holds the slot piece, the shield wall round it with a slit in the top for the inserts, and a hinge bar at the back edge of each side wall. Print one, face down. The wall over the slit is a long bridge: if it sags, trim the slit open with a knife.</li>
       <li><a href="frame-slot.stl" download>frame-slot.stl</a>: the slot piece, the same as in version 1. Print one, lip down.</li>
+      <li><a href="cover.stl" download>cover.stl</a>: optional front cover, flush with the shield. Two pins go into holes in the front face. It protects the insert in the frame, and the other inserts lie loose between the cover and the front, with their tabs sticking out through the gap in the top rim. Print it plate down, no supports.</li>
       <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each, 40 mm shorter than in version 1 because the hinges sit further back. The clip at the front end snaps onto the hinge bar.</li>
       <li><a href="make_frame_v2.py">make_frame_v2.py</a>: the source. It builds on <a href="../make_frame.py">make_frame.py</a> (version 1); run <code>python3 3d/v2/make_frame_v2.py</code>.</li>
     </ul>
@@ -119,6 +122,8 @@ table.params td:first-child { white-space: nowrap; }
     folded: "Showing the glasses with both arms folded in across the open back of the shield, the left arm over the right.",
     front: "Showing the front as it lies on the print bed, face down, with the shield walls rising from it and a hinge at the top of each side wall.",
     slot: "Showing the slot piece as it lies on the print bed, lip down.",
+    covered: "Showing the glasses with the front cover on, flush with the shield.",
+    cover: "Showing the front cover as printed, plate down: a rim round the edge with a gap at the top for the tabs of the inserts, and two pins that go into holes in the front face.",
     arm: "Showing the right arm, flat as printed, with the hinge clip at the front end."
   };
   function label(name) {
@@ -163,7 +168,7 @@ table.params td:first-child { white-space: nowrap; }
   gl.enable(gl.DEPTH_TEST);
 
   var models = {}, cur = "assembled";
-  var start = { assembled: [-0.35, 0.6], folded: [-0.6, 0.3], front: [-0.6, 0.0], slot: [-0.3, 0.0], arm: [0.2, 0.0] };
+  var start = { assembled: [-0.35, 0.6], folded: [-0.6, 0.3], covered: [-0.35, 3.7], cover: [0.9, 0.0], front: [-0.6, 0.0], slot: [-0.3, 0.0], arm: [0.2, 0.0] };
   var rx, ry, zoom;
   function reset() { rx = start[cur][0]; ry = start[cur][1]; zoom = 1; draw(); }
 

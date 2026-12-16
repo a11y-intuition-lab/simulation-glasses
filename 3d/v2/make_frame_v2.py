@@ -9,8 +9,8 @@ they reach the ears as before.
 
 Everything else comes from ../make_frame.py (v1), so the inserts, the slot
 piece are the same for both versions. v2 has no front lip on the shield (it only
-held the loose v1 shield in place), so the v1 front cover (../make_case.py) does
-not fit it.
+held the loose v1 shield in place), so it has its own front cover, held by two
+pins in holes in the front face.
 
     python3 3d/v2/make_frame_v2.py
 
@@ -42,6 +42,37 @@ SUPPORT = 8          # the hinge blocks reach this far forward along the wall, s
 SHORTEN = (MOUNT_Z + BAR_BACK) - F.bar_z(1)   # how much shorter the arms are than in v1
 
 
+# ---- Front cover: a separate part, flush with the shield --------------------
+COVER_PLATE = 1.2    # cover plate thickness
+COVER_GAP = 1.4      # room for the loose inserts between the cover and the front (about 10 films)
+COVER_RIM = 1.6      # spacer rim round the edge, on the end of the shield wall
+TAB_GAP = 24         # gap in the top rim that the tabs of the inserts come out through
+PIN_X = 68           # two pins, outside the inserts (125 mm wide), into holes in the front face
+PIN_R = 1.0
+PIN_FIT = 0.15       # play round the pins in the holes
+PIN_HOLE_D = 1.2     # hole depth in the 2.4 mm frame plate
+PIN_LEN = 1.0        # how far the pins reach into the holes
+
+
+def cover():
+    """In place as worn: in front of the front face (z < 0)."""
+    seg = F.SEG
+    outer = F.shield_outline().buffer(F.SH_CLEAR + F.SH_WALL, quad_segs=seg)
+    z0 = -COVER_GAP - COVER_PLATE
+    body = F.slab(outer, z0, -COVER_GAP) + F.slab(outer.difference(outer.buffer(-COVER_RIM, quad_segs=seg)), z0, 0)
+    top = outer.bounds[1]
+    body -= F.slab(box(-TAB_GAP / 2, top - 1, TAB_GAP / 2, top + COVER_RIM + 1), -COVER_GAP - 0.01, 0.01)
+    for sd in (-1, 1):
+        body += Manifold.cylinder(COVER_GAP + PIN_LEN + 0.01, PIN_R, PIN_R, 32).translate((sd * PIN_X, 0, -COVER_GAP - 0.01))
+    return body
+
+
+def cover_as_printed(c):
+    """Plate down, pins up."""
+    m = c.mirror((0, 0, 1))
+    return m.translate((0, 0, -m.bounding_box()[2]))
+
+
 def bar_z(sd):
     """Depth of the hinge bar centre on side sd (+1 or -1); the left one sits further
     back so its arm folds over the right one."""
@@ -65,11 +96,15 @@ def front_v2():
     sh = F.shield(hinges=False)
     # fill the play between the frame edge and the shield wall, except at the insert slit
     outline = F.shield_outline()
-    fill = outline.buffer(F.SH_CLEAR + 0.05, quad_segs=F.SEG).difference(F.front_outline().buffer(-0.05, quad_segs=F.SEG))
+    fill = outline.buffer(F.SH_CLEAR + 0.05, quad_segs=F.SEG).difference(F.front_outline().buffer(-0.05, quad_segs=F.SEG)) \
+        .difference(F.nose_opening().buffer(2, quad_segs=F.SEG))    # shield_outline has the nose filled in
     fill = F.slab(fill, 0, F.PLATE) - F.slab(F.insert_way_out(), F.SH_SLIT[0], F.SH_SLIT[1])
     # no front lip: it only held the loose v1 shield against the frame, so cut
     # everything in front of the frame's front face
     body = (fr + sh + fill).trim_by_plane((0, 0, 1), 0)
+    # blind holes in the front face for the cover's pins
+    for sd in (-1, 1):
+        body -= Manifold.cylinder(PIN_HOLE_D + 0.01, PIN_R + PIN_FIT, PIN_R + PIN_FIT, 32).translate((sd * PIN_X, 0, -0.01))
     half = F.CLIP_H / 2 + F.HINGE_GAP
     for sd in (-1, 1):
         bz = bar_z(sd)
@@ -136,7 +171,9 @@ def main():
             v = (a ^ body).volume()
             print(f"arm folded {fold}°: overlap with the front {v:.2f} mm³")
     printed = F.shield_as_printed(body)
-    for name, man in (("frame-front", printed), ("frame-slot", F.slot_as_printed(slot)),
+    cv = cover()
+    print(f"cover overlap with the front: {(cv ^ body).volume():.2f} mm³")
+    for name, man in (("frame-front", printed), ("frame-slot", F.slot_as_printed(slot)), ("cover", cover_as_printed(cv)),
                       ("arm-right", ar), ("arm-left", ar.mirror((0, 1, 0)))):
         t = F.to_trimesh(man)
         assert man.status().name == "NoError" and t.is_watertight, name
@@ -145,6 +182,8 @@ def main():
     assembled = lambda fold: trimesh.util.concatenate(
         [F.to_trimesh(body), F.to_trimesh(slot)] + [F.to_trimesh(a) for a in arms_in_place(ar, fold)])
     models = {"assembled": F.pack(assembled(0)), "folded": F.pack(assembled(90)),
+              "covered": F.pack(trimesh.util.concatenate([assembled(0), F.to_trimesh(cv)])),
+              "cover": F.pack(F.to_trimesh(cover_as_printed(cv))),
               "front": F.pack(F.to_trimesh(printed)), "slot": F.pack(F.to_trimesh(F.slot_as_printed(slot))),
               "arm": F.pack(F.to_trimesh(ar))}
     (HERE / "models.js").write_text(
