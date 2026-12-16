@@ -50,7 +50,6 @@ COVER_GAP = 1.4      # room for the loose inserts between the cover and the fron
 COVER_RIM = 1.6      # spacer rim round the edge, on the end of the shield wall
 TAB_GAP = 24         # gap in the top rim that the tabs of the inserts come out through
 TONGUE_FIT = 0.15    # play between the cover's tongue and the sides of the nose opening
-TONGUE_TOP = 10      # the tongue fills the nose opening from here (shapely y) down
 
 
 def outer_outline():
@@ -59,8 +58,8 @@ def outer_outline():
 
 
 def cover():
-    """In place as worn: in front of the front face (z < 0). Held by a tongue that
-    goes into the lower part of the nose opening, between the lens areas of the inserts."""
+    """In place as worn: in front of the front face (z < 0). Held by a tongue shaped
+    like the nose opening, which goes into it; it lies between the lens areas of the inserts."""
     seg = F.SEG
     # the cover's outline runs smooth and straight along the bottom between the
     # lenses, as along the top, instead of following the nose
@@ -68,7 +67,8 @@ def cover():
     apx = F.RAMME_BRO / 2 + F.APNING["b"] / 2          # centre of each lens opening
     bottom = outer.convex_hull.intersection(box(-apx, 0, apx, 40))
     outer = outer.union(bottom).union(F.nose_opening()).buffer(3, quad_segs=seg).buffer(-3, quad_segs=seg)
-    nose = F.nose_opening().intersection(box(-30, TONGUE_TOP, 30, outer.bounds[3]))
+    # the tongue fills the nose opening in the frame plate, round top and all
+    nose = F.nose_opening().intersection(F.front_outline().envelope)
     z0 = -COVER_GAP - COVER_PLATE
     body = F.slab(outer, z0, -COVER_GAP) + F.slab(outer.difference(outer.buffer(-COVER_RIM, quad_segs=seg)), z0, 0)
     body += F.slab(nose.buffer(-TONGUE_FIT, quad_segs=seg), -COVER_GAP - 0.01, F.PLATE)
