@@ -436,7 +436,7 @@ SimGlasses.addLanguage("en", {
       title: "Alternative: inserts for a 3D-printed frame",
       footer: "How to",
       html: `
-  <p class="ingress">An add-on to the booklet <strong>Simulation glasses</strong>. The inserts are for a 3D-printed frame that is still under development. The files for the 3D frame will follow.</p>
+  <p class="ingress">An add-on to the booklet <strong>Simulation glasses</strong>. The inserts are for the 3D-printed frame, which is still a draft. The files for both versions of the frame are at <strong>a11yintuition.org/simulation-glasses/3d/</strong>; the inserts fit both.</p>
   <p>Each insert is one small piece that covers both openings and the bridge. It slides into a slot on the back of the frame front, so you can swap lenses quickly.</p>
 
   <h3>What to print</h3>

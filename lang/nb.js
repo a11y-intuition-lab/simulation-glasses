@@ -436,7 +436,7 @@ SimGlasses.addLanguage("nb", {
       title: "Alternativ: innlegg for 3D-printet ramme",
       footer: "Slik gjør du",
       html: `
-  <p class="ingress">Et tillegg til heftet <strong>Simuleringsbriller</strong>. Innleggene er for en 3D-printet ramme som fortsatt er under utvikling. Filene til 3D-rammen kommer senere.</p>
+  <p class="ingress">Et tillegg til heftet <strong>Simuleringsbriller</strong>. Innleggene er for den 3D-printede rammen, som fortsatt er et utkast. Filene til begge versjonene av rammen ligger på <strong>a11yintuition.org/simulation-glasses/3d/</strong>, og innleggene passer i begge.</p>
   <p>Hvert innlegg er ett lite stykke som dekker begge åpningene og broen. Det skyves inn i en spalte bak på rammefronten, så du kan bytte linse raskt.</p>
 
   <h3>Dette skriver du ut</h3>
