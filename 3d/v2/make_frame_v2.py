@@ -46,10 +46,11 @@ SHORTEN = (MOUNT_Z + BAR_BACK) - F.bar_z(1)   # how much shorter the arms are th
 
 # ---- Front cover: a separate part, flush with the shield --------------------
 COVER_PLATE = 1.2    # cover plate thickness
-COVER_GAP = 1.4      # room for the loose inserts between the cover and the front (about 10 films)
+COVER_GAP = 2.0      # room for the loose inserts between the cover and the front (a set of 10 films, with room to spare)
 COVER_RIM = 1.6      # spacer rim round the edge, on the end of the shield wall
 TAB_GAP = 24         # gap in the top rim that the tabs of the inserts come out through
 TONGUE_FIT = 0.15    # play between the cover's tongue and the sides of the nose opening
+TONGUE_DEPTH = F.PLATE + F.NOSE_PAD_H - 0.5   # the tongue reaches almost through the nose support
 
 
 def outer_outline():
@@ -71,7 +72,7 @@ def cover():
     nose = F.nose_opening().intersection(F.front_outline().envelope)
     z0 = -COVER_GAP - COVER_PLATE
     body = F.slab(outer, z0, -COVER_GAP) + F.slab(outer.difference(outer.buffer(-COVER_RIM, quad_segs=seg)), z0, 0)
-    body += F.slab(nose.buffer(-TONGUE_FIT, quad_segs=seg), -COVER_GAP - 0.01, F.PLATE)
+    body += F.slab(nose.buffer(-TONGUE_FIT, quad_segs=seg), -COVER_GAP - 0.01, TONGUE_DEPTH)
     top = outer.bounds[1]
     body -= F.slab(box(-TAB_GAP / 2, top - 1, TAB_GAP / 2, top + COVER_RIM + 1), -COVER_GAP - 0.01, 0.01)
     return body
@@ -201,7 +202,7 @@ def main():
             print(f"arm folded {fold}°: overlap with the front {v:.2f} mm³")
     printed = F.shield_as_printed(body)
     cv = cover()
-    print(f"cover overlap with the front: {(cv ^ body).volume():.2f} mm³")
+    print(f"cover overlap with the front: {(cv ^ body).volume():.2f} mm³, with the slot piece: {(cv ^ slot).volume():.2f} mm³")
     for name, man in (("frame-front", printed), ("frame-slot", F.slot_as_printed(slot)), ("cover", cover_as_printed(cv)),
                       ("arm-right", ar), ("arm-left", ar.mirror((0, 1, 0)))):
         t = F.to_trimesh(man)
