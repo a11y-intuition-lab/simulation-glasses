@@ -50,12 +50,21 @@ COVER_GAP = 2.0      # room for the loose inserts between the cover and the fron
 COVER_RIM = 1.6      # spacer rim round the edge, on the end of the shield wall
 TAB_GAP = 24         # gap in the top rim that the tabs of the inserts come out through
 TONGUE_FIT = 0.15    # play between the cover's tongue and the sides of the nose opening
-TONGUE_DEPTH = F.PLATE + F.NOSE_PAD_H - 0.5   # the tongue reaches almost through the nose support
+SKIRT = 6            # the cover's rim and tongue reach this far back over / into the front
+SKIRT_T = 0.8        # thickness of the rim's skirt, which sits in a rebate in the shield wall (flush outside)
+SKIRT_FIT = 0.15     # play between the skirt and the rebate
+TONGUE_DEPTH = SKIRT
 
 
 def outer_outline():
     """Outside of the v2 shield: the frame outline grown by the wall, with the nose open."""
     return F.front_outline().buffer(F.SH_CLEAR + F.SH_WALL, quad_segs=F.SEG).difference(F.nose_opening())
+
+
+def skirt_ring(t):
+    """A band t wide just inside the outside of the shield wall, except at the nose."""
+    o = outer_outline()
+    return o.difference(o.buffer(-t, quad_segs=F.SEG)).difference(F.nose_opening().buffer(1, quad_segs=F.SEG))
 
 
 def cover():
@@ -73,6 +82,8 @@ def cover():
     z0 = -COVER_GAP - COVER_PLATE
     body = F.slab(outer, z0, -COVER_GAP) + F.slab(outer.difference(outer.buffer(-COVER_RIM, quad_segs=seg)), z0, 0)
     body += F.slab(nose.buffer(-TONGUE_FIT, quad_segs=seg), -COVER_GAP - 0.01, TONGUE_DEPTH)
+    # the skirt: the rim carries on back over the front of the shield wall, in its rebate
+    body += F.slab(skirt_ring(SKIRT_T), -0.01, SKIRT)
     top = outer.bounds[1]
     body -= F.slab(box(-TAB_GAP / 2, top - 1, TAB_GAP / 2, top + COVER_RIM + 1), -COVER_GAP - 0.01, 0.01)
     return body
@@ -135,6 +146,8 @@ def front_v2():
         box(-F.RAMME_BRO - 1, -30, -NOSE_KEEP, 30).union(box(NOSE_KEEP, -30, F.RAMME_BRO + 1, 30)))
     fr -= F.slab(beside, F.PLATE + F.GAP + F.LIP, F.PLATE + F.NOSE_PAD_H + 1)
     body = fr + shield_wall()
+    # rebate round the outside of the front of the wall for the cover's skirt
+    body -= F.slab(skirt_ring(SKIRT_T + SKIRT_FIT), -0.01, SKIRT + SKIRT_FIT)
     half = F.CLIP_H / 2 + F.HINGE_GAP
     for sd in (-1, 1):
         bz = bar_z(sd)
