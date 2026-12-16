@@ -178,9 +178,10 @@ def slab(poly, z0, z1):
     return Manifold.extrude(to_cs(poly), z1 - z0).translate((0, 0, z0))
 
 
-def front():
+def front(hinges=True):
     """Returns (frame, slot), both in place as worn: z = 0 is the front face,
-    the slot pieces sit on the back of the plate."""
+    the slot pieces sit on the back of the plate. hinges=False leaves out the
+    hinges (v2 puts them on the shield instead)."""
     hh = RAMME_HOYDE / 2
     fr = front_outline()
 
@@ -233,7 +234,7 @@ def front():
 
     # Hinges: two lugs at each end carry a bar; a low stop block in front of
     # the clip stops the arm from opening past straight
-    for sd in (-1, 1):
+    for sd in ((-1, 1) if hinges else ()):
         bz = bar_z(sd)
         x0 = sd * (FRONT_HB - CLIP_R)
         xa, xb = sorted((x0 - sd * CLIP_R, sd * FRONT_HB))
@@ -301,7 +302,7 @@ def snap_catches(sd):
     return catches
 
 
-def shield():
+def shield(hinges=True):
     """Optional add-on, in place as worn: the frame goes in through its open back and
     rests on the front face with a thin lip. Prints lip down, walls up."""
     outline = shield_outline()
@@ -334,8 +335,9 @@ def shield():
         ridge = outline.buffer(SH_CLEAR + 0.4, quad_segs=SEG).difference(outline.buffer(-reach, quad_segs=SEG))
         body += slab(ridge.intersection(way_out.buffer(-0.3, quad_segs=SEG)), z, z + length)
         z += length
+    # hinges=False (v2): no openings for the front hinges, no snap catches, no room for the arms
     half = CLIP_H / 2 + HINGE_GAP
-    for s_ in (-1, 1):
+    for s_ in ((-1, 1) if hinges else ()):
         xa, xb = sorted((s_ * (FRONT_HB - 1), s_ * (FRONT_HB + 5)))
         body -= slab(box(xa, ARM_Y - half, xb, ARM_Y + half), 0.01, bar_z(s_) + CLIP_R + 1.5)
         body += snap_catches(s_)
