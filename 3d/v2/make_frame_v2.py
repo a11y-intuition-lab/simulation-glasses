@@ -9,8 +9,9 @@ they reach the ears as before.
 
 Everything else comes from ../make_frame.py (v1), so the inserts, the slot
 piece are the same for both versions. v2 has no front lip on the shield (it only
-held the loose v1 shield in place), so it has its own front cover, held by two
-pins in holes in the front face.
+held the loose v1 shield in place), and its wall is built straight onto the
+frame edge, so it ends neatly at the nose. It has its own front cover, held by
+a tongue in the nose opening.
 
     python3 3d/v2/make_frame_v2.py
 
@@ -34,11 +35,12 @@ sys.path.insert(0, str(HERE.parent))
 import make_frame as F  # noqa: E402
 
 # ---- Hinges on the shield --------------------------------------------------
-OUTER = F.shield_outline().bounds[2] + F.SH_CLEAR + F.SH_WALL   # outside of the side wall (74.8)
+OUTER = F.front_outline().bounds[2] + F.SH_CLEAR + F.SH_WALL    # outside of the side wall (74.8)
 WALL_IN = OUTER - F.SH_WALL                                      # inside of the side wall
 MOUNT_Z = F.SH_SIDE                                              # back edge of the side wall (45)
 BAR_BACK = 4.0       # bar centre behind the back edge; the folded arms pass behind the shield
 SUPPORT = 8          # the hinge blocks reach this far forward along the wall, sloping in
+NOSE_KEEP = 12.5     # the nose support is kept this far out from the middle
 SHORTEN = (MOUNT_Z + BAR_BACK) - F.bar_z(1)   # how much shorter the arms are than in v1
 
 
@@ -47,23 +49,27 @@ COVER_PLATE = 1.2    # cover plate thickness
 COVER_GAP = 1.4      # room for the loose inserts between the cover and the front (about 10 films)
 COVER_RIM = 1.6      # spacer rim round the edge, on the end of the shield wall
 TAB_GAP = 24         # gap in the top rim that the tabs of the inserts come out through
-PIN_X = 68           # two pins, outside the inserts (125 mm wide), into holes in the front face
-PIN_R = 1.0
-PIN_FIT = 0.15       # play round the pins in the holes
-PIN_HOLE_D = 1.2     # hole depth in the 2.4 mm frame plate
-PIN_LEN = 1.0        # how far the pins reach into the holes
+TONGUE_FIT = 0.15    # play between the cover's tongue and the sides of the nose opening
+TONGUE_TOP = 10      # the tongue fills the nose opening from here (shapely y) down
+
+
+def outer_outline():
+    """Outside of the v2 shield: the frame outline grown by the wall, with the nose open."""
+    return F.front_outline().buffer(F.SH_CLEAR + F.SH_WALL, quad_segs=F.SEG).difference(F.nose_opening())
 
 
 def cover():
-    """In place as worn: in front of the front face (z < 0)."""
+    """In place as worn: in front of the front face (z < 0). Held by a tongue that
+    goes into the lower part of the nose opening, between the lens areas of the inserts."""
     seg = F.SEG
-    outer = F.shield_outline().buffer(F.SH_CLEAR + F.SH_WALL, quad_segs=seg)
+    outer = outer_outline()
+    nose = F.nose_opening().intersection(box(-30, TONGUE_TOP, 30, outer.bounds[3]))
+    plate = outer.union(nose.buffer(0.01))
     z0 = -COVER_GAP - COVER_PLATE
-    body = F.slab(outer, z0, -COVER_GAP) + F.slab(outer.difference(outer.buffer(-COVER_RIM, quad_segs=seg)), z0, 0)
+    body = F.slab(plate, z0, -COVER_GAP) + F.slab(outer.difference(outer.buffer(-COVER_RIM, quad_segs=seg)), z0, 0)
+    body += F.slab(nose.buffer(-TONGUE_FIT, quad_segs=seg), -COVER_GAP - 0.01, F.PLATE)
     top = outer.bounds[1]
     body -= F.slab(box(-TAB_GAP / 2, top - 1, TAB_GAP / 2, top + COVER_RIM + 1), -COVER_GAP - 0.01, 0.01)
-    for sd in (-1, 1):
-        body += Manifold.cylinder(COVER_GAP + PIN_LEN + 0.01, PIN_R, PIN_R, 32).translate((sd * PIN_X, 0, -COVER_GAP - 0.01))
     return body
 
 
@@ -90,21 +96,40 @@ def hinge_block(sd, y0, y1, x_in, z_top):
     return Manifold.batch_hull([wall_part, full])
 
 
+def shield_wall():
+    """The shield wall, built straight onto the edge of the frame: it follows the frame
+    outline, nose opening included, so it ends at the nose where the nose support
+    (as deep as the wall there) carries on. Same depth curve, insert slit and inside
+    ridge as the v1 shield (see F.shield)."""
+    seg = F.SEG
+    outline = F.front_outline()
+    ring = outer_outline().difference(outline.buffer(-0.05, quad_segs=seg))
+
+    def depth_body(curve, upper):
+        prof = Polygon(F.depth_profile(*curve) + [(80, -1), (-80, -1)])
+        cs = CrossSection([np.array(list(prof.exterior.coords)[:-1])], FillRule.EvenOdd)
+        m = Manifold.extrude(cs, 60).rotate((90, 0, 0))
+        return m.translate((0, 60, 0)) if upper else m
+    wall = F.slab(ring, 0, 50) ^ (depth_body(F.SH_TOP, True) + depth_body(F.SH_BOTTOM, False))
+    way_out = F.insert_way_out()
+    wall -= F.slab(way_out, F.SH_SLIT[0], F.SH_SLIT[1])
+    z = F.PLATE + F.GAP + F.LIP + 0.1
+    for reach, length in ((F.SH_SNAP, 0.5), (F.SH_SNAP - 0.15, 0.4), (F.SH_SNAP - 0.3, 0.4)):
+        ridge = outline.buffer(0.4, quad_segs=seg).difference(outline.buffer(-reach, quad_segs=seg))
+        wall += F.slab(ridge.intersection(way_out.buffer(-0.3, quad_segs=seg)), z, z + length)
+        z += length
+    return wall
+
+
 def front_v2():
     """The front with the shield built in, in place as worn, and the slot piece."""
     fr, slot = F.front(hinges=False)
-    sh = F.shield(hinges=False)
-    # fill the play between the frame edge and the shield wall, except at the insert slit
-    outline = F.shield_outline()
-    fill = outline.buffer(F.SH_CLEAR + 0.05, quad_segs=F.SEG).difference(F.front_outline().buffer(-0.05, quad_segs=F.SEG)) \
-        .difference(F.nose_opening().buffer(2, quad_segs=F.SEG))    # shield_outline has the nose filled in
-    fill = F.slab(fill, 0, F.PLATE) - F.slab(F.insert_way_out(), F.SH_SLIT[0], F.SH_SLIT[1])
-    # no front lip: it only held the loose v1 shield against the frame, so cut
-    # everything in front of the frame's front face
-    body = (fr + sh + fill).trim_by_plane((0, 0, 1), 0)
-    # blind holes in the front face for the cover's pins
-    for sd in (-1, 1):
-        body -= Manifold.cylinder(PIN_HOLE_D + 0.01, PIN_R + PIN_FIT, PIN_R + PIN_FIT, 32).translate((sd * PIN_X, 0, -0.01))
+    # the v1 nose support also runs along the bottom edge beside the nose; the wall
+    # does that job in v2, so cut it down there to the height of the slot border
+    beside = F.front_outline().buffer(-0.01).intersection(
+        box(-F.RAMME_BRO - 1, -30, -NOSE_KEEP, 30).union(box(NOSE_KEEP, -30, F.RAMME_BRO + 1, 30)))
+    fr -= F.slab(beside, F.PLATE + F.GAP + F.LIP, F.PLATE + F.NOSE_PAD_H + 1)
+    body = fr + shield_wall()
     half = F.CLIP_H / 2 + F.HINGE_GAP
     for sd in (-1, 1):
         bz = bar_z(sd)
