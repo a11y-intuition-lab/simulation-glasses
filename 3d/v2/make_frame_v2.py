@@ -62,11 +62,15 @@ def cover():
     """In place as worn: in front of the front face (z < 0). Held by a tongue that
     goes into the lower part of the nose opening, between the lens areas of the inserts."""
     seg = F.SEG
+    # the cover's outline runs smooth and straight along the bottom between the
+    # lenses, as along the top, instead of following the nose
     outer = outer_outline()
+    apx = F.RAMME_BRO / 2 + F.APNING["b"] / 2          # centre of each lens opening
+    bottom = outer.convex_hull.intersection(box(-apx, 0, apx, 40))
+    outer = outer.union(bottom).union(F.nose_opening()).buffer(3, quad_segs=seg).buffer(-3, quad_segs=seg)
     nose = F.nose_opening().intersection(box(-30, TONGUE_TOP, 30, outer.bounds[3]))
-    plate = outer.union(nose.buffer(0.01))
     z0 = -COVER_GAP - COVER_PLATE
-    body = F.slab(plate, z0, -COVER_GAP) + F.slab(outer.difference(outer.buffer(-COVER_RIM, quad_segs=seg)), z0, 0)
+    body = F.slab(outer, z0, -COVER_GAP) + F.slab(outer.difference(outer.buffer(-COVER_RIM, quad_segs=seg)), z0, 0)
     body += F.slab(nose.buffer(-TONGUE_FIT, quad_segs=seg), -COVER_GAP - 0.01, F.PLATE)
     top = outer.bounds[1]
     body -= F.slab(box(-TAB_GAP / 2, top - 1, TAB_GAP / 2, top + COVER_RIM + 1), -COVER_GAP - 0.01, 0.01)
