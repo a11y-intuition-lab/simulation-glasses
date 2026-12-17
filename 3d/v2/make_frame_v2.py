@@ -40,6 +40,9 @@ import make_frame as F  # noqa: E402
 # to cut out. The shared functions in make_frame.py read these at call time.
 F.GAP = 0.6          # slot height: 3 layers at 0.2 mm (v1: 0.4)
 F.CLEAR = 0.5        # play round the insert in the slot (v1: 0.3)
+F.BORDER_FIT = 0.3   # play between the slot piece and the raised border on the front (v1: 0.15)
+F.PIN_FIT = 0.25     # extra radius of the slot piece's holes for the pins (v1: 0.15)
+SLOT_WALL_FIT = 0.3  # play between the slot piece and the shield wall, which is part of the front in v2
 FAS = 10             # straight cut across each outer corner of the insert
 FAS_NESE = 8         # ... and across the lower corners beside the nose
 
@@ -77,8 +80,8 @@ def bridge_top_v2():
 
 
 F.bridge_top = bridge_top_v2
-SLIT = (F.PLATE, F.PLATE + F.GAP + 0.8)   # the slit in the top wall, its floor level with the back of the plate
-FUNNEL = 1.0         # the slit flares this much up and down towards the outside, to guide the insert in
+FUNNEL = 0.6         # the slit in the top wall flares this much up and down at the outside of the wall ...
+FUNNEL_IN = 1.5      # ... and narrows evenly to the slot height this far in under the slot piece's lip
 FOOT = 0.5           # small chamfer round the front edge against "elephant's foot" on the first layers
 
 # ---- Hinges on the shield --------------------------------------------------
@@ -135,7 +138,8 @@ def cover():
     # the skirt: the rim carries on back round the outside of the shield wall
     body += F.slab(skirt_ring(), -0.01, SKIRT)
     top = outer.bounds[1]
-    body -= F.slab(box(-TAB_GAP / 2, top - 1, TAB_GAP / 2, top + rim_w + 1), -COVER_GAP - 0.01, 0.01)
+    # the gap for the tabs goes right through the top rim and the skirt
+    body -= F.slab(box(-TAB_GAP / 2, top - 1, TAB_GAP / 2, top + rim_w + 1), -COVER_GAP - 0.01, SKIRT + 0.01)
     return body
 
 
@@ -162,6 +166,23 @@ def hinge_block(sd, y0, y1, x_in, z_top):
     return Manifold.batch_hull([wall_part, full])
 
 
+def funnel():
+    """Where the insert goes in at the top: a slit through the wall, level with the slot, that
+    flares towards the outside and narrows evenly to the slot height in under the lip of the
+    slot piece, in 0.2 mm steps that follow the frame edge. Cut from the wall and the slot piece."""
+    seg = F.SEG
+    outline, way_out = F.front_outline(), F.insert_way_out()
+    t = F.SH_CLEAR + F.SH_WALL + 0.5            # out past the outside of the wall
+    cut, d = Manifold(), -FUNNEL_IN
+    while d < t:
+        e = FUNNEL * (d + FUNNEL_IN) / (F.SH_CLEAR + F.SH_WALL + FUNNEL_IN)
+        ring = way_out.intersection(outline.buffer(d + 0.21, quad_segs=seg).difference(outline.buffer(d, quad_segs=seg)))
+        if not ring.is_empty:
+            cut += F.slab(ring, F.PLATE - e, F.PLATE + F.GAP + e)
+        d += 0.2
+    return cut
+
+
 def shield_wall():
     """The shield wall, built straight onto the edge of the frame: it follows the frame
     outline, nose opening included, so it ends at the nose where the nose support
@@ -178,12 +199,8 @@ def shield_wall():
         return m.translate((0, 60, 0)) if upper else m
     wall = F.slab(ring, 0, 50) ^ (depth_body(F.SH_TOP, True) + depth_body(F.SH_BOTTOM, False))
     way_out = F.insert_way_out()
-    wall -= F.slab(way_out, *SLIT)
+    wall -= funnel()
     # funnel: the slit is wider at the outside of the wall and narrows to the slot
-    y_out, y_in = outer_outline().bounds[1], outline.bounds[1]
-    band = lambda y0, y1: way_out.intersection(box(-80, y0, 80, y1))
-    wall -= Manifold.batch_hull([F.slab(band(y_out - 1, y_out + 0.2), SLIT[0] - FUNNEL, SLIT[1] + FUNNEL),
-                                 F.slab(band(y_in - 0.2, y_in + 0.3), SLIT[0], SLIT[1])])
     # (no inside ridge as on the v1 shield: here the wall is part of the front)
     return wall
 
@@ -191,6 +208,9 @@ def shield_wall():
 def front_v2():
     """The front with the shield built in, in place as worn, and the slot piece."""
     fr, slot = F.front(hinges=False)
+    # keep the slot piece clear of the shield wall (in v1 the shield was loose)
+    slot ^= F.slab(F.front_outline().buffer(-SLOT_WALL_FIT, quad_segs=F.SEG), 0, 10)
+    slot -= funnel()      # the funnel carries on as a chamfer on the front edge of the lip
     # the v1 nose support also runs along the bottom edge beside the nose; the wall
     # does that job in v2, so cut it down there to the height of the slot border
     beside = F.front_outline().buffer(-0.01).intersection(
