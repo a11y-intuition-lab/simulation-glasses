@@ -28,7 +28,8 @@ import numpy as np
 import trimesh
 from manifold3d import CrossSection, FillRule, Manifold
 from shapely.affinity import rotate
-from shapely.geometry import Polygon, box
+from shapely.geometry import Point, Polygon, box
+from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -40,6 +41,14 @@ import make_frame as F  # noqa: E402
 # to cut out. The shared functions in make_frame.py read these at call time.
 F.GAP = 0.6          # slot height: 3 layers at 0.2 mm (v1: 0.4)
 F.CLEAR = 0.5        # play round the insert in the slot (v1: 0.3)
+# Pin hinge: a piece of 1.75 mm filament through the two lugs on the front and a closed
+# eye on the arm. Nothing snaps on, so nothing has to flex across the print layers.
+PIN_D = 1.75         # filament diameter
+LUG_HOLE_R = 0.97   # hole in the lugs: the pin goes in by hand and stays put
+EYE_HOLE_R = 1.15   # hole in the arm's eye: 0.27 mm play round the pin, so the arm swings freely
+PIN_STOP = 0.8      # the hole in the lower lug stops this far above its underside
+F.HINGE_GAP = 0.5   # play between the eye and the lugs above and below it (v1: 0.3) ...
+F.CLIP_H = 13.0     # ... with the lugs where they were, the eye is 0.4 mm lower (v1: 13.4)
 F.BORDER_FIT = 0.3   # play between the slot piece and the raised border on the front (v1: 0.15)
 F.PIN_FIT = 0.25     # extra radius of the slot piece's holes for the pins (v1: 0.15)
 SLOT_WALL_FIT = 0.3  # play between the slot piece and the shield wall, which is part of the front in v2
@@ -231,8 +240,10 @@ def front_v2():
         for y0, y1 in ((F.ARM_Y - half - F.LUG, F.ARM_Y - half), (F.ARM_Y + half, F.ARM_Y + half + F.LUG)):
             body += hinge_block(sd, y0, y1, OUTER - 2 * F.CLIP_R, bz + F.BAR_R + 1.2)
         body += hinge_block(sd, F.ARM_Y - half, F.ARM_Y + half, OUTER - F.CLIP_R, bz - F.CLIP_R - 0.25)
-        bar = Manifold.cylinder(F.CLIP_H + 2 * F.HINGE_GAP + 2 * F.LUG - 0.2, F.BAR_R, F.BAR_R, 48, True)
-        body += bar.rotate((90, 0, 0)).translate((x0, -F.ARM_Y, bz))
+        # the hole for the pin: from the top of the upper lug down to just above the underside of the lower lug
+        y_top, y_bot = -F.ARM_Y + half + F.LUG, -F.ARM_Y - half - F.LUG
+        hole = Manifold.cylinder(y_top - y_bot - PIN_STOP + 1, LUG_HOLE_R, LUG_HOLE_R, 32)
+        body -= hole.rotate((-90, 0, 0)).translate((x0, y_bot + PIN_STOP, bz))
     return body, slot
 
 
@@ -246,6 +257,24 @@ def arm_polygon_v2():
     return Polygon([(fx(x), y) for x, y in F.arm_polygon().exterior.coords])
 
 
+def eye_profile():
+    """As F.clip_profile(), closed all round, with a hole for the pin."""
+    c = F.CLIP_R
+    body = unary_union([Point(c, c).buffer(c, quad_segs=F.SEG), box(c, 0, 2 * c, 2 * c), box(0, 0, 2 * c, c)])
+    return body.difference(Point(c, c).buffer(EYE_HOLE_R, quad_segs=F.SEG))
+
+
+def pins():
+    """The two filament pins in place (for the pictures only)."""
+    half = F.CLIP_H / 2 + F.HINGE_GAP
+    y_top, y_bot = -F.ARM_Y + half + F.LUG, -F.ARM_Y - half - F.LUG
+    out = Manifold()
+    for sd in (-1, 1):
+        pin = Manifold.cylinder(y_top - y_bot - PIN_STOP, PIN_D / 2, PIN_D / 2, 24)
+        out += pin.rotate((-90, 0, 0)).translate((sd * (OUTER - F.CLIP_R), y_bot + PIN_STOP, bar_z(sd)))
+    return out
+
+
 def arm_v2():
     """As F.arm(), with the shorter outline. Printed flat; this is the right arm."""
     c = F.CLIP_R
@@ -254,7 +283,8 @@ def arm_v2():
     poly = poly.difference(box(-9, -30, reach, -F.CLIP_H / 2)).difference(box(-9, F.CLIP_H / 2, reach, 30))
     poly = poly.difference(box(-9, -30, 2 * c - 0.01, 30))
     flat = F.slab(poly, 0, F.ARM_T)
-    prof = F.clip_profile()
+    # a closed eye round the pin instead of v1's snap clip
+    prof = eye_profile()
     cs = CrossSection([np.array(list(prof.exterior.coords)[:-1])] +
                       [np.array(list(h.coords)[:-1]) for h in prof.interiors], FillRule.EvenOdd)
     clip = Manifold.extrude(cs, F.CLIP_H).rotate((90, 0, 0)).translate((0, F.CLIP_H / 2, 0))
@@ -287,6 +317,9 @@ def main():
         for a in arms_in_place(ar, fold):
             v = (a ^ body).volume()
             print(f"arm folded {fold}°: overlap with the front {v:.2f} mm³")
+    for a in arms_in_place(ar, 0):
+        print(f"pins: overlap with the front {(pins() ^ body).volume():.2f} mm³, with an arm {(pins() ^ a).volume():.2f} mm³")
+    print(f"pin length {F.CLIP_H + 2 * F.HINGE_GAP + 2 * F.LUG - PIN_STOP:.1f} mm")
     printed = F.shield_as_printed(body)
     cv = cover()
     print(f"cover overlap with the front: {(cv ^ body).volume():.2f} mm³, with the slot piece: {(cv ^ slot).volume():.2f} mm³")
@@ -297,7 +330,7 @@ def main():
         t.export(HERE / f"{name}.stl")
         print(f"{name}.stl: {len(t.faces)} triangles, size {np.ptp(t.bounds, axis=0).round(1)} mm")
     assembled = lambda fold: trimesh.util.concatenate(
-        [F.to_trimesh(body), F.to_trimesh(slot)] + [F.to_trimesh(a) for a in arms_in_place(ar, fold)])
+        [F.to_trimesh(body), F.to_trimesh(slot), F.to_trimesh(pins())] + [F.to_trimesh(a) for a in arms_in_place(ar, fold)])
     models = {"assembled": F.pack(assembled(0)), "folded": F.pack(assembled(90)),
               "covered": F.pack(trimesh.util.concatenate([assembled(0), F.to_trimesh(cv)])),
               "cover": F.pack(F.to_trimesh(cover_as_printed(cv))),

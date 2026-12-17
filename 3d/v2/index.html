@@ -65,10 +65,11 @@ table.params td:first-child { white-space: nowrap; }
   <section class="ail-section" aria-labelledby="files-h">
     <h2 id="files-h">Files</h2>
     <ul>
-      <li><a href="frame-front.stl" download>frame-front.stl</a>: the front with the shield built in: the frame plate with the nose support, six pins and a raised border that holds the slot piece, the shield wall round it with a slit in the top for the inserts, and a hinge bar at the back edge of each side wall. Print one, face down. The wall over the slit is a long bridge: if it sags, trim the slit open with a knife.</li>
+      <li><a href="frame-front.stl" download>frame-front.stl</a>: the front with the shield built in: the frame plate with the nose support, six pins and a raised border that holds the slot piece, the shield wall round it with a slit in the top for the inserts, and two hinge lugs with a hole for the pin at the back edge of each side wall. Print one, face down. The wall over the slit is a long bridge: if it sags, trim the slit open with a knife.</li>
       <li><a href="frame-slot.stl" download>frame-slot.stl</a>: the slot piece, the same as in version 1. Print one, lip down.</li>
       <li><a href="cover.stl" download>cover.stl</a>: optional front cover, 152 × 54 mm. Its rim goes 6 mm back round the outside of the shield, and a tongue goes 6 mm into the nose opening, so it sits firmly; the glasses themselves have no grooves for it. It protects the insert in the frame, and the other inserts lie loose in a 2 mm gap between the cover and the front, with their tabs sticking out through a slit in the top rim. Print it plate down, no supports.</li>
-      <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each, 40 mm shorter than in version 1 because the hinges sit further back. The clip at the front end snaps onto the hinge bar.</li>
+      <li><a href="arm-left.stl" download>arm-left.stl</a> and <a href="arm-right.stl" download>arm-right.stl</a>: one of each, 40 mm shorter than in version 1 because the hinges sit further back. The front end is a closed eye that the hinge pin goes through.</li>
+      <li>Hinge pins: two pieces of 1.75 mm filament, each 19 mm long. Nothing to print.</li>
       <li><a href="make_frame_v2.py">make_frame_v2.py</a>: the source. It builds on <a href="../make_frame.py">make_frame.py</a> (version 1); run <code>python3 3d/v2/make_frame_v2.py</code>.</li>
     </ul>
   </section>
@@ -78,7 +79,7 @@ table.params td:first-child { white-space: nowrap; }
     <ol>
       <li>Print the front face down, the slot piece lip down and the arms flat. No supports. PLA or PETG, 0.2 mm layers; a brim helps the tall side walls stay on the bed.</li>
       <li>Turn the slot piece over and press it onto the pins on the back of the frame plate, inside the raised border, lip outwards. Add a little glue if it is loose.</li>
-      <li>Hold an arm with the ear bend down and the clip opening facing inwards, and press the clip onto the hinge bar at the back of the side wall until it clicks. The arm sits on the outside, folds inwards behind the shield and stops when it is open. To fold the glasses, fold the right arm first, then the left over it.</li>
+      <li>Hold an arm with the ear bend down, slide its eye in between the two hinge lugs at the back of the side wall, and push a 19 mm piece of filament down through the top lug and the eye until it stops in the bottom lug. If it is loose, melt the top end a little or add a drop of glue. The arm sits on the outside, folds inwards behind the shield and stops when it is open. To fold the glasses, fold the right arm first, then the left over it.</li>
       <li>Slide an insert down through the slit in the top of the shield into the slot, tab up, until it stops.</li>
     </ol>
     </ol>
@@ -89,13 +90,13 @@ table.params td:first-child { white-space: nowrap; }
           <tr><th scope="row">Front</th><td>149.6 × 51.2 mm and 54.4 mm deep with the shield and hinges, flat at the front. The frame plate and slot are as in version 1</td></tr>
           <tr><th scope="row">Insert slot</th><td>0.6 mm high (3 layers at 0.2 mm), 0.5 mm clearance, open at the top, for an insert 125 × 40 mm with a 20 × 16 mm grip tab and only straight edges. The slit in the top of the shield is level with the slot and flares out towards the outside, so the insert is guided in. A small chamfer round the front edge counters "elephant\'s foot" on the first layers</td></tr>
           <tr><th scope="row">Nose</th><td>U-shaped opening 15 mm wide at the narrowest (glasses usually have 14–24 mm between the lenses), with a 2.4 mm support band, 7 mm deep</td></tr>
-          <tr><th scope="row">Hinge</th><td>3.2 mm bar, clip opening 2.7 mm so it snaps on, at the back edge of each side wall (45 mm behind the front), 4 mm behind the edge so the folded arms pass behind the shield; the left one 2.6 mm further back so its arm folds over the right</td></tr>
+          <tr><th scope="row">Hinge</th><td>Pin hinge: a piece of 1.75 mm filament through two lugs (1.94 mm holes) and the arm's eye (2.3 mm hole, so it swings freely, with 0.5 mm play above and below), at the back edge of each side wall (45 mm behind the front), 4 mm behind the edge so the folded arms pass behind the shield; the left one 2.6 mm further back so its arm folds over the right</td></tr>
           <tr><th scope="row">Shield</th><td>1.6 mm wall round the frame. Its back edge is a smooth curve, rising steeply near the corners to 45 mm at the sides: 10 mm deep over the nose and about 13 mm over the eyes; at the bottom as deep as the nose support (9.4 mm) beside the nose and about 13 mm under the eyes. Built into the front</td></tr>
-          <tr><th scope="row">Arms</th><td>2 mm thick (6.4 mm at the clip), same outline as the paper arms but 40 mm shorter, angled 5° down from the front so the front tilts in towards the cheeks, as ordinary glasses do</td></tr>
+          <tr><th scope="row">Arms</th><td>2 mm thick (6.4 mm at the eye), same outline as the paper arms but 40 mm shorter, angled 5° down from the front so the front tilts in towards the cheeks, as ordinary glasses do</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Not tested yet. The slot height and the arm fit depend on your printer: adjust <code>GAP</code>, <code>CLEAR</code>, <code>HOLE_R</code> and <code>CLIP_OPEN</code> in make_frame.py, which version 2 builds on.</p>
+    <p>Not tested yet. The slot height and the arm fit depend on your printer: adjust <code>GAP</code> and <code>CLEAR</code>, and <code>LUG_HOLE_R</code>, <code>EYE_HOLE_R</code> and <code>HINGE_GAP</code> for the hinges, at the top of make_frame_v2.py.</p>
   </section>
 </main>
 
@@ -118,13 +119,13 @@ table.params td:first-child { white-space: nowrap; }
   var M = window.GLASSES_MODELS, canvas = document.getElementById("view");
   var gl = canvas.getContext("webgl");
   var descs = {
-    assembled: "Showing the assembled glasses: the front with the shield built in, the slot piece on the back of the front, and an arm clipped onto the hinge at the back edge of each side wall.",
+    assembled: "Showing the assembled glasses: the front with the shield built in, the slot piece on the back of the front, and an arm on a filament pin hinge at the back edge of each side wall.",
     folded: "Showing the glasses with both arms folded in across the open back of the shield, the left arm over the right.",
     front: "Showing the front as it lies on the print bed, face down, with the shield walls rising from it and a hinge at the top of each side wall.",
     slot: "Showing the slot piece as it lies on the print bed, lip down.",
     covered: "Showing the glasses with the front cover on, flush with the shield.",
     cover: "Showing the front cover as printed, plate down: a rim round the edge with a gap at the top for the tabs of the inserts, and a tongue that goes into the nose opening.",
-    arm: "Showing the right arm, flat as printed, with the hinge clip at the front end."
+    arm: "Showing the right arm, flat as printed, with the hinge eye at the front end."
   };
   function label(name) {
     canvas.setAttribute("aria-label", "3D view of the frame. " + descs[name]);
