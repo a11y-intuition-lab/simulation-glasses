@@ -534,25 +534,25 @@ const INNLEGG_NESE = 0.5; // smaller margin on the nose side, leaving room for t
 const INNLEGG = {
   b: RAMME.bro + 2 * APNING.b + 2 * INNLEGG_SIDE,   // 125
   h: APNING.h + 2 * INNLEGG_MARG,                    // 40
-  r: APNING.r + INNLEGG_MARG,
-  flikB: 20, flikH: 16, flikR: 1.5,                  // grip tab on the top edge, centred; reaches well above the shield
+  flikB: 20, flikH: 16,                              // grip tab on the top edge, centred; reaches well above the shield
   broH: 10,      // the two lens areas are joined only by a strip this high along the top,
-  broR: 2,       // leaving the nose area free for the frame; fillet where strip meets lens
+                 // leaving the nose area free for the frame
+  fas: 10,       // straight cut across each outer corner (mm along each edge)
+  fasNese: 8,    // straight cut across the lower corners beside the nose
 };
+// Only straight edges, so the insert is easy to cut out with a ruler and a knife.
+// The cuts stay clear of the lens openings (keep in step with make_frame_v2.py).
 
 // Outline of the insert: two lens areas joined by a narrow strip along the top
 // (with the grip tab), so the frame has room around the nose. Centred on (0, 0).
 function innleggKant() {
-  const { b, h, r, flikB, flikH, flikR, broH, broR } = INNLEGG;
+  const { b, h, flikB, flikH, broH, fas, fasNese } = INNLEGG;
   const hb = b / 2, hh = h / 2, fb = flikB / 2, ft = -hh - flikH;
   const ix = RAMME.bro / 2 - INNLEGG_NESE;   // inner edge of each lens area (9.5 mm)
   const yb = -hh + broH;                     // underside of the strip
-  return `M${-hb + r},${-hh} H${-fb} V${ft + flikR} A${flikR},${flikR} 0 0 1 ${-fb + flikR},${ft} ` +
-         `H${fb - flikR} A${flikR},${flikR} 0 0 1 ${fb},${ft + flikR} V${-hh} H${hb - r} ` +
-         `A${r},${r} 0 0 1 ${hb},${-hh + r} V${hh - r} A${r},${r} 0 0 1 ${hb - r},${hh} ` +
-         `H${ix + r} A${r},${r} 0 0 1 ${ix},${hh - r} V${yb + broR} A${broR},${broR} 0 0 0 ${ix - broR},${yb} ` +
-         `H${-ix + broR} A${broR},${broR} 0 0 0 ${-ix},${yb + broR} V${hh - r} A${r},${r} 0 0 1 ${-ix - r},${hh} ` +
-         `H${-hb + r} A${r},${r} 0 0 1 ${-hb},${hh - r} V${-hh + r} A${r},${r} 0 0 1 ${-hb + r},${-hh} Z`;
+  return `M${-hb + fas},${-hh} H${-fb} V${ft} H${fb} V${-hh} H${hb - fas} L${hb},${-hh + fas} ` +
+         `V${hh - fas} L${hb - fas},${hh} H${ix + fasNese} L${ix},${hh - fasNese} V${yb} ` +
+         `H${-ix} V${hh - fasNese} L${-ix - fasNese},${hh} H${-hb + fas} L${-hb},${hh - fas} V${-hh + fas} Z`;
 }
 
 // One insert, seen from the front (the user's right eye on the left), drawn
@@ -574,12 +574,15 @@ function innleggSVG(linse, medium) {
     const { mx, w } = flate(cx);
     const klipp = nyId("innlegg");
     if (medium === "paper") {
-      return `<defs><clipPath id="${klipp}"><path d="${rrekt(mx, 0, w, h, INNLEGG.r)}"/></clipPath></defs>
+      return `<defs><clipPath id="${klipp}"><path d="${rrekt(mx, 0, w, h, INNLEGG.fas / 2)}"/></clipPath></defs>
         <g clip-path="url(#${klipp})">${papirglass(linse, cx, oye, nese)}</g>`;
     }
-    return `<defs><clipPath id="${klipp}"><path d="${rrekt(mx - cx, 0, w, h, INNLEGG.r)}"/></clipPath></defs>
+    // clip to this lens area of the insert outline (the outline, cut at the edge of the strip)
+    const halv = nyId("halv");
+    return `<defs><clipPath id="${klipp}"><path transform="translate(${-cx} 0)" d="${innleggKant()}"/></clipPath>
+        <clipPath id="${halv}"><rect x="${mx - cx - w / 2}" y="${-hh}" width="${w}" height="${h}"/></clipPath></defs>
       <g transform="translate(${cx} 0)">
-        <g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese, false)}</g>
+        <g clip-path="url(#${halv})"><g clip-path="url(#${klipp})">${monstre[linse.monster](oye, nese, false)}</g></g>
       </g>`;
   };
   // Eye letters in the margin above each opening, with a light halo so they read on dark patterns

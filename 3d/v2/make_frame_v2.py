@@ -34,6 +34,53 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import make_frame as F  # noqa: E402
 
+# ---- v2 changes to the slot and the insert (v1 keeps its own values) ------
+# A wider slot, so the inserts slide in easily, and an insert with only straight
+# edges (the same outline as innleggKant in assets/glasses.js), so it is easy
+# to cut out. The shared functions in make_frame.py read these at call time.
+F.GAP = 0.6          # slot height: 3 layers at 0.2 mm (v1: 0.4)
+F.CLEAR = 0.5        # play round the insert in the slot (v1: 0.3)
+FAS = 10             # straight cut across each outer corner of the insert
+FAS_NESE = 8         # ... and across the lower corners beside the nose
+
+
+_insert_v1 = F.insert_shape
+
+
+def insert_shape_v2(grow=0.0):
+    """The insert outline without its tab, grown by `grow` (mitred, so the slot keeps straight walls).
+    Larger growths are the frame's outline, rim and border: they keep v1's rounded shape and size."""
+    if grow > 1.5:
+        return _insert_v1(grow - (F.CLEAR - 0.3))
+    b, h = F.INNLEGG["b"], F.INNLEGG["h"]
+    hb, hh = b / 2, h / 2
+    ix = F.RAMME_BRO / 2 - F.INNLEGG_NESE
+    yb = -hh + F.INNLEGG["broH"]
+    pts = [(-hb + FAS, -hh), (hb - FAS, -hh), (hb, -hh + FAS), (hb, hh - FAS), (hb - FAS, hh),
+           (ix + FAS_NESE, hh), (ix, hh - FAS_NESE), (ix, yb), (-ix, yb), (-ix, hh - FAS_NESE),
+           (-ix - FAS_NESE, hh), (-hb + FAS, hh), (-hb, hh - FAS), (-hb, -hh + FAS)]
+    shape = Polygon(pts)
+    return shape.buffer(grow, join_style=2) if grow else shape
+
+
+F.insert_shape = insert_shape_v2
+_bridge_v1 = F.bridge_top
+
+
+def bridge_top_v2():
+    """The top of the frame over the bridge, at v1's size (it is computed from CLEAR)."""
+    c, F.CLEAR = F.CLEAR, 0.3
+    try:
+        return _bridge_v1()
+    finally:
+        F.CLEAR = c
+
+
+F.bridge_top = bridge_top_v2
+SLIT = (F.PLATE, F.PLATE + F.GAP + 0.8)   # the slit in the top wall, its floor level with the back of the plate
+FUNNEL = 1.0         # the slit flares this much up and down towards the outside, to guide the insert in
+FOOT = 0.5           # small chamfer round the front edge against "elephant's foot" on the first layers
+
 # ---- Hinges on the shield --------------------------------------------------
 OUTER = F.front_outline().bounds[2] + F.SH_CLEAR + F.SH_WALL    # outside of the side wall (74.8)
 WALL_IN = OUTER - F.SH_WALL                                      # inside of the side wall
@@ -119,7 +166,7 @@ def shield_wall():
     """The shield wall, built straight onto the edge of the frame: it follows the frame
     outline, nose opening included, so it ends at the nose where the nose support
     (as deep as the wall there) carries on. Same depth curve, insert slit and inside
-    ridge as the v1 shield (see F.shield)."""
+    as the v1 shield (see F.shield), with a funnel at the slit."""
     seg = F.SEG
     outline = F.front_outline()
     ring = outer_outline().difference(outline.buffer(-0.05, quad_segs=seg))
@@ -131,12 +178,13 @@ def shield_wall():
         return m.translate((0, 60, 0)) if upper else m
     wall = F.slab(ring, 0, 50) ^ (depth_body(F.SH_TOP, True) + depth_body(F.SH_BOTTOM, False))
     way_out = F.insert_way_out()
-    wall -= F.slab(way_out, F.SH_SLIT[0], F.SH_SLIT[1])
-    z = F.PLATE + F.GAP + F.LIP + 0.1
-    for reach, length in ((F.SH_SNAP, 0.5), (F.SH_SNAP - 0.15, 0.4), (F.SH_SNAP - 0.3, 0.4)):
-        ridge = outline.buffer(0.4, quad_segs=seg).difference(outline.buffer(-reach, quad_segs=seg))
-        wall += F.slab(ridge.intersection(way_out.buffer(-0.3, quad_segs=seg)), z, z + length)
-        z += length
+    wall -= F.slab(way_out, *SLIT)
+    # funnel: the slit is wider at the outside of the wall and narrows to the slot
+    y_out, y_in = outer_outline().bounds[1], outline.bounds[1]
+    band = lambda y0, y1: way_out.intersection(box(-80, y0, 80, y1))
+    wall -= Manifold.batch_hull([F.slab(band(y_out - 1, y_out + 0.2), SLIT[0] - FUNNEL, SLIT[1] + FUNNEL),
+                                 F.slab(band(y_in - 0.2, y_in + 0.3), SLIT[0], SLIT[1])])
+    # (no inside ridge as on the v1 shield: here the wall is part of the front)
     return wall
 
 
@@ -149,6 +197,11 @@ def front_v2():
         box(-F.RAMME_BRO - 1, -30, -NOSE_KEEP, 30).union(box(NOSE_KEEP, -30, F.RAMME_BRO + 1, 30)))
     fr -= F.slab(beside, F.PLATE + F.GAP + F.LIP, F.PLATE + F.NOSE_PAD_H + 1)
     body = fr + shield_wall()
+    # a small stepped chamfer round the front edge, against elephant's foot
+    o = outer_outline()
+    for k in range(4):
+        w = FOOT * (1 - k / 4)
+        body -= F.slab(o.buffer(1).difference(o.buffer(-w, join_style=2)), -0.01 + k * FOOT / 4, (k + 1) * FOOT / 4)
     half = F.CLIP_H / 2 + F.HINGE_GAP
     for sd in (-1, 1):
         bz = bar_z(sd)
